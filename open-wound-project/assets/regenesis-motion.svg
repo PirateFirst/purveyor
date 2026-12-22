@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="thread" x2="1" y2="1"><stop stop-color="#70C99B"/><stop offset=".48" stop-color="#2DD4BF"/><stop offset="1" stop-color="#E9BC72"/></linearGradient></defs>
+<style>
+@media (prefers-reduced-motion: no-preference){
+ .stitch{stroke-dasharray:1;animation:reconnect 1.2s ease-out both}
+ .thread{animation-delay:.48s}
+ .node{animation:glow .45s ease-out .8s both}
+}
+@keyframes reconnect{from{stroke-dashoffset:1;opacity:.25}to{stroke-dashoffset:0;opacity:1}}
+@keyframes glow{from{opacity:0}to{opacity:1}}
+</style>
+<g stroke="url(#thread)" fill="none" stroke-width="2.6" stroke-linecap="round">
+<path class="stitch" pathLength="1" d="M51 43A22 22 0 1 1 45 14"/>
+<path class="stitch thread" pathLength="1" d="M45 14c6 2 9 6 11 11"/>
+<path class="stitch thread" pathLength="1" d="M53 33c0 4-1 7-2 10"/>
+<path class="stitch thread" pathLength="1" d="M45 14c2 7 7 12 11 11"/>
+<path class="stitch thread" pathLength="1" d="M53 33c-5 1-8 5-9 9"/>
+</g>
+<g class="node" fill="#E9BC72"><circle cx="56" cy="25" r="1.9"/><circle cx="53" cy="33" r="1.6"/><circle cx="44" cy="42" r="1.25"/></g>
+</svg>
