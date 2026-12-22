@@ -38,7 +38,16 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 <a class="paylink coin" href="bitcoin:1NpHxmPfZjvMXSBPQvRWAALuC5BaKnFu6">Open wallet</a>
 <button class=line id=copyBtc>Copy address</button>
 <small id=feedback role=status>Check the full address in your wallet before sending.</small></div>
-<small>Payments go directly to Martin Chartrand. MXTM updates the board after confirming receipt. Sponsorship perks require a separate agreement.</small>
+<div class="paybox">
+<h3 style="margin:0 0 8px">Verify a Bitcoin transfer</h3>
+<p>Already sent BTC? Check the transaction on Bitcoin mainnet without connecting a wallet.</p>
+<label>Transaction ID (64 hexadecimal characters)<input id="btcTx" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Paste transaction ID"></label>
+<button id="btcVerify" type="button">Check on-chain</button>
+<p id="btcResult" role="status" aria-live="polite">No transfer has been checked.</p>
+<button id="btcReceipt" class="line" type="button" hidden>Save verification receipt</button>
+<small>Read-only check using Blockstream. A transfer to this address does not prove who sent it or which round it funds. Six confirmations are required for a stable receipt; MXTM reviews allocation privately. No payment is submitted here.</small>
+</div>
+<small>PayPal.me transfers go directly to Martin Chartrand. PayPal verification requires a securely linked merchant reporting account; until then, share receipts privately with MXTM. A click, screenshot or claimed payment is not confirmation. Sponsorship perks require a separate agreement.</small>
 <button class="link milestones" style="margin:12px 0 0" onclick="offer(0)">Offer compute or discuss perks</button>
 </template>
 <dialog><button id=close class=link aria-label=Close onclick="this.parentNode.close()">×</button><div id=body></div></dialog>
@@ -115,7 +124,7 @@ function review(v){
  $('#send').onclick=async()=>{try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('#notice').textContent='Copied for private sharing.'}}catch{$('#proposal').select()}}
 }
 function agents(){
- const c=state(),brief={project:launch.name,round:plan(0).steps[c.stage],compliance:c.label,accepts:c.open?['savings','offer','project']:['project'],delivery:'Private submission to @veejaytsunamix for review. No automated execution.',templates:[{kind:'savings',actor:'Bot',idea:'',before:100,after:75,evidence:''},{kind:'offer',actor:'Bot',resources:'',conditions:'',recognition:''},{kind:'project',actor:'Bot',name:'',needs:'',terms:'',deliverable:''}]}
+ const c=state(),brief={project:launch.name,round:plan(0).steps[c.stage],compliance:c.label,accepts:c.open?['savings','offer','project']:['project'],delivery:'Private submission to @veejaytsunamix for review. No automated execution.',contributionMethods:c.open?{payPal:document.querySelector('#pay').content.querySelector('a.paylink').href,bitcoinAddress:BTC_RECEIVING,network:'bitcoin-mainnet',verification:'Read-only: GET '+BTC_API+'/tx/{txid}; validate matching outputs, best-chain block, and six confirmations; request private allocation review.',authority:'The funder must explicitly authorize any transfer; this app cannot spend, auto-credit, or verify PayPal receipts.'}:null,templates:[{kind:'savings',actor:'Bot',idea:'',before:100,after:75,evidence:''},{kind:'offer',actor:'Bot',resources:'',conditions:'',recognition:''},{kind:'project',actor:'Bot',name:'',needs:'',terms:'',deliverable:''}]}
  show('Bots & proposals','<p>People and bots can submit JSON for review. A bot may participate as a confirmed contributor. Identifying as a bot grants no account access or authority to spend.</p><button class=line id=briefDL>Download bot brief</button><label>Paste proposal JSON<textarea id=raw maxlength=12000>'+esc(JSON.stringify(brief.templates[c.open?0:2],null,2))+'</textarea></label><button id=parse>Review proposal</button><p role=alert></p>')
  $('#briefDL').onclick=()=>fileOut('compute-brief.json',JSON.stringify(brief,null,2))
  $('#parse').onclick=()=>{try{const v=JSON.parse($('#raw').value),t=brief.templates.find(t=>t.kind===v.kind)
@@ -150,9 +159,59 @@ function render(){
 refresh()
 $('#board').innerHTML=projects.map(statusOf).reverse().filter(p=>(!cat.selectedIndex||cat.value===p.category)&&(!almost||p.pct>=80&&p.pct<100)).sort((a,b)=>almost?b.pct-a.pct:0).map(p=>'<article>'+art+'<div class=info><div class="row"><span class=tag>'+esc(p.category)+'</span><small>'+(p.i?(p.request==='Repeat funding request'?'Compliance review required':'Private draft'):'Founding project · MXTM Technologies')+'</small></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.goal)+'</p>'+(p.m?meter(p):'<small>'+p.pct+'% of requirements covered</small><progress max=100 value="'+p.pct+'"></progress>')+'<div class=walletActions>'+payButton(p.i)+'<button class=line onclick="offer('+p.i+')">Offer in kind</button><button class=line onclick="details('+p.i+')">Project details</button></div></div></article>').join('')||'<h3>'+(almost?'No projects near their goal yet':'No projects in this category yet')+'</h3><p>'+(almost?'Projects appear here when 80–99% of their next cumulative target or stated needs are covered.':'Propose the first one.')+'</p><button onclick="submitProject()">Draft project</button>'}
 document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{$('.on').classList.remove('on');b.classList.add('on');almost=!!i;render()});render()
+// Read-only Bitcoin evidence. No wallet keys, transaction creation, or public accounting.
+const BTC_RECEIVING='1NpHxmPfZjvMXSBPQvRWAALuC5BaKnFu6';
+const BTC_API='https://blockstream.info/api';
+const BTC_TXID=/^[a-fA-F0-9]{64}$/;
+function inspectBitcoinPayment(tx,txid,tip,bestChain){
+ if(!BTC_TXID.test(txid)||!tx||tx.txid!==txid.toLowerCase()||!Array.isArray(tx.vout))throw Error('Unexpected transaction response.');
+ const outputs=tx.vout.flatMap((out,index)=>out.scriptpubkey_address===BTC_RECEIVING&&Number.isSafeInteger(out.value)&&out.value>0?[{index,satoshis:out.value}]:[]);
+ if(!outputs.length)return {status:'no_matching_output',satoshis:0,confirmations:0,outputs};
+ const sats=outputs.reduce((sum,o)=>sum+o.satoshis,0);
+ if(!Number.isSafeInteger(sats)||sats>21000000*100000000)throw Error('Invalid transfer amount.');
+ const ownInput=Array.isArray(tx.vin)&&tx.vin.some(v=>v.prevout?.scriptpubkey_address===BTC_RECEIVING);
+ const confirmations=tx.status?.confirmed===true&&bestChain===true&&Number.isSafeInteger(tip)&&Number.isSafeInteger(tx.status.block_height)&&tx.status.block_height>0&&tip>=tx.status.block_height?tip-tx.status.block_height+1:0;
+ return {status:confirmations>=6?'confirmed_transfer':'awaiting_confirmations',satoshis:sats,confirmations,outputs,possibleChange:ownInput,allocation:'unreviewed',network:'bitcoin-mainnet',txid:txid.toLowerCase()};
+}
+async function bitcoinRead(path,type='json'){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{const res=await fetch(BTC_API+path,{signal:ctrl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+ if(res.status===404)throw Error('Transaction not found on Bitcoin mainnet. Check the ID and try again after broadcast.');
+ if(!res.ok)throw Error('Bitcoin verification service is temporarily unavailable. No receipt was recorded.');
+ return type==='text'?await res.text():await res.json();
+ }finally{clearTimeout(timer)}
+}
+function bindBitcoinVerification(){
+ const input=$('#btcTx'),check=$('#btcVerify'),out=$('#btcResult'),download=$('#btcReceipt');
+ if(!input||!check||!out||!download)return;
+ let receipt=null;input.addEventListener('input',()=>{receipt=null;download.hidden=true;out.textContent='Transaction changed. Check again.'});
+ check.onclick=async()=>{
+  const txid=input.value.trim().toLowerCase();receipt=null;download.hidden=true;
+  if(!BTC_TXID.test(txid)){out.textContent='Enter a 64-character hexadecimal Bitcoin transaction ID.';return}
+  check.disabled=true;input.disabled=true;out.textContent='Checking the public blockchain…';
+  try{
+   const tx=await bitcoinRead('/tx/'+txid);let tip=null,active=false;
+   if(tx.status?.confirmed===true&&BTC_TXID.test(tx.status.block_hash||'')){
+    const [height,block]=await Promise.all([bitcoinRead('/blocks/tip/height','text'),bitcoinRead('/block/'+tx.status.block_hash+'/status')]);
+    if(!/^\d+$/.test(height.trim()))throw Error('Unexpected block-height response.');
+    tip=Number(height);active=block.in_best_chain===true&&block.height===tx.status.block_height;
+   }
+   const r=inspectBitcoinPayment(tx,txid,tip,active);
+   if(r.status==='no_matching_output'){out.textContent='No positive output to the published compute address was found. Nothing credited.';return}
+   const amount=(r.satoshis/100000000).toFixed(8)+' BTC';
+   out.textContent=r.status==='confirmed_transfer'?amount+' · '+r.confirmations+' confirmations. Transfer verified; campaign allocation and contributor identity are not yet verified.':amount+' · '+r.confirmations+' of 6 confirmations. Waiting for confirmation. Nothing credited.';
+   if(r.possibleChange)out.textContent+=' This transaction also spends from the receiving address; it may be wallet change.';
+   receipt={...r,checkedAt:new Date().toISOString(),purpose:'Buy Me Some Compute – allocation pending private review',verifiedContributor:false};
+   download.hidden=false;
+  }catch(e){out.textContent=e.name==='AbortError'?'Verification timed out. Try again later; no receipt was recorded.':e.message||'Verification failed; no receipt was recorded.'}
+  finally{check.disabled=false;input.disabled=false}
+ };
+ download.onclick=()=>{if(receipt)fileOut('bitcoin-transfer-verification.json',JSON.stringify(receipt,null,2))};
+}
 function pay(){
  if(!state().open)return policy()
 show('Fund the next release',$('#pay').innerHTML)
+bindBitcoinVerification()
 $('#copyBtc').onclick=async()=>{
 const addr=$('#address'),msg=$('#feedback')
 try{await navigator.clipboard.writeText(addr.textContent);msg.textContent='Copied. Check the full address before sending.'}
