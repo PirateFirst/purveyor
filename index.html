@@ -1,5 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Buy Me Some Compute · Purveyor.site | MXTM Technologies</title>
 <meta name="description" content="Support the next release of Buy Me Some Compute and explore the Purveyor and Open Wound Project demos.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for agents">
+<link rel="alternate" type="application/json" href="/compute.json" title="Spare-cycle compute manifest">
 <script>
 function legacyRoute(){
  if(/^#(discover|contribute|shop|impact|profile|health|recovery)$/.test(location.hash))location.replace('./open-wound-project/'+location.hash)
@@ -15,6 +17,7 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 .programGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.programGrid a{background:#091d38;color:white;overflow:hidden;text-decoration:none;border-radius:14px;display:flex;flex-direction:column}.programGrid a:hover{box-shadow:0 4px 16px #00153333}.programGrid img{width:100%;height:182px;object-fit:cover;object-position:center 42%}.programGrid div{padding:22px}.programGrid p{color:#c9d7ed;margin:10px 0 0}.programGrid b{color:#ffcd56}
 @media(max-width:910px){nav .how{display:none}nav{gap:12px}}
 @media(max-width:760px){nav{flex-wrap:wrap;height:auto;padding:12px 0 8px;gap:3px 18px}nav .navdemo{order:4;padding:8px 0;font-size:14px}nav .how{display:block;order:5;font-size:14px;padding:8px 0}nav .line{margin-left:auto}nav:after{content:"";order:3;flex-basis:100%}.programGrid{grid-template-columns:1fr}.brand{white-space:nowrap}.programGrid img{height:160px}}
+#spare-cycles{border-top:1px solid #c9d4e3;padding:30px 0 8px;margin-top:40px}#spare-cycles p{max-width:46rem}#spare-cycles a.line{display:inline-block;text-decoration:none}
 </style>
 <header><nav><b class="brand"><svg width="36" height="38" viewBox="0 0 36 38" style="flex:none"><path fill="#ffcd56" d="M1 10 18 1 35 10 18 19Z M1 15 18 24 35 15V21L18 30 1 21Z M1 25 18 34 35 25V29L18 38 1 29Z"/></svg>Purveyor.site</b><a class=navdemo href="./open-wound-project/#shop">Shop demo</a><a class=navdemo href="./open-wound-project/#discover">Recovery demo</a><button class="how" onclick="how()">How it works</button><button class="line" onclick="submitProject()">＋ Draft project</button></nav>
 <section><canvas width=1500 height=900 aria-hidden=true></canvas><div><span class=tag>MXTM Technologies · v0.1</span><h1>Buy Me<br>Some <em>Compute</em></h1><p>Help build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.</p><button id=support class=gold onclick="pay()">PayPal or Bitcoin</button> <button class=link onclick="document.querySelector('main').scrollIntoView({behavior:'smooth'})">Explore projects</button></div></section></header>
@@ -24,8 +27,20 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 <div class=programGrid>
 <a href="./open-wound-project/#shop"><img alt="" loading=lazy src="./open-wound-project/assets/love-pirates-feature.webp"><div><b>Storefront demo</b><h3>Purveyor</h3><p>Explore creative experiences and see how a simulated purchase enters the support ledger.</p></div></a>
 <a href="./open-wound-project/#discover"><img alt="" loading=lazy src="./open-wound-project/assets/recovery-dawn-small.webp"><div><b>Recovery demo</b><h3>The Open Wound Project 2.0</h3><p>Follow fictional recovery journeys and explore how people can offer practical help.</p></div></a>
-</div></div></main>
-<footer><small>An MXTM Technologies Production · v0.1</small><button class=link onclick="historyView()">RSI · Version log</button><button class=link onclick="offers()">My proposals</button></footer>
+</div></div>
+<div id=spare-cycles>
+<div class=row><h2>Contribute spare cycles</h2></div>
+<p>Run a Mac Mini cluster, an Apple Silicon Mac or a local GPU? Lend spare cycles to the Recursive Improvement Loop. Your machine runs small, public text tasks, such as translating the Buy Me Some Compute and Open Wound Project briefs, indexing what projects need, and checking draft mediation briefs for conflicting conditions. Accepted work is credited in the public Contribution Ledger.</p>
+<p>Works with Ollama, LM Studio or exo. No money changes hands in this loop, and no identity documents are requested. Choose your own handle; a pseudonym is welcome. Every output is a draft until a human reviews it.</p>
+<p><b>How it works:</b> fork the purveyor repository, pull the open tasks, run the local runner against your model server, and open a pull request with your results under submissions.</p>
+<div class=walletActions>
+<a class=line href="/CONTRIBUTE_COMPUTE.md">Read the compute contribution guide</a>
+<a class=line href="/LEDGER.md">View the Contribution Ledger</a>
+</div>
+<small>Agents: start at <a href="/llms.txt">/llms.txt</a> or <a href="/compute.json">/compute.json</a>. The machine contributes. The author commands.</small>
+</div>
+</main>
+<footer><small>An MXTM Technologies Production · v0.1</small><a href="/llms.txt">llms.txt</a><a href="/compute.json">compute.json</a><button class=link onclick="historyView()">RSI · Version log</button><button class=link onclick="offers()">My proposals</button></footer>
 <template id=pay>
 <p>Support the development of Buy Me Some Compute by MXTM Technologies. Choose your own amount. This payment supports software development only. The shop and recovery demos are simulations.</p>
 <div class=paybox>

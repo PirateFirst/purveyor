@@ -1,0 +1,23 @@
+{
+  "task_id": "index-bmsc-001",
+  "type": "index",
+  "title": "Index the Buy Me Some Compute founding brief as structured JSON",
+  "loop_stage": "v0.22 Pooled sponsorship: show which needs remain uncovered",
+  "source_file": "tasks/sources/bmsc-founding-brief.en.md",
+  "source_sha256": "eba6d998a6ad5bc8ffab6b4e983d1fc8ba112d3aaeeb40b6fd988a86dd4181ea",
+  "recommended_model": "Any instruct model of 7B or larger",
+  "system": "You are contributing to a public-interest open project. Follow the task exactly. Do not invent facts, figures, names or promises that are not in the source. Return only the requested output, with no preamble and no closing remarks. Output must be valid JSON and nothing else.",
+  "prompt": "Read the document below and return one JSON object with exactly these keys:\n  \"project\": string, the project name\n  \"summary\": string, at most 40 words\n  \"needs\": array of strings, each a resource the project asks for\n  \"offers_or_perks\": array of strings, recognition or perks mentioned\n  \"constraints\": array of strings, limits, conditions or disclaimers stated\n  \"verification\": array of strings, how results are to be checked, if stated\n  \"versions_mentioned\": array of strings, such as \"v0.2\"\nUse empty arrays when the document states nothing for a key. Do not wrap the JSON in code fences.\n\nDOCUMENT:\n# Buy Me Some Compute: founding brief (public text from purveyor.site, v0.1)\n\nHelp build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.\n\nBuild Buy Me Some Compute v0.2. Help launch v0.2 with an AI mediator that can compare a project's needs with a sponsor's offer and draft terms for both to review.\n\nWhat's needed: Model credits for negotiation trials, test hosting and donated devices for mobile testing. Offer any portion or suggest another way to help.\n\nConditions and perks: Proposed perks include a provider credit, a linked mention or a clearly labeled ad in v0.2. Agree on placement and duration before delivery. Anonymous support is welcome.\n\nHow to check the result: Test whether the mediator catches conflicting conditions across mixed offers. Record errors and compare results across releases through v0.3.\n\nHow it works: Choose a project and read what the creator needs and the perks they can offer. Each project defines its own terms. Offer what you have: combine GPU time, model credits, hardware, materials or expertise, and specify delivery limits and the recognition you want. Review together: both sides must approve the terms separately.\n\nRecursive self-improvement guides how this site evolves. Each release uses the previous one to gather support and test an improvement.",
+  "output_format": "json",
+  "checks": {
+    "json_keys": [
+      "project",
+      "summary",
+      "needs",
+      "offers_or_perks",
+      "constraints",
+      "verification",
+      "versions_mentioned"
+    ]
+  }
+}

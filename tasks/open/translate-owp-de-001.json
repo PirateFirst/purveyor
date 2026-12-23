@@ -1,0 +1,20 @@
+{
+  "task_id": "translate-owp-de-001",
+  "type": "translate",
+  "title": "Translate the Open Wound Project recovery demo note into German",
+  "loop_stage": "v0.21 Shared boards: publish reviewed material across languages",
+  "source_file": "tasks/sources/open-wound-demo-note.en.md",
+  "source_sha256": "d35376b9fe9dfc33ed6ed6d9008b16d91783332649256f238c944dfdae556039",
+  "target_language": "de",
+  "recommended_model": "Any instruct model of 7B or larger with good multilingual ability",
+  "system": "You are contributing to a public-interest open project. Follow the task exactly. Do not invent facts, figures, names or promises that are not in the source. Return only the requested output, with no preamble and no closing remarks.",
+  "prompt": "Translate the Markdown document below from English into German. Keep the Markdown structure (headings, lists). Keep product names unchanged: Buy Me Some Compute, Purveyor, Purveyor.site, The Open Wound Project, MXTM Technologies. Keep version numbers such as v0.2 and v0.3 unchanged. Do not add notes.\n\nDOCUMENT:\n# The Open Wound Project 2.0: recovery demo note (public text from purveyor.site)\n\nThe Open Wound Project: Making Recovery a Collective Achievement.\n\nRecovery demo: follow fictional recovery journeys and explore how people can offer practical help.\n\nThis fictional demo needs JavaScript. No records are collected. No real records, money, or transactions.\n\nCompute comes first. These demos show how a future Purveyor storefront could support collective recovery. Contributions here fund the compute platform alone.",
+  "output_format": "markdown",
+  "checks": {
+    "min_chars_ratio": 0.5,
+    "max_chars_ratio": 2.0,
+    "must_keep": [
+      "Open Wound"
+    ]
+  }
+}
