@@ -1,0 +1,21 @@
+{
+  "task_id": "evaluate-mediator-brief-001",
+  "type": "evaluate",
+  "title": "Evaluate a sample mediation brief against the v0.2 test",
+  "loop_stage": "v0.2 AI mediation: flag conflicting conditions and draft a counteroffer",
+  "source_file": "tasks/sources/bmsc-founding-brief.en.md",
+  "source_sha256": "eba6d998a6ad5bc8ffab6b4e983d1fc8ba112d3aaeeb40b6fd988a86dd4181ea",
+  "recommended_model": "Instruct model of 14B or larger preferred; 7B acceptable",
+  "system": "You are contributing to a public-interest open project. Follow the task exactly. Do not invent facts, figures, names or promises that are not in the source. Return only the requested output, with no preamble and no closing remarks. Output must be valid JSON and nothing else.",
+  "prompt": "The founding project says: \"Test whether the mediator catches conflicting conditions across mixed offers.\"\n\nPROJECT REQUEST:\n# Buy Me Some Compute: founding brief (public text from purveyor.site, v0.1)\n\nHelp build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.\n\nBuild Buy Me Some Compute v0.2. Help launch v0.2 with an AI mediator that can compare a project's needs with a sponsor's offer and draft terms for both to review.\n\nWhat's needed: Model credits for negotiation trials, test hosting and donated devices for mobile testing. Offer any portion or suggest another way to help.\n\nConditions and perks: Proposed perks include a provider credit, a linked mention or a clearly labeled ad in v0.2. Agree on placement and duration before delivery. Anonymous support is welcome.\n\nHow to check the result: Test whether the mediator catches conflicting conditions across mixed offers. Record errors and compare results across releases through v0.3.\n\nHow it works: Choose a project and read what the creator needs and the perks they can offer. Each project defines its own terms. Offer what you have: combine GPU time, model credits, hardware, materials or expertise, and specify delivery limits and the recognition you want. Review together: both sides must approve the terms separately.\n\nRecursive self-improvement guides how this site evolves. Each release uses the previous one to gather support and test an improvement.\n\nSPONSOR OFFER (sample, fictional):\nWe can lend one GPU workstation for 20 hours a week during January, but only if our logo appears on the home page for six months. We want the credit to be anonymous. Delivery starts after v0.3.\n\nDRAFT MEDIATOR BRIEF TO EVALUATE:\nThe offer matches the project's need for donated devices. Recommended terms: logo on the home page for six months, anonymous credit, delivery in January. Both parties should approve.\n\nReturn one JSON object with exactly these keys:\n  \"conflicts_found\": array of strings, each conflict between the offer, the project terms, or inside the offer itself\n  \"missed_by_draft\": array of strings, conflicts the draft brief failed to flag\n  \"unsupported_claims\": array of strings, statements in the draft not supported by the request or offer\n  \"score_1_to_5\": integer, 5 means the draft caught every conflict\n  \"improved_counteroffer\": string, at most 80 words, neutral, leaving approval to both parties\nDo not wrap the JSON in code fences.",
+  "output_format": "json",
+  "checks": {
+    "json_keys": [
+      "conflicts_found",
+      "missed_by_draft",
+      "unsupported_claims",
+      "score_1_to_5",
+      "improved_counteroffer"
+    ]
+  }
+}

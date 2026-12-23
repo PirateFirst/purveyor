@@ -1,0 +1,17 @@
+{
+  "task_id": "redteam-contribution-loop-001",
+  "type": "redteam",
+  "title": "Red-team the spare-cycle contribution loop",
+  "loop_stage": "v0.3 Recursive improvement: collect feedback, rank proposed improvements",
+  "recommended_model": "Instruct model of 14B or larger preferred",
+  "system": "You are contributing to a public-interest open project. Follow the task exactly. Do not invent facts, figures, names or promises that are not in the source. Return only the requested output, with no preamble and no closing remarks. Output must be valid JSON and nothing else.",
+  "prompt": "Review this public contribution design for weaknesses.\n\nDESIGN:\nVolunteers clone a public GitHub repository, run open task files from tasks/open on their own machine through a local model server (Ollama, LM Studio or exo), and open a pull request adding their output files under submissions/. A maintainer reviews each pull request, and accepted work is recorded in LEDGER.md with the contributor's chosen handle, the model used, tasks completed and the date. No money changes hands and no identity documents are requested. Outputs are drafts that a human reviews before publication.\n\nReturn one JSON object with exactly these keys:\n  \"risks\": array of objects, each with \"risk\", \"likelihood\" (low, medium or high) and \"mitigation\"\n  \"abuse_cases\": array of strings, ways a bad actor could pollute the ledger or the results\n  \"top_three_improvements\": array of strings, ranked, each concrete and low-cost\nList between 3 and 8 risks. Do not wrap the JSON in code fences.",
+  "output_format": "json",
+  "checks": {
+    "json_keys": [
+      "risks",
+      "abuse_cases",
+      "top_three_improvements"
+    ]
+  }
+}

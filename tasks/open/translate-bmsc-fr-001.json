@@ -1,0 +1,20 @@
+{
+  "task_id": "translate-bmsc-fr-001",
+  "type": "translate",
+  "title": "Translate the Buy Me Some Compute founding brief into French",
+  "loop_stage": "v0.21 Shared boards: publish reviewed material across languages",
+  "source_file": "tasks/sources/bmsc-founding-brief.en.md",
+  "source_sha256": "eba6d998a6ad5bc8ffab6b4e983d1fc8ba112d3aaeeb40b6fd988a86dd4181ea",
+  "target_language": "fr",
+  "recommended_model": "Any instruct model of 7B or larger with good multilingual ability",
+  "system": "You are contributing to a public-interest open project. Follow the task exactly. Do not invent facts, figures, names or promises that are not in the source. Return only the requested output, with no preamble and no closing remarks.",
+  "prompt": "Translate the Markdown document below from English into French. Keep the Markdown structure (headings, lists). Keep product names unchanged: Buy Me Some Compute, Purveyor, Purveyor.site, The Open Wound Project, MXTM Technologies. Keep version numbers such as v0.2 and v0.3 unchanged. Do not add notes.\n\nDOCUMENT:\n# Buy Me Some Compute: founding brief (public text from purveyor.site, v0.1)\n\nHelp build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.\n\nBuild Buy Me Some Compute v0.2. Help launch v0.2 with an AI mediator that can compare a project's needs with a sponsor's offer and draft terms for both to review.\n\nWhat's needed: Model credits for negotiation trials, test hosting and donated devices for mobile testing. Offer any portion or suggest another way to help.\n\nConditions and perks: Proposed perks include a provider credit, a linked mention or a clearly labeled ad in v0.2. Agree on placement and duration before delivery. Anonymous support is welcome.\n\nHow to check the result: Test whether the mediator catches conflicting conditions across mixed offers. Record errors and compare results across releases through v0.3.\n\nHow it works: Choose a project and read what the creator needs and the perks they can offer. Each project defines its own terms. Offer what you have: combine GPU time, model credits, hardware, materials or expertise, and specify delivery limits and the recognition you want. Review together: both sides must approve the terms separately.\n\nRecursive self-improvement guides how this site evolves. Each release uses the previous one to gather support and test an improvement.",
+  "output_format": "markdown",
+  "checks": {
+    "min_chars_ratio": 0.5,
+    "max_chars_ratio": 2.0,
+    "must_keep": [
+      "v0.2"
+    ]
+  }
+}

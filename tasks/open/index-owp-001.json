@@ -1,0 +1,23 @@
+{
+  "task_id": "index-owp-001",
+  "type": "index",
+  "title": "Index the Open Wound Project recovery demo note as structured JSON",
+  "loop_stage": "v0.22 Pooled sponsorship: show which needs remain uncovered",
+  "source_file": "tasks/sources/open-wound-demo-note.en.md",
+  "source_sha256": "d35376b9fe9dfc33ed6ed6d9008b16d91783332649256f238c944dfdae556039",
+  "recommended_model": "Any instruct model of 7B or larger",
+  "system": "You are contributing to a public-interest open project. Follow the task exactly. Do not invent facts, figures, names or promises that are not in the source. Return only the requested output, with no preamble and no closing remarks. Output must be valid JSON and nothing else.",
+  "prompt": "Read the document below and return one JSON object with exactly these keys:\n  \"project\": string, the project name\n  \"summary\": string, at most 40 words\n  \"needs\": array of strings, each a resource the project asks for\n  \"offers_or_perks\": array of strings, recognition or perks mentioned\n  \"constraints\": array of strings, limits, conditions or disclaimers stated\n  \"verification\": array of strings, how results are to be checked, if stated\n  \"versions_mentioned\": array of strings, such as \"v0.2\"\nUse empty arrays when the document states nothing for a key. Do not wrap the JSON in code fences.\n\nDOCUMENT:\n# The Open Wound Project 2.0: recovery demo note (public text from purveyor.site)\n\nThe Open Wound Project: Making Recovery a Collective Achievement.\n\nRecovery demo: follow fictional recovery journeys and explore how people can offer practical help.\n\nThis fictional demo needs JavaScript. No records are collected. No real records, money, or transactions.\n\nCompute comes first. These demos show how a future Purveyor storefront could support collective recovery. Contributions here fund the compute platform alone.",
+  "output_format": "json",
+  "checks": {
+    "json_keys": [
+      "project",
+      "summary",
+      "needs",
+      "offers_or_perks",
+      "constraints",
+      "verification",
+      "versions_mentioned"
+    ]
+  }
+}
