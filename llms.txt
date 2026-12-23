@@ -4,6 +4,12 @@
 
 This file helps agents understand the site without scraping the interface. Machine-readable compute instructions are at https://purveyor.site/compute.json.
 
+## Digital Haute Couture and media
+
+MXTM Technologies offers bespoke digital innovation to executives and institutions, beginning with a concrete challenge, prototype and demonstrable outcome. Discuss a mandate with MXTM on X: https://x.com/veejaytsunamix. The interactive storefront and recovery demonstrators remain simulations, not live commercial or medical services.
+
+The MXTM Media gateway provides [curated YouTube playlists](https://www.youtube.com/@VeeJayTsunamix/playlists), [channel videos](https://www.youtube.com/@VeeJayTsunamix/videos) and the [MXTM Library](https://purveyor.site/mxtm-library/).
+
 ## What is here
 
 Buy Me Some Compute: the founding project, "Build Buy Me Some Compute v0.2". Goal: launch v0.2 with an AI mediator that can compare a project's needs with a sponsor's offer and draft terms for both to review. Needs: model credits for negotiation trials, test hosting and donated devices for mobile testing.
