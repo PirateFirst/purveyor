@@ -1,7 +1,7 @@
 {
   "manifest": "Purveyor.site spare-cycle compute manifest",
-  "manifest_version": "0.1.0-draft",
-  "status": "ready for owner review on a pull request targeting the gh-pages branch; intended to publish at https://purveyor.site after merge",
+  "manifest_version": "1.0.0",
+  "status": "live and published at https://purveyor.site from the gh-pages branch",
   "updated": "2026-12-22",
   "site": "https://purveyor.site",
   "llms_txt": "https://purveyor.site/llms.txt",

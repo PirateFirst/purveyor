@@ -19,6 +19,12 @@ import json
 import os
 import sys
 
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+
+from validate_submission import validate_submission_output  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUBS = os.path.join(ROOT, "submissions")
 LEDGER_JSON = os.path.join(ROOT, "ledger.json")
@@ -75,8 +81,25 @@ def validate(path):
     if sub.get("task_id") and sub["task_id"] != stem:
         problems.append(f"task_id '{sub['task_id']}' does not match file name '{stem}'")
     task_path = os.path.join(ROOT, "tasks", "open", f"{sub.get('task_id')}.json")
+    task = None
     if sub.get("task_id") and not os.path.exists(task_path):
         problems.append("task file not found in tasks/open")
+    elif os.path.exists(task_path):
+        try:
+            with open(task_path, encoding="utf-8") as f:
+                task = json.load(f)
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"unreadable task file: {e}")
+    if task is not None and sub.get("output") is not None:
+        ok, errors, warnings = validate_submission_output(task, sub)
+        # Re-run hard checks here. Contributor auto_check_passed is not trusted.
+        for err in errors:
+            problems.append(err)
+        sub["_validation_warnings"] = warnings
+        if not ok and sub.get("auto_check_passed") is True:
+            problems.append("auto_check_passed is true but output failed validation")
+    elif sub.get("auto_check_passed") is False:
+        problems.append("auto_check_passed is false")
     return sub, problems
 
 
@@ -142,26 +165,34 @@ def main():
 
     if args.check:
         pending = 0
+        failed = 0
         for p in all_submissions():
             sub, problems = validate(p)
             rel = os.path.relpath(p, ROOT)
             if problems:
+                failed += 1
                 print(f"PROBLEM {rel}: " + "; ".join(problems))
                 continue
             state = "in ledger" if entry_id(sub) in known else "pending review"
             if state == "pending review":
                 pending += 1
-            auto = "auto-check ok" if sub.get("auto_check_passed") else "auto-check flagged: " + "; ".join(sub.get("auto_check_notes") or [])
+            warnings = (sub or {}).get("_validation_warnings") or []
+            auto = "auto-check ok"
+            if warnings:
+                auto = "auto-check ok with warnings: " + "; ".join(warnings)
             print(f"{state:14} {rel}  ({auto})")
         print(f"{pending} submission(s) pending review")
-        return 0
+        return 1 if failed else 0
 
     if args.accept:
         today = datetime.date.today().isoformat()
+        refused = 0
+        accepted_any = False
         for p in [x for group in args.accept for x in group]:
             path = p if os.path.isabs(p) else os.path.join(ROOT, p)
             sub, problems = validate(path)
             if problems:
+                refused += 1
                 print(f"refusing {p}: " + "; ".join(problems))
                 continue
             eid = entry_id(sub)
@@ -184,9 +215,11 @@ def main():
                 "submission": os.path.relpath(path, ROOT),
             })
             known.add(eid)
+            accepted_any = True
             print(f"accepted {p}")
-        save_ledger(led)
-        return 0
+        if accepted_any:
+            save_ledger(led)
+        return 1 if refused else 0
 
     if args.rebuild:
         save_ledger(led)

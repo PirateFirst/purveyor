@@ -173,6 +173,6 @@ submissions/
 
 ## Status
 
-Prepared for owner review on a pull request targeting the gh-pages branch. The runner and ledger tools were tested end to end against a mock OpenAI-compatible server on December 22, 2026. They have not yet been run against a real Ollama, LM Studio or exo model. After the owner merges the pull request, these files are intended to publish from gh-pages at https://purveyor.site.
+Published live at https://purveyor.site from the gh-pages branch. The runner and ledger tools were tested end to end against a mock OpenAI-compatible server on December 22, 2026. They have not yet been run against a real Ollama, LM Studio or exo model.
 
 An MXTM Technologies Production · Pirate First | MXTM · #TheEndOfTheWorldIsCancelled

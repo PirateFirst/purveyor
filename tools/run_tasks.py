@@ -27,7 +27,13 @@ import time
 import urllib.error
 import urllib.request
 
-RUNNER_VERSION = "0.1.0"
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
+
+from validate_submission import strip_fences, validate_output  # noqa: E402
+
+RUNNER_VERSION = "0.1.1"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OPEN = os.path.join(ROOT, "tasks", "open")
 SUBS = os.path.join(ROOT, "submissions")
@@ -71,48 +77,13 @@ def list_models(endpoint):
         return f"could not list models: {e}"
 
 
-def strip_fences(text):
-    t = text.strip()
-    m = re.match(r"^```[a-zA-Z]*\s*(.*?)\s*```$", t, flags=re.S)
-    return m.group(1).strip() if m else t
-
-
 def check_output(task, output):
-    """Lightweight automatic checks. They flag problems; a human still reviews."""
-    notes = []
-    ok = True
-    fmt = task.get("output_format")
-    checks = task.get("checks", {})
-    if not output.strip():
-        return False, ["empty output"]
-    if fmt == "json":
-        try:
-            obj = json.loads(strip_fences(output))
-            if not isinstance(obj, dict):
-                ok = False
-                notes.append("JSON output is not an object")
-            else:
-                missing = [k for k in checks.get("json_keys", []) if k not in obj]
-                if missing:
-                    ok = False
-                    notes.append("missing keys: " + ", ".join(missing))
-        except json.JSONDecodeError as e:
-            ok = False
-            notes.append(f"invalid JSON: {e}")
-    if fmt == "markdown":
-        src = ""
-        sf = task.get("source_file")
-        if sf and os.path.exists(os.path.join(ROOT, sf)):
-            with open(os.path.join(ROOT, sf), encoding="utf-8") as f:
-                src = f.read()
-        ratio = len(output) / max(len(src), 1)
-        if src and ratio < checks.get("min_chars_ratio", 0.5):
-            notes.append("translation looks much shorter than the source")
-        if src and ratio > checks.get("max_chars_ratio", 2.0):
-            notes.append("translation looks much longer than the source")
-        for needle in checks.get("must_keep", []):
-            if needle not in output:
-                notes.append(f"expected text not kept: {needle}")
+    """Automatic checks. Hard errors fail; warnings never mask a failure.
+
+    A human still reviews every submission that passes these checks.
+    """
+    ok, errors, warnings = validate_output(task, output)
+    notes = [f"error: {e}" for e in errors] + [f"warning: {w}" for w in warnings]
     return ok, notes
 
 
@@ -215,7 +186,13 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
             f.write("\n")
-        flag = "ok" if result["auto_check_passed"] else "check: " + "; ".join(result["auto_check_notes"])
+        if result["auto_check_passed"]:
+            flag = "ok"
+            if result["auto_check_notes"]:
+                flag = "ok with warnings: " + "; ".join(result["auto_check_notes"])
+        else:
+            flag = "rejected: " + "; ".join(result["auto_check_notes"])
+            failures += 1
         print(f"  saved {os.path.relpath(path, ROOT)}  ({result['seconds']} s, {flag})")
     print("done. review your files, then open a pull request that adds them under submissions/")
     return 1 if failures else 0
