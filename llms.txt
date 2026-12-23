@@ -8,7 +8,15 @@ This file helps agents understand the site without scraping the interface. Machi
 
 MXTM Technologies offers bespoke digital innovation to executives and institutions, beginning with a concrete challenge, prototype and demonstrable outcome. Discuss a mandate with MXTM on X: https://x.com/veejaytsunamix. The interactive storefront and recovery demonstrators remain simulations, not live commercial or medical services.
 
-The MXTM Media gateway provides [curated YouTube playlists](https://www.youtube.com/@VeeJayTsunamix/playlists), [channel videos](https://www.youtube.com/@VeeJayTsunamix/videos) and the [MXTM Library](https://purveyor.site/mxtm-library/).
+The MXTM Media gateway provides [curated YouTube playlists](https://www.youtube.com/@VeeJayTsunamix/playlists), [channel videos](https://www.youtube.com/@VeeJayTsunamix/videos) and the [MXTM Library](https://purveyor.site/mxtm-library/). Executives can browse these seven curated playlists on the homepage before opening YouTube:
+
+- [MXTM Doctrine & Sovereign AI](https://www.youtube.com/playlist?list=PLHCshxGB-cDk) (25 videos)
+- [LITCORE · MXTM Studios](https://www.youtube.com/playlist?list=PLbQOFzz-j4q8) (2 videos)
+- [#VjTsuZik · Original Songs & Anthems](https://www.youtube.com/playlist?list=PLSMWPOkoBQXU) (4 videos)
+- [Tulum & Locality Economics](https://www.youtube.com/playlist?list=PLNJMTIAMleOg) (4 videos)
+- [MXTMVERSE & REDEEMR Fiction](https://www.youtube.com/playlist?list=PLCPi28Z78Apo) (9 videos)
+- [REALID™ Series](https://www.youtube.com/playlist?list=PLRGR5Q7XS4RI) (4 videos)
+- [Pirate Premier · Essais en français](https://www.youtube.com/playlist?list=PLJFFOrQCSpjw) (6 videos)
 
 ## What is here
 
