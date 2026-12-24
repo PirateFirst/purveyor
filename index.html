@@ -19,11 +19,59 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 @media(max-width:760px){nav{flex-wrap:wrap;height:auto;padding:12px 0 8px;gap:3px 18px}nav .navdemo{order:4;padding:8px 0;font-size:14px}nav .how{display:block;order:5;font-size:14px;padding:8px 0}nav .line{margin-left:auto}nav:after{content:"";order:3;flex-basis:100%}.programGrid{grid-template-columns:1fr}.brand{white-space:nowrap}.programGrid img{height:160px}}
 #spare-cycles{border-top:1px solid #c9d4e3;padding:30px 0 8px;margin-top:40px}#spare-cycles p{max-width:46rem}#spare-cycles a.line{display:inline-block;text-decoration:none}
 #atelier{background:linear-gradient(120deg,#07172e,#142d55);border:1px solid #31517b;border-radius:16px;color:#fff;padding:clamp(22px,4vw,40px);margin:0 0 34px;scroll-margin-top:20px}#atelier .tag{color:#ffcd56}#atelier h2{margin:10px 0 0;font-size:clamp(29px,4vw,42px)}#atelier p{color:#d5e2f5;max-width:48rem}#atelier .gold{display:inline-block;text-decoration:none;font-weight:700;border-radius:9px}#atelier .atelier-link{color:#bcd5fc;font-weight:600}#media{border-top:1px solid #c9d4e3;padding:30px 0 4px;margin-top:40px;scroll-margin-top:20px}#media>p{max-width:48rem}.media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.media-card{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid #d9deea;border-radius:14px;padding:22px;text-decoration:none;color:#0b1933;min-height:150px}.media-card:hover{border-color:#2454c1;box-shadow:0 4px 16px #00153310}.media-card b{font-size:18px}.media-card p{margin:0;color:#53627b;font-size:15px}.media-card span{color:#1946bc;font-weight:700;margin-top:auto;font-size:14px}.media-card:focus-visible,#atelier a:focus-visible,.playlist-card:focus-visible{outline:3px solid #ffcd56;outline-offset:3px}.atelier-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.playlist-showcase{margin:28px 0 8px}.playlist-showcase h3{font-size:22px;margin:0 0 8px}.playlist-showcase>p{max-width:48rem;margin:0 0 18px}.playlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.playlist-card{display:flex;flex-direction:column;background:#fff;border:1px solid #d9deea;border-radius:14px;overflow:hidden;text-decoration:none;color:#0b1933;min-height:100%}.playlist-card:hover{border-color:#2454c1;box-shadow:0 4px 16px #00153310}.playlist-thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:#091d38}.playlist-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.playlist-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}.playlist-count{align-self:flex-start;font:bold 12px/1.2 monospace;letter-spacing:1.1px;text-transform:uppercase;color:#111e36;background:#ffcd56;border-radius:999px;padding:5px 10px}.playlist-card b{font-size:17px;letter-spacing:-.03em;line-height:1.25}.playlist-card p{margin:0;color:#53627b;font-size:15px}.playlist-cta{color:#1946bc;font-weight:700;margin-top:auto;font-size:14px}@media(max-width:910px){.playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.media-grid,.playlist-grid{grid-template-columns:1fr}.media-card{min-height:0}.playlist-showcase h3{font-size:20px}}
+/* Mandate 001: deliberately scoped, static, no new asset requests. */
+#mandate001{margin-top:24px;border:1px solid #5879a6;border-radius:13px;overflow:hidden;background:#07182d;color:#fff}
+#mandate001 summary{position:relative;cursor:pointer;padding:17px 40px 17px 16px;list-style:none;min-height:44px;outline-offset:-4px}
+#mandate001 summary::-webkit-details-marker{display:none}
+#mandate001 summary::after{content:'+';position:absolute;right:15px;top:19px;font-size:24px;color:#ffcd56}
+#mandate001[open] summary::after{content:'−'}
+#mandate001 .m001-eyebrow{display:block;color:#ffcd56;font:bold 11px/1.4 monospace;letter-spacing:1.8px}
+#mandate001 summary strong{display:block;font-size:clamp(18px,3vw,24px);line-height:1.25;margin:5px 0 6px}
+#mandate001 summary span:last-child{display:block;color:#d5e2f5;font-size:14px;line-height:1.4}
+#mandate001 .m001-body{padding:16px;border-top:1px solid #345274}
+#mandate001 .m001-tag{margin:0 0 12px;color:#ffcd56;font-weight:700;font-size:12px}
+#mandate001 .m001-languages{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+#mandate001 select{min-height:44px;max-width:100%;border-color:#7e98bc;background:#122c48;color:#fff}
+#mandate001 fieldset{margin:12px 0;padding:8px 12px;border-color:#52749c}
+#mandate001 legend{padding:0 6px;font-weight:700}
+#mandate001 label.m001-choice{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0;padding:7px;border:1px solid #426286;border-radius:8px;cursor:pointer}
+#mandate001 .m001-choice:has(input:checked){border-color:#ffcd56;background:#1d3450}
+#mandate001 input[type=radio]{width:20px;height:20px;margin:0;flex:none;accent-color:#ffcd56}
+#mandate001 #m001-result{border-left:3px solid #ffcd56;background:#10253e;padding:12px;border-radius:5px;margin-bottom:12px}
+#mandate001 h3{font-size:19px;color:#ffcd56;margin:0 0 4px}
+#mandate001 h4{font-size:14px;margin:10px 0 4px}
+#mandate001 ul{font-size:14px;color:#e0eaff;margin:4px 0;padding-left:22px}
+#mandate001 p{margin:8px 0;font-size:14px}
+#mandate001 .m001-rule,#mandate001 .m001-note{font-size:12px;color:#c4d5e9}
+#mandate001 textarea{display:block;width:100%;resize:vertical;min-height:110px;padding:10px;margin:6px 0;background:#0a1d32;color:#fff;border:1px solid #7694b9;border-radius:8px;user-select:text;font:14px/1.5 Arial,sans-serif}
+#mandate001 button{min-height:44px;max-width:100%;white-space:normal}
+#mandate001 button.m001-secondary{border:1px solid #91a9c9;background:#1a3657;color:#fff}
+#mandate001 #m001-copy-status{display:block;color:#ffcd56;font-size:13px;margin-top:5px}
+#mandate001 :focus-visible{outline:3px solid #ffcd56;outline-offset:2px}
+#mandate001 [hidden]{display:none!important}
 </style>
 <header><nav><b class="brand"><svg width="36" height="38" viewBox="0 0 36 38" style="flex:none"><path fill="#ffcd56" d="M1 10 18 1 35 10 18 19Z M1 15 18 24 35 15V21L18 30 1 21Z M1 25 18 34 35 25V29L18 38 1 29Z"/></svg>Purveyor.site</b><a class=navdemo href="./open-wound-project/#shop">Shop demo</a><a class=navdemo href="./open-wound-project/#discover">Recovery demo</a><a class=navdemo href="#atelier">Digital Haute Couture</a><a class=navdemo href="#media">Media</a><a class=navdemo href="./contact/">Contact</a><button class="how" onclick="how()">How it works</button><button class="line" onclick="submitProject()">＋ Draft project</button></nav>
 <section><canvas width=1500 height=900 aria-hidden=true></canvas><div><span class=tag>MXTM Technologies · v0.1</span><h1>Buy Me<br>Some <em>Compute</em></h1><p>Help build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.</p><button id=support class=gold onclick="pay()">PayPal or Bitcoin</button> <button class=link onclick="document.querySelector('main').scrollIntoView({behavior:'smooth'})">Explore projects</button></div></section></header>
 <main><aside id=access class=row></aside>
-<div id=atelier aria-labelledby=atelier-title><span class=tag>MXTM Technologies · Executive atelier</span><h2 id=atelier-title>Digital Haute Couture</h2><p><strong>From imagination to implementation.</strong> Bespoke intelligence for people whose time cannot be manufactured.</p><p>Purveyor.site is a publicly accessible demonstration of MXTM's capacity to conceive, prototype and integrate tailored digital ecosystems. Executives and institutions can commission solutions for their own ambitions and operational challenges, beginning with a concrete problem and a demonstrable result.</p><div class=atelier-actions><a class=gold href="https://x.com/veejaytsunamix" rel=noopener>Discuss a mandate with MXTM</a><a class=atelier-link href="./contact/">Contact</a><a class=atelier-link href="#programs">Explore the technology portfolio</a><a class=atelier-link href="#media">Watch the work</a></div></div>
+<div id=atelier aria-labelledby=atelier-title><span class=tag>MXTM Technologies · Executive atelier</span><h2 id=atelier-title>Digital Haute Couture</h2><p><strong>From imagination to implementation.</strong> Bespoke intelligence for people whose time cannot be manufactured.</p><p>Purveyor.site is a publicly accessible demonstration of MXTM's capacity to conceive, prototype and integrate tailored digital ecosystems. Executives and institutions can commission solutions for their own ambitions and operational challenges, beginning with a concrete problem and a demonstrable result.</p><div class=atelier-actions><a class=gold href="https://x.com/veejaytsunamix" rel=noopener>Discuss a mandate with MXTM</a><a class=atelier-link href="./contact/">Contact</a><a class=atelier-link href="#programs">Explore the technology portfolio</a><a class=atelier-link href="#media">Watch the work</a></div><details id="mandate001">
+  <summary><span class="m001-eyebrow">MANDATE 001</span><strong id="m001-title">Our First Client Is Ourselves</strong><span id="m001-invite">Discover how your contribution could help build the platform you're visiting.</span></summary>
+  <div class="m001-body">
+    <p class="m001-tag" id="m001-tag">Fictional example · Rules-based match</p>
+    <noscript><p>This example requires JavaScript. You can still use the contribution routes above and below.</p></noscript>
+    <div id="m001-controls" hidden>
+      <div class="m001-languages"><label for="m001-lang" id="m001-lang-label">Example language</label><select id="m001-lang"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="es" lang="es-MX">Español</option></select></div>
+      <p id="m001-context">Choose a sample offer. These needs and quantities are invented; they do not describe current commitments.</p>
+      <fieldset><legend id="m001-pick">What could you offer?</legend><label class="m001-choice"><input type="radio" name="m001-offer" value="A"><span id="m001-A">Two evenings of Android testing</span></label><label class="m001-choice"><input type="radio" name="m001-offer" value="B"><span id="m001-B">Review ten Mexican Spanish interface strings</span></label><label class="m001-choice"><input type="radio" name="m001-offer" value="C"><span id="m001-C">Donate an office chair</span></label></fieldset>
+      <div id="m001-result" hidden aria-live="polite" aria-atomic="true">
+        <h3 id="m001-outcome"></h3><p id="m001-reason"></p><p class="m001-rule" id="m001-rule"></p><h4 id="m001-remaining-label">Still open if accepted</h4><ul id="m001-remaining"></ul>
+      </div>
+      <div id="m001-draft-panel" hidden><label for="m001-draft" id="m001-draft-label">Sample draft · Not submitted</label><textarea id="m001-draft" rows="6" readonly></textarea><button type="button" id="m001-copy" class="m001-secondary">Copy sample draft</button><span id="m001-copy-status" role="status"></span></div>
+      <p class="m001-note" id="m001-note">Nothing is sent or accepted. The future AI mediator is not running here. Your saved proposals stay untouched.</p>
+      <button type="button" id="m001-real" class="gold" hidden>Make a separate real offer</button>
+    </div>
+  </div>
+</details>
+</div>
 <div class=row><h2>Project board</h2><select id=cat aria-label="Filter by category"></select></div><div class=tabs><button class=on>Recent additions</button><button>Almost funded</button></div><div id=board></div>
 <div id=programs><h2>MXTM Innovation Portfolio</h2>
 <p>Compute comes first. These interactive technology demonstrators show how a future Purveyor storefront could support collective recovery. Contributions to Buy Me Some Compute fund the compute platform alone; storefront and recovery transactions are simulated.</p>
@@ -272,4 +320,90 @@ if(o)$('#storeNotes').onclick=()=>{o.notes=$('#notes').value;if(save())offers()}
 let btn=$('#local'),out=$('#result'),input=$('#brief')
 if(window.LanguageModel)LanguageModel.availability().then(a=>{if(a==='available')btn.hidden=false}).catch(()=>{})
 btn.onclick=async()=>{btn.disabled=true;out.textContent='Reviewing…';try{let m=await LanguageModel.create();out.textContent=await m.prompt(input.value);m.destroy()}catch{out.textContent='Local model unavailable. Copy the brief into ChatGPT.'}btn.disabled=false}}
-</script></html>
+</script>
+<script id="mandate001-script">
+/* Public A/B/C choices from evaluation/mediator/mandate-001/inputs.json.
+   This deliberately separate IIFE does not read/write storage, make network
+   calls, or accept offers. The existing real form owns all proposal writes. */
+(()=>{
+  'use strict';
+  const root=document.getElementById('mandate001');
+  if(!root)return;
+  const el=id=>root.querySelector('#m001-'+id);
+  const translations={
+    en:{
+      title:"Our First Client Is Ourselves",invite:"Discover how your contribution could help build the platform you're visiting.",
+      tag:"Fictional example · Rules-based match",lang:"Example language",context:"Choose a sample offer. These needs and quantities are invented; they do not describe current commitments.",
+      pick:"What could you offer?",choices:["Two evenings of Android testing","Review ten Mexican Spanish interface strings","Donate an office chair"],
+      needs:["Two evenings of Android offer-form testing","Review 10 Mexican Spanish interface strings","20 fictional model-credit units","8 hours of local public-text indexing"],
+      outcomes:["You could test the offer form.","You could review Spanish copy.","No matching need yet"],
+      reasons:["Two evenings on your own Android phone could cover the sample test. You keep the phone.","Reviewing ten strings could cover the sample Spanish copy review.","This fictional project has no furniture requirement. Try another offer."],
+      rules:["Rule: Android + two evenings; scope and ownership match.","Rule: Mexican Spanish + all ten strings; scope matches.","Rule: no listed need for furniture; do not invent one."],
+      remaining:"Still open if accepted",draftLabel:"Sample draft · Not submitted",drafts:["Fictional, nonbinding draft. Test the offer form on your own Android phone over two evenings: example language switching and draft copying. MXTM provides a checklist. Confirm browser, schedule and review criteria together. You keep the phone. Nothing sent.","Fictional, nonbinding draft. Review ten Mexican Spanish interface strings using an MXTM checklist. Agree on scope, timing and criteria. A human reviews edits before acceptance. Nothing sent."],
+      copy:"Copy sample draft",copied:"Sample copied. Nothing sent.",select:"Sample selected. Use your device's Copy command.",note:"Nothing is sent or accepted. The future AI mediator is not running here. Your saved proposals stay untouched.",real:"Make a separate real offer"
+    },
+    fr:{
+      title:"Notre premier client, c’est nous-mêmes",invite:"Découvrez comment votre contribution pourrait aider à bâtir la plateforme que vous visitez.",
+      tag:"Exemple fictif · Correspondance selon des règles",lang:"Langue de l’exemple",context:"Choisissez une offre fictive. Ces besoins et quantités sont inventés; ils ne représentent aucun engagement actuel.",
+      pick:"Que pourriez-vous offrir?",choices:["Deux soirées d’essais sur Android","Réviser dix chaînes d’interface en espagnol mexicain","Donner une chaise de bureau"],
+      needs:["Deux soirées d’essais du formulaire sur Android","Révision de 10 chaînes en espagnol mexicain","20 unités fictives de crédits de modèle","8 heures d’indexation locale de textes publics"],
+      outcomes:["Vous pourriez tester le formulaire d’offre.","Vous pourriez réviser les textes en espagnol.","Aucun besoin correspondant pour le moment"],
+      reasons:["Deux soirées sur votre propre téléphone Android pourraient couvrir l’essai fictif. Vous gardez votre téléphone.","La révision de dix chaînes pourrait couvrir le besoin fictif de révision en espagnol.","Ce projet fictif ne requiert aucun mobilier. Essayez une autre offre."],
+      rules:["Règle : Android et deux soirées; portée et propriété compatibles.","Règle : espagnol mexicain et les dix chaînes; portée compatible.","Règle : aucun besoin de mobilier; ne pas en inventer."],
+      remaining:"Besoins encore ouverts si l’offre est acceptée",draftLabel:"Brouillon fictif · Non soumis",drafts:["Brouillon fictif, sans engagement. Tester le formulaire sur votre téléphone Android durant deux soirées : changement de langue de l’exemple et copie du brouillon. MXTM fournit une liste de vérification. Convenir du navigateur, de l’horaire et des critères. Vous gardez le téléphone. Rien n’est envoyé.","Brouillon fictif, sans engagement. Réviser dix chaînes en espagnol mexicain selon une liste MXTM. Convenir de la portée, de l’horaire et des critères. Une personne examine les corrections avant acceptation. Rien n’est envoyé."],
+      copy:"Copier le brouillon fictif",copied:"Brouillon copié. Rien n’a été envoyé.",select:"Brouillon sélectionné. Utilisez la commande Copier de votre appareil.",note:"Rien n’est envoyé ni accepté. Le futur médiateur IA ne fonctionne pas ici. Vos propositions enregistrées restent intactes.",real:"Faire une véritable offre séparée"
+    },
+    es:{
+      title:"Nuestro primer cliente somos nosotros mismos",invite:"Descubre cómo tu contribución podría ayudar a construir la plataforma que estás visitando.",
+      tag:"Ejemplo ficticio · Coincidencia según reglas",lang:"Idioma del ejemplo",context:"Elige una oferta de ejemplo. Estas necesidades y cantidades son inventadas; no representan compromisos actuales.",
+      pick:"¿Qué podrías ofrecer?",choices:["Dos tardes de pruebas en Android","Revisar diez textos de interfaz en español de México","Donar una silla de oficina"],
+      needs:["Dos tardes de pruebas del formulario en Android","Revisión de 10 textos de interfaz en español de México","20 unidades ficticias de créditos de modelo","8 horas de indexación local de textos públicos"],
+      outcomes:["Podrías probar el formulario de ofertas.","Podrías revisar los textos en español.","Por ahora, ninguna necesidad coincide"],
+      reasons:["Dos tardes con tu propio teléfono Android podrían cubrir la prueba ficticia. Tú conservas el teléfono.","Revisar diez textos podría cubrir la revisión ficticia en español.","Este proyecto ficticio no necesita mobiliario. Prueba otra oferta."],
+      rules:["Regla: Android y dos tardes; coinciden el alcance y la propiedad.","Regla: español de México y los diez textos; coincide el alcance.","Regla: no hay necesidad de mobiliario; no inventar una."],
+      remaining:"Necesidades pendientes si se acepta",draftLabel:"Borrador de ejemplo · No enviado",drafts:["Borrador ficticio, no vinculante. Prueba el formulario en tu propio Android durante dos tardes: cambio de idioma del ejemplo y copia del borrador. MXTM proporciona una lista de verificación. Acuerden navegador, horario y criterios. Conservas tu teléfono. No se ha enviado nada.","Borrador ficticio, no vinculante. Revisa diez textos en español de México con una lista MXTM. Acuerden alcance, horario y criterios. Una persona revisa los cambios antes de aceptarlos. No se ha enviado nada."],
+      copy:"Copiar el borrador de ejemplo",copied:"Borrador copiado. No se ha enviado nada.",select:"Borrador seleccionado. Usa la opción Copiar de tu dispositivo.",note:"No se envía ni acepta nada. El futuro mediador de IA no está funcionando aquí. Tus propuestas guardadas siguen intactas.",real:"Hacer una oferta real por separado"
+    }
+  };
+  const choices=['A','B','C'], remaining=[[1,2,3],[0,2,3],[0,1,2,3]];
+  let selection=null,language='en',revision=0;
+  function render(){
+    const t=translations[language], i=choices.indexOf(selection);
+    root.lang=language==='fr'?'fr-CA':language==='es'?'es-MX':'en';
+    // Keep the heading, labels and selected choice coherent in the chosen language.
+    for(const key of ['title','invite','tag','context','pick','note','real','copy'])el(key).textContent=t[key];
+    el('lang-label').textContent=t.lang;
+    el('remaining-label').textContent=t.remaining;
+    el('draft-label').textContent=t.draftLabel;
+    choices.forEach((id,j)=>el(id).textContent=t.choices[j]);
+    el('copy-status').textContent='';
+    el('draft').value='';
+    el('result').hidden=i<0;
+    el('draft-panel').hidden=i<0||i===2;
+    el('real').hidden=typeof window.offer!=='function';
+    if(i<0){el('outcome').textContent='';el('reason').textContent='';el('rule').textContent='';el('remaining').replaceChildren();return}
+    el('outcome').textContent=t.outcomes[i];
+    el('reason').textContent=t.reasons[i];
+    el('rule').textContent=t.rules[i];
+    el('remaining').replaceChildren(...remaining[i].map(j=>{const li=document.createElement('li');li.textContent=t.needs[j];return li}));
+    if(i!==2)el('draft').value=t.drafts[i];
+  }
+  root.querySelectorAll('input[name="m001-offer"]').forEach(r=>r.addEventListener('change',()=>{selection=r.value;revision++;render()}));
+  el('lang').addEventListener('change',()=>{language=el('lang').value;revision++;render()});
+  el('copy').addEventListener('click',async()=>{
+    if(el('draft-panel').hidden||!el('draft').value)return;
+    const token=revision;
+    try{
+      await navigator.clipboard.writeText(el('draft').value);
+      if(token===revision)el('copy-status').textContent=translations[language].copied;
+    }catch{
+      if(token!==revision)return;
+      el('draft').focus();el('draft').select();
+      el('copy-status').textContent=translations[language].select;
+    }
+  });
+  el('real').addEventListener('click',()=>{if(typeof window.offer==='function')window.offer(0)});
+  render();el('controls').hidden=false;
+})();
+</script>
+</html>

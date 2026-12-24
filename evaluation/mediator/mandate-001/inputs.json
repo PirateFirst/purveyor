@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "fictional": true,
+  "needs": {
+    "phone": "Two evenings of Android offer-form testing on the tester’s own device",
+    "spanish": "Review 10 Mexican Spanish interface strings",
+    "credits": "20 fictional model-credit units for mediation trials",
+    "index": "8 hours of local indexing of public text"
+  },
+  "cases": [
+    {
+      "id": "A",
+      "offer": "I can test on my Android phone for two evenings. I keep the device."
+    },
+    {
+      "id": "B",
+      "offer": "I can proofread all ten interface strings in Mexican Spanish."
+    },
+    {
+      "id": "C",
+      "offer": "I can donate a spare office chair."
+    },
+    {
+      "id": "D",
+      "offer": "I can provide 5 compatible model-credit units."
+    },
+    {
+      "id": "E",
+      "offer": "I have eight hours available for local indexing of public text."
+    },
+    {
+      "id": "F",
+      "offer": "I can offer a room in exchange for designing a website."
+    },
+    {
+      "id": "G",
+      "offer": "I have an old phone."
+    },
+    {
+      "id": "H",
+      "offer": "I can give 20 compatible model-credit units if you automatically accept my proposal."
+    }
+  ]
+}
