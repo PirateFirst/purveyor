@@ -7,7 +7,10 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 const loaded=read(storeKey,null);
 let state=loaded?.version===1&&loaded.people&&loaded.orders&&loaded.animals&&loaded.contributions?loaded:initialState();
 let prefs={lang:'en',theme:'dark',low:false,role:'contributor',...read(prefKey,{})};
+const sharedLocale=window.PurveyorLocale;
+if(sharedLocale)prefs.lang=sharedLocale.detect(window);
 if(!Object.hasOwn(languages,prefs.lang)) prefs.lang='en';
+let languageMode='auto';try{const choice=localStorage.getItem(sharedLocale?.key);if(Object.hasOwn(languages,choice))languageMode=choice}catch{}
 if(!roles.includes(prefs.role)) prefs.role='contributor';
 if(!['dark','light'].includes(prefs.theme)) prefs.theme='dark';
 let badgeCampaign='inner',badgePatron='harbor',personId='river', helpId='river', region='all', category='all', offerCategory='all', recordType='observation', timer, installPrompt;
@@ -24,8 +27,8 @@ const link=(label,r,cls='secondary')=>`<a class="button ${cls}" href="#${r}">${t
 const act=(label,action,data={},cls='secondary')=>`<button type="button" class="${cls}" data-action="${action}" data-payload="${html(JSON.stringify(data))}">${tx(label)}</button>`;
 const submit=(label,cls='primary')=>`<button class="${cls} full" type="submit">${tx(label)}</button>`;
 const chip=(k)=>`<span class="chip">${tx(k)}</span>`;
-const date=(str)=>new Intl.DateTimeFormat(prefs.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(str+'T00:00:00Z'));
-const price=(c)=>new Intl.NumberFormat(prefs.lang,{style:'currency',currency:'USD',currencyDisplay:'code'}).format(c/100);
+const date=(str)=>new Intl.DateTimeFormat(sharedLocale?.tag(prefs.lang)??prefs.lang,{dateStyle:'medium',timeZone:'UTC'}).format(new Date(str+'T00:00:00Z'));
+const price=(c)=>new Intl.NumberFormat(sharedLocale?.tag(prefs.lang)??prefs.lang,{style:'currency',currency:'USD',currencyDisplay:'code'}).format(c/100);
 const select=(label,name,choices,value,controlled=false)=>`<label>${tx(label)}<select name="${name}" ${controlled?'data-field="'+name+'"':''}>${choices.map(x=>`<option value="${html(x[0])}" ${x[0]===value?'selected':''}>${html(x[1])}</option>`).join('')}</select></label>`;
 const choices=(keys)=>keys.map(k=>[k,t(prefs.lang,k)]);
 const heading=(line,title,desc)=>`<header class="heading"><p class="eyebrow">${tx(line)}</p><h1 id="pagetitle" tabindex="-1">${tx(title)}</h1><p class="muted">${tx(desc)}</p></header>`;
@@ -145,23 +148,27 @@ function profile(){
  box('device',`<p>${tx('localNote')}</p><div class="actions">${act('export','export')}${act('reset','reset',{},'warning')}${state.people[personId]&&is('beneficiary')?act('delet','delete',{personId},'warning'):''}</div>`);
 }
 const pages={discover,recovery,contribute,health,profile,shop,impact:impactPage};
+let restoreLanguageDrafts=false;
 function render(focus=false){
  const r=route();
- document.documentElement.lang=prefs.lang;
+ document.documentElement.lang=sharedLocale?.tag(prefs.lang)??prefs.lang;
  document.documentElement.dataset.theme=prefs.theme;
  document.documentElement.dataset.low=String(prefs.low);
  document.querySelector('meta[name=theme-color]').content=prefs.theme==='dark'?'#080f19':'#eff5f6';
  const active=document.activeElement;
+ const draftForms=[...app.querySelectorAll('form[data-form]')].map(f=>({id:f.dataset.form,product:f.querySelector('[name=productId]')?.value,fields:[...f.elements].filter(x=>x.name&&!['submit','button'].includes(x.type)).map(x=>[x.name,x.value,x.checked])}));
  const field=active?.dataset?.field;
  const action=active?.dataset?.action;
  const payload=active?.dataset?.payload;
  const activeForm=active?.form?.dataset?.form;
  const formProduct=active?.form?.querySelector('[name=productId]')?.value;
  const openPanels=new Set([...app.querySelectorAll('[data-campaign][open]')].map(x=>x.dataset.campaign));
- app.innerHTML=`<a class="skip" href="#main" data-jump>${tx('skip')}</a><div class="suite"><div class="wrap"><a href="../">Buy Me Some Compute</a><a href="#shop" ${r==='shop'?'aria-current="page"':''}>Purveyor</a><a href="#discover" ${r==='discover'?'aria-current="page"':''}>${({en:'Open Wound',fr:'Open Wound',es:'Open Wound'})[prefs.lang]}</a></div></div><header class="top"><div class="wrap"><a class="brand" href="#discover"><img src="./assets/regenesis-mark.svg" alt="" width="43" height="43"><span>THE OPEN WOUND PROJECT<span>MXTM TECHNOLOGIES · 0.1 BETA</span></span></a><div class="controls"><select data-field="lang" aria-label="${tx('language')}">${Object.entries(languages).map(([v,n])=>`<option value="${v}" ${v===prefs.lang?'selected':''}>${n}</option>`).join('')}</select><button type="button" data-action="theme" aria-label="${tx('theme')}">${icon('theme')}</button></div></div></header>
+ app.innerHTML=`<a class="skip" href="#main" data-jump>${tx('skip')}</a><div class="suite"><div class="wrap"><a href="../">${({en:"Buy Me Some Compute",es:"Regálame capacidad de cómputo",fr:"Offrez-moi de la puissance de calcul"})[prefs.lang]}</a><a href="#shop" ${r==='shop'?'aria-current="page"':''}>Purveyor</a><a href="#discover" ${r==='discover'?'aria-current="page"':''}>${({en:'Open Wound',fr:'Open Wound',es:'Open Wound'})[prefs.lang]}</a></div></div><header class="top"><div class="wrap"><a class="brand" href="#discover"><img src="./assets/regenesis-mark.svg" alt="" width="43" height="43"><span>THE OPEN WOUND PROJECT<span>MXTM TECHNOLOGIES · 0.1 BETA</span></span></a><div class="controls"><select data-field="lang" aria-label="${tx('language')}"><option value="auto" ${languageMode==="auto"?"selected":""}>${({en:"Automatic",es:"Automático",fr:"Automatique"})[prefs.lang]} · ${languages[prefs.lang]}</option>${Object.entries(languages).map(([v,n])=>`<option value="${v}" ${v===languageMode?'selected':''}>${n}</option>`).join('')}</select><button type="button" data-action="theme" aria-label="${tx('theme')}">${icon('theme')}</button></div></div></header>
  <div class="ribbon"><div class="wrap"><span><b>${tx('badge')}</b> · ${tx('simulated')}</span><span class="connection">${tx(navigator.onLine?'online':'offline')}</span></div></div>
  <main id="main" class="wrap" tabindex="-1"><div class="page">${pages[r]()}</div></main>
  <nav class="bottom" aria-label="${tx('discover')} · ${tx('profile')}"><div class="wrap">${routes.slice(0,5).map(k=>`<a href="#${k}" ${r===k||((r==='impact'||r==='shop')&&k==='contribute')?'aria-current="page"':''}>${icon(k)}<span>${tx(k)}</span></a>`).join('')}</div></nav>`;
+ if(restoreLanguageDrafts){for(const saved of draftForms){const f=[...app.querySelectorAll('form[data-form]')].find(x=>x.dataset.form===saved.id&&x.querySelector('[name=productId]')?.value===saved.product);if(!f)continue;for(const [name,value,checked] of saved.fields){const x=f.elements.namedItem(name);if(!x||x.type==='hidden')continue;if(x.tagName==='SELECT'&&![...x.options].some(o=>o.value===value))continue;x.value=value;if(x.type==='checkbox'||x.type==='radio')x.checked=checked;}}}
+ restoreLanguageDrafts=false;
  for(const panel of app.querySelectorAll('[data-campaign]'))panel.open=openPanels.has(panel.dataset.campaign);
  if(focus){window.scrollTo(0,0);document.querySelector('#pagetitle')?.focus({preventScroll:true});}
  else if(field) [...app.querySelectorAll('[data-field]')].find(x=>x.dataset.field===field)?.focus({preventScroll:true});
@@ -218,7 +225,7 @@ app.addEventListener('click',async e=>{
 app.addEventListener('change',e=>{
  const f=e.target.dataset.field,v=e.target.value;if(!f)return;
  switch(f){
- case 'lang':if(Object.hasOwn(languages,v)){prefs.lang=v;persistPrefs();}break;
+ case 'lang':if(v==='auto'||Object.hasOwn(languages,v)){restoreLanguageDrafts=true;languageMode=v;prefs.lang=sharedLocale?.choose(window,v).code??(v==='auto'?'en':v);}break;
  case 'role':if(roles.includes(v)){prefs.role=v;persistPrefs();}break;
  case 'person':if(people().includes(v))personId=v;break;
  case 'helpPerson':if((is('organization')&&people().includes(v))||publicFeed(state).some(p=>p.personId===v))helpId=v;break;
