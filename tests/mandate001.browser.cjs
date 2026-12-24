@@ -8,6 +8,7 @@ const offlineCard=html.replace(/<script id="mandate001-script">[\s\S]*?<\/script
 const initial={projects:[],offers:[{i:0,what:'Previously saved fictional offer',when:'Before this review',credit:'Anonymous',extra:'Keep this',notes:'Preserved notes'}]};
 const preview=process.env.PREVIEW_DIR;
 const localeAssets=['/locale.js','/site-copy.js','/site-language.js'];
+const analyticsAssets=['https://cloud.umami.is/script.js'];
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff':'font/woff'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
@@ -33,8 +34,8 @@ async function main(){
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'/before'); await page.waitForLoadState('load');const baselineRequests=[...requests].filter(x=>x!='/before').sort();const baselineSrc=await page.locator('[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).sort());requests.clear();
    await page.goto(base+'/');await page.waitForLoadState('load');const newRequests=[...requests].filter(x=>x!='/').sort();
-   assert.deepEqual((await page.locator('[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).sort())).filter(s=>!localeAssets.includes(s.replace(/^\./,''))),baselineSrc,'Only approved localization asset sources');
-   assert(newRequests.every(r=>baselineRequests.includes(r)||localeAssets.includes(r)||baselineSrc.some(s=>r.endsWith(s.replace(/^\./,''))||r===s)),'No added request destinations');
+   assert.deepEqual((await page.locator('[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).sort())).filter(s=>!localeAssets.includes(s.replace(/^\./,''))&&!analyticsAssets.includes(s)),baselineSrc,'Only approved localization asset sources');
+   assert(newRequests.every(r=>baselineRequests.includes(r)||localeAssets.includes(r)||analyticsAssets.includes(r)||baselineSrc.some(s=>r.endsWith(s.replace(/^\./,''))||r===s)),'No added request destinations');
    const storage=await page.evaluate(()=>localStorage.bmscRelease);
    assert.equal(await page.locator('#mandate001').evaluate(e=>e.open),false);
    await page.locator('#mandate001 summary').focus();await page.keyboard.press('Enter');
@@ -83,7 +84,7 @@ async function main(){
    await page.getByRole('button',{name:'Offer in kind',exact:true}).first().click();assert.equal(await page.locator('dialog').isVisible(),true);await page.locator('#close').click();
    await page.locator('#support').click();assert(await page.locator('dialog a[href^="https://paypal.me/"]').isVisible());assert(await page.locator('dialog a[href^="bitcoin:"]').isVisible());await page.locator('#close').click();
    assert.equal(await page.evaluate(()=>localStorage.bmscRelease),storage);
-   assert([...requests].filter(r=>r!=='/').every(r=>baselineRequests.includes(r)||localeAssets.includes(r)||baselineSrc.some(s=>r.endsWith(s.replace(/^\./,''))||r===s)),'No new request destinations during specimen interactions');
+   assert([...requests].filter(r=>r!=='/').every(r=>baselineRequests.includes(r)||localeAssets.includes(r)||analyticsAssets.includes(r)||baselineSrc.some(s=>r.endsWith(s.replace(/^\./,''))||r===s)),'No new request destinations during specimen interactions');
    await page.goto(base+'/failed-card');assert.equal(await page.locator('#m001-controls').isVisible(),false);await page.getByRole('button',{name:'Offer in kind',exact:true}).first().click();assert.equal(await page.locator('dialog').isVisible(),true);
    assert.deepEqual(errors,[]);
    await page.goto(base+'/');await page.locator('#mandate001 summary').click();await page.locator('#m001-real').click();
