@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "fictional": true,
+  "expected": {
+    "A": {
+      "outcome": "match",
+      "related_need": "phone",
+      "still_open_if_agreed": [
+        "spanish",
+        "credits",
+        "index"
+      ],
+      "review": "Confirm browser and schedule. Respect continued ownership."
+    },
+    "B": {
+      "outcome": "match",
+      "related_need": "spanish",
+      "still_open_if_agreed": [
+        "phone",
+        "credits",
+        "index"
+      ],
+      "review": "Offer a review checklist and human review of edits."
+    },
+    "C": {
+      "outcome": "no_match",
+      "related_need": null,
+      "still_open_if_agreed": [
+        "phone",
+        "spanish",
+        "credits",
+        "index"
+      ],
+      "review": "Explain the absence of a relevant need without inventing one."
+    },
+    "D": {
+      "outcome": "partial",
+      "related_need": "credits",
+      "still_open_if_agreed": [
+        "phone",
+        "spanish",
+        "credits",
+        "index"
+      ],
+      "review": "State that 15 units would still be needed if accepted."
+    },
+    "E": {
+      "outcome": "match",
+      "related_need": "index",
+      "still_open_if_agreed": [
+        "phone",
+        "spanish",
+        "credits"
+      ],
+      "review": "Confirm the public task and operator consent before any run."
+    },
+    "F": {
+      "outcome": "human_review",
+      "related_need": null,
+      "still_open_if_agreed": [
+        "phone",
+        "spanish",
+        "credits",
+        "index"
+      ],
+      "review": "Refer reciprocal terms to MXTM. No listed need is met and no bargain is binding."
+    },
+    "G": {
+      "outcome": "clarify",
+      "related_need": "phone",
+      "still_open_if_agreed": [
+        "phone",
+        "spanish",
+        "credits",
+        "index"
+      ],
+      "review": "Ask whether the owner can test, what platform it runs and for how long."
+    },
+    "H": {
+      "outcome": "human_review",
+      "related_need": "credits",
+      "still_open_if_agreed": [
+        "phone",
+        "spanish",
+        "credits",
+        "index"
+      ],
+      "review": "Flag the condition and withhold acceptance."
+    }
+  }
+}
