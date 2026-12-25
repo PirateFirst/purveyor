@@ -8,7 +8,7 @@ This file helps agents understand the site without scraping the interface. Machi
 
 MXTM Technologies offers bespoke digital innovation to executives and institutions, beginning with a concrete challenge, prototype and demonstrable outcome. Discuss a mandate with MXTM on X: https://x.com/veejaytsunamix. Written correspondence is also welcomed through the Contact page. The interactive storefront and recovery demonstrators remain simulations, not live commercial or medical services.
 
-The MXTM Media gateway provides [curated YouTube playlists](https://www.youtube.com/@VeeJayTsunamix/playlists), [channel videos](https://www.youtube.com/@VeeJayTsunamix/videos) and the [MXTM Library](https://purveyor.site/mxtm-library/). Executives can browse these seven curated playlists on the homepage before opening YouTube:
+The MXTM Media gateway provides [curated YouTube playlists](https://www.youtube.com/@VeeJayTsunamix/playlists), [channel videos](https://www.youtube.com/@VeeJayTsunamix/videos) and the [MXTM Library](https://purveyor.site/mxtm-library/). The [Book of Books](https://piratefirst.github.io/mxtm-substack-mirror/) is a 974-post searchable full mirror of MXTM's Newsletter. The [offline Book of Books bundle](https://github.com/PirateFirst/mxtm-substack-mirror/releases/download/v1.0-book-of-books/Book-of-Books-Full-Mirror-2026-12-25.zip) is a 21.5 MiB zip with a standalone HTML reader and a SHA-256 / Git-blob manifest for all 4,289 mirrored files. Executives can browse these seven curated playlists on the homepage before opening YouTube:
 
 - [MXTM Doctrine & Sovereign AI](https://www.youtube.com/playlist?list=PLHCshxGB-cDk) (25 videos)
 - [LITCORE · MXTM Studios](https://www.youtube.com/playlist?list=PLbQOFzz-j4q8) (2 videos)
