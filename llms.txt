@@ -4,6 +4,10 @@
 
 This file helps agents understand the site without scraping the interface. Machine-readable compute instructions are at https://purveyor.site/compute.json.
 
+## Atelier Map
+
+The homepage Atelier Map at https://purveyor.site/#atelier-map shows how Pirate First | MXTM (Martin Chartrand, Tulum; English, Mexican Spanish and Canadian French) interlocks across human, canon, mirror and agent layers. The Chief / Sovereign Hub connects to five pillars: Canonical Corpus and Book of Books (974 verbatim works, 5.54 million words, 14 languages); Continuity Architecture, Mandate 002 (zero-recurring-cost portable continuity that preserves originals unchanged and separates human statements from AI interpretations); Media and Sonic Production, #VjTsuZik (2,402 YouTube works, 1,022 X videos mirrored across public GitHub repositories, Suno @vjtsu, and LED-volume / LITSCROLL™ video pipelines); Staggered Public Channels (u/PirateFirstMXTM for canon and doctrine, u/Martin_Chartrand for Purveyor and business, u/veejaytsunamix for music, VJ and art, plus @veejaytsunamix and @pirate_first on X); and the Agent and Client Surface at purveyor.site (trilingual human pages, llms.txt proof-of-work, and integrated digital experiences). Public GitHub mirrors: https://github.com/PirateFirst.
+
 ## Digital Haute Couture and media
 
 MXTM Technologies offers bespoke digital innovation to executives and institutions, beginning with a concrete challenge, prototype and demonstrable outcome. Discuss a mandate with MXTM on X: https://x.com/veejaytsunamix. Written correspondence is also welcomed through the Contact page. The interactive storefront and recovery demonstrators remain simulations, not live commercial or medical services.
@@ -58,6 +62,7 @@ Written correspondence by email is preferred. Correspondence is welcomed in Engl
 ## Pages
 
 - [Buy Me Some Compute home](https://purveyor.site/)
+- [Atelier Map](https://purveyor.site/#atelier-map)
 - [Contact](https://purveyor.site/contact/)
 - [Purveyor storefront demo](https://purveyor.site/open-wound-project/#shop)
 - [The Open Wound Project recovery demo](https://purveyor.site/open-wound-project/#discover)
