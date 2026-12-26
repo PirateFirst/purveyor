@@ -51,11 +51,53 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 #mandate001 #m001-copy-status{display:block;color:#ffcd56;font-size:13px;margin-top:5px}
 #mandate001 :focus-visible{outline:3px solid #ffcd56;outline-offset:2px}
 #mandate001 [hidden]{display:none!important}
+#atelier-map{background:linear-gradient(120deg,#07172e,#142d55);border:1px solid #31517b;border-radius:16px;color:#fff;padding:clamp(22px,4vw,40px);margin:0 0 34px;scroll-margin-top:20px}
+#atelier-map .tag{color:#ffcd56}
+#atelier-map h2{margin:10px 0 0;font-size:clamp(29px,4vw,42px)}
+#atelier-map>p{color:#d5e2f5;max-width:48rem}
+#atelier-map .map-stage{position:relative;display:grid;gap:12px;margin:22px 0 18px}
+#atelier-map .map-lines{display:none}
+#atelier-map .map-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:44px;padding:14px 16px;border:1px solid #4d6f99;border-radius:12px;background:#0c2344;color:#fff;text-align:left;font-weight:600;box-shadow:none}
+#atelier-map .map-node:hover{filter:none;box-shadow:0 2px 12px #00153355;border-color:#8fb0d8}
+#atelier-map .map-node.is-selected,#atelier-map .map-node[aria-pressed=true]{border-color:#ffcd56;box-shadow:0 0 0 1px #ffcd56}
+#atelier-map .map-node .map-kicker{font:bold 11px/1.3 monospace;letter-spacing:1.2px;text-transform:uppercase;color:#ffcd56}
+#atelier-map .map-node strong{font-size:16px;letter-spacing:-.03em;line-height:1.25;overflow-wrap:anywhere}
+#atelier-map .map-node span:last-child{font-weight:400;font-size:13px;color:#d5e2f5;overflow-wrap:anywhere}
+#atelier-map .map-node[data-node=hub]{background:#123056;border-width:2px;padding:18px 18px}
+#atelier-map .map-node[data-node=hub] strong{font-size:20px}
+#atelier-map .map-inspector{border:1px solid #4d6f99;border-radius:12px;padding:18px 20px;background:#0a1d36}
+#atelier-map .map-inspector h3{font-size:22px;color:#ffcd56;margin:0 0 8px}
+#atelier-map .map-inspector p,#atelier-map .map-inspector li{color:#e7eefb;max-width:none}
+#atelier-map .map-inspector h3,#atelier-map .map-inspector ul,#atelier-map .map-inspector span{display:block}
+#atelier-map .map-inspector ul{display:block}
+#atelier-map .map-inspector p{margin:8px 0}
+#atelier-map .map-label{display:block;margin:14px 0 4px;font:bold 11px/1.3 monospace;letter-spacing:1.2px;text-transform:uppercase;color:#96baff}
+#atelier-map .map-metrics,#atelier-map .map-links{margin:0;padding-left:18px}
+#atelier-map .map-links{list-style:none;padding-left:0;display:flex;flex-wrap:wrap;gap:8px 16px}
+#atelier-map .map-links a{color:#bcd5fc;font-weight:600;overflow-wrap:anywhere}
+#atelier-map .map-node:focus-visible,#atelier-map a:focus-visible{outline:3px solid #ffcd56;outline-offset:3px}
+#atelier-map [hidden]{display:none!important}
+@media(min-width:981px){
+#atelier-map .map-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:". canon ." "continuity hub media" "channels . agents";min-height:480px;align-items:center;gap:28px 22px}
+#atelier-map .map-lines{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#atelier-map .map-lines line{stroke:#c5d7f2;stroke-width:2.5}
+#atelier-map .map-lines line.is-active{stroke:#ffcd56;stroke-width:3.5}
+#atelier-map [data-node=hub]{grid-area:hub}
+#atelier-map [data-node=canon]{grid-area:canon}
+#atelier-map [data-node=continuity]{grid-area:continuity}
+#atelier-map [data-node=media]{grid-area:media}
+#atelier-map [data-node=channels]{grid-area:channels}
+#atelier-map [data-node=agents]{grid-area:agents}
+}
+@media(max-width:980px){
+#atelier-map .map-stage{grid-template-columns:1fr}
+#atelier-map .map-inspector h3{font-size:20px}
+}
 </style>
-<header><nav><b class="brand"><svg width="36" height="38" viewBox="0 0 36 38" style="flex:none"><path fill="#ffcd56" d="M1 10 18 1 35 10 18 19Z M1 15 18 24 35 15V21L18 30 1 21Z M1 25 18 34 35 25V29L18 38 1 29Z"/></svg>Purveyor.site</b><a class=navdemo href="./open-wound-project/#shop">Shop demo</a><a class=navdemo href="./open-wound-project/#discover">Recovery demo</a><a class=navdemo href="#atelier">Digital Haute Couture</a><a class=navdemo href="#media">Media</a><a class=navdemo href="./contact/">Contact</a><button class="how" onclick="how()">How it works</button><button class="line" onclick="submitProject()">＋ Draft project</button></nav>
+<header><nav><b class="brand"><svg width="36" height="38" viewBox="0 0 36 38" style="flex:none"><path fill="#ffcd56" d="M1 10 18 1 35 10 18 19Z M1 15 18 24 35 15V21L18 30 1 21Z M1 25 18 34 35 25V29L18 38 1 29Z"/></svg>Purveyor.site</b><a class=navdemo href="./open-wound-project/#shop">Shop demo</a><a class=navdemo href="./open-wound-project/#discover">Recovery demo</a><a class=navdemo href="#atelier">Digital Haute Couture</a><a class=navdemo href="#atelier-map">Atelier Map</a><a class=navdemo href="#media">Media</a><a class=navdemo href="./contact/">Contact</a><button class="how" onclick="how()">How it works</button><button class="line" onclick="submitProject()">＋ Draft project</button></nav>
 <section><canvas width=1500 height=900 aria-hidden=true></canvas><div><span class=tag>MXTM Technologies · v0.1</span><h1>Buy Me<br>Some <em>Compute</em></h1><p>Help build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.</p><button id=support class=gold onclick="pay()">PayPal or Bitcoin</button> <button class=link onclick="document.querySelector('main').scrollIntoView({behavior:'smooth'})">Explore projects</button></div></section></header>
 <main><aside id=access class=row></aside>
-<div id=atelier aria-labelledby=atelier-title><span class=tag>MXTM Technologies · Executive atelier</span><h2 id=atelier-title>Digital Haute Couture</h2><p><strong>From imagination to implementation.</strong> Bespoke intelligence for people whose time cannot be manufactured.</p><p>Purveyor.site is a publicly accessible demonstration of MXTM's capacity to conceive, prototype and integrate tailored digital ecosystems. Executives and institutions can commission solutions for their own ambitions and operational challenges, beginning with a concrete problem and a demonstrable result.</p><div class=atelier-actions><a class=gold href="https://x.com/veejaytsunamix" rel=noopener>Discuss a mandate with MXTM</a><a class=atelier-link href="./contact/">Contact</a><a class=atelier-link href="#programs">Explore the technology portfolio</a><a class=atelier-link href="#media">Watch the work</a></div><details id="mandate001">
+<div id=atelier aria-labelledby=atelier-title><span class=tag>MXTM Technologies · Executive atelier</span><h2 id=atelier-title>Digital Haute Couture</h2><p><strong>From imagination to implementation.</strong> Bespoke intelligence for people whose time cannot be manufactured.</p><p>Purveyor.site is a publicly accessible demonstration of MXTM's capacity to conceive, prototype and integrate tailored digital ecosystems. Executives and institutions can commission solutions for their own ambitions and operational challenges, beginning with a concrete problem and a demonstrable result.</p><div class=atelier-actions><a class=gold href="https://x.com/veejaytsunamix" rel=noopener>Discuss a mandate with MXTM</a><a class=atelier-link href="./contact/">Contact</a><a class=atelier-link href="#programs">Explore the technology portfolio</a><a class=atelier-link href="#media">Watch the work</a><a class=atelier-link href="#atelier-map">Open the Atelier Map</a></div><details id="mandate001">
   <summary><span class="m001-eyebrow">MANDATE 001</span><strong id="m001-title">Our First Client Is Ourselves</strong><span id="m001-invite">Discover how your contribution could help build the platform you're visiting.</span></summary>
   <div class="m001-body">
     <p class="m001-tag" id="m001-tag">Fictional example · Rules-based match</p>
@@ -73,6 +115,122 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
     </div>
   </div>
 </details>
+</div>
+<div id=atelier-map aria-labelledby=atelier-map-title>
+<span class=tag>MXTM Technologies · Sovereign architecture</span>
+<h2 id=atelier-map-title>Atelier Map</h2>
+<p>How the human, canon, mirror and agent layers interlock.</p>
+<p>Select a node to inspect its role, verified metrics and public links.</p>
+<div class=map-stage>
+<svg class=map-lines aria-hidden=true>
+<line data-line=canon></line>
+<line data-line=continuity></line>
+<line data-line=media></line>
+<line data-line=channels></line>
+<line data-line=agents></line>
+</svg>
+<button type=button class=map-node data-node=hub aria-pressed=true aria-controls=map-panel-hub><span class=map-kicker>Chief / Sovereign Hub</span><strong>Pirate First | MXTM</strong><span>Martin Chartrand · Tulum</span></button>
+<button type=button class=map-node data-node=canon aria-pressed=false aria-controls=map-panel-canon><span class=map-kicker>Canonical Corpus &amp; Book of Books</span><strong>Book of Books</strong><span>974 verbatim works</span></button>
+<button type=button class=map-node data-node=continuity aria-pressed=false aria-controls=map-panel-continuity><span class=map-kicker>Continuity Architecture</span><strong>Mandate 002</strong><span>Zero recurring cost</span></button>
+<button type=button class=map-node data-node=media aria-pressed=false aria-controls=map-panel-media><span class=map-kicker>Media &amp; Sonic Production</span><strong>#VjTsuZik</strong><span>2,402 YouTube works</span></button>
+<button type=button class=map-node data-node=channels aria-pressed=false aria-controls=map-panel-channels><span class=map-kicker>Staggered Public Channels</span><strong>Three public voices</strong><span>Canon, Purveyor, music</span></button>
+<button type=button class=map-node data-node=agents aria-pressed=false aria-controls=map-panel-agents><span class=map-kicker>Agent &amp; Client Surface</span><strong>purveyor.site</strong><span>Human pages and llms.txt</span></button>
+</div>
+<div class=map-inspector aria-live=polite>
+<div id=map-panel-hub data-panel=hub>
+<h3>Chief / Sovereign Hub</h3>
+<p>Martin Chartrand publishes as Pirate First | MXTM from Tulum. The hub keeps human statements distinct from AI interpretations and commands the surrounding canon, continuity, media, channels and client surface.</p>
+<span class=map-label>Verified metrics</span>
+<ul class=map-metrics>
+<li>Trilingual publication in English, Mexican Spanish and Canadian French</li>
+<li>Based in Tulum, Quintana Roo, Mexico</li>
+</ul>
+<span class=map-label>Direct links</span>
+<ul class=map-links>
+<li><a href="./contact/">Open the contact page</a></li>
+<li><a href="/llms.txt">Read llms.txt</a></li>
+</ul>
+</div>
+<div id=map-panel-canon data-panel=canon hidden>
+<h3>Canonical Corpus &amp; Book of Books</h3>
+<p>The canonical corpus preserves 974 verbatim works of MXTM's Newsletter as the Book of Books, with originals unchanged.</p>
+<span class=map-label>Verified metrics</span>
+<ul class=map-metrics>
+<li>974 verbatim works</li>
+<li>5.54 million words</li>
+<li>14 languages</li>
+</ul>
+<span class=map-label>Direct links</span>
+<ul class=map-links>
+<li><a href="https://piratefirst.github.io/mxtm-substack-mirror/" target="_blank" rel="noopener noreferrer">Open the Book of Books viewer</a></li>
+<li><a href="https://github.com/PirateFirst/mxtm-substack-mirror/releases/download/v1.0-book-of-books/Book-of-Books-Full-Mirror-2026-12-25.zip" target="_blank" rel="noopener noreferrer">Download the offline bundle</a></li>
+</ul>
+</div>
+<div id=map-panel-continuity data-panel=continuity hidden>
+<h3>Continuity Architecture (Mandate 002)</h3>
+<p>Mandate 002 is a zero-recurring-cost portable continuity architecture. It preserves originals unchanged and separates human statements from AI interpretations.</p>
+<span class=map-label>Verified metrics</span>
+<ul class=map-metrics>
+<li>Zero recurring cost</li>
+<li>Public GitHub mirrors of the canon and media</li>
+</ul>
+<span class=map-label>Direct links</span>
+<ul class=map-links>
+<li><a href="https://github.com/PirateFirst" target="_blank" rel="noopener noreferrer">Open the PirateFirst GitHub mirrors</a></li>
+</ul>
+</div>
+<div id=map-panel-media data-panel=media hidden>
+<h3>Media &amp; Sonic Production (#VjTsuZik)</h3>
+<p>Media and sonic production under #VjTsuZik, including mirrored video, Suno soundtracks, and LED-volume / LITSCROLL™ pipelines.</p>
+<span class=map-label>Verified metrics</span>
+<ul class=map-metrics>
+<li>2,402 YouTube works</li>
+<li>1,022 X videos mirrored across public GitHub repositories</li>
+<li>Suno @vjtsu</li>
+<li>LED-volume and LITSCROLL™ video pipelines</li>
+</ul>
+<span class=map-label>Direct links</span>
+<ul class=map-links>
+<li><a href="https://www.youtube.com/@VeeJayTsunamix/videos" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></li>
+<li><a href="https://suno.com/@vjtsu" target="_blank" rel="noopener noreferrer">Open Suno @vjtsu</a></li>
+<li><a href="https://github.com/PirateFirst/mxtm-x-videos-2023-2025" target="_blank" rel="noopener noreferrer">Open the X video mirrors</a></li>
+</ul>
+</div>
+<div id=map-panel-channels data-panel=channels hidden>
+<h3>Staggered Public Channels</h3>
+<p>Three distinct public voices carry one mission.</p>
+<span class=map-label>Verified metrics</span>
+<ul class=map-metrics>
+<li>u/PirateFirstMXTM · canon and doctrine</li>
+<li>u/Martin_Chartrand · Purveyor and business</li>
+<li>u/veejaytsunamix · music, VJ and art</li>
+<li>@veejaytsunamix and @pirate_first on X</li>
+</ul>
+<span class=map-label>Direct links</span>
+<ul class=map-links>
+<li><a href="https://www.reddit.com/user/PirateFirstMXTM" target="_blank" rel="noopener noreferrer">u/PirateFirstMXTM</a></li>
+<li><a href="https://www.reddit.com/user/Martin_Chartrand" target="_blank" rel="noopener noreferrer">u/Martin_Chartrand</a></li>
+<li><a href="https://www.reddit.com/user/veejaytsunamix" target="_blank" rel="noopener noreferrer">u/veejaytsunamix</a></li>
+<li><a href="https://x.com/veejaytsunamix" target="_blank" rel="noopener noreferrer">@veejaytsunamix on X</a></li>
+<li><a href="https://x.com/pirate_first" target="_blank" rel="noopener noreferrer">@pirate_first on X</a></li>
+</ul>
+</div>
+<div id=map-panel-agents data-panel=agents hidden>
+<h3>Agent &amp; Client Surface (purveyor.site)</h3>
+<p>purveyor.site is the trilingual human and agent surface: proof-of-work for people, llms.txt for agents, and integrated digital experiences.</p>
+<span class=map-label>Verified metrics</span>
+<ul class=map-metrics>
+<li>Trilingual human pages plus llms.txt agent-readable proof-of-work</li>
+<li>Integrated websites and digital experiences</li>
+</ul>
+<span class=map-label>Direct links</span>
+<ul class=map-links>
+<li><a href="https://purveyor.site/">Open Purveyor.site</a></li>
+<li><a href="/llms.txt">Read llms.txt</a></li>
+<li><a href="./mxtm-library/#start">Open the literary archive ↗</a></li>
+</ul>
+</div>
+</div>
 </div>
 <div class=row><h2>Project board</h2><select id=cat aria-label="Filter by category"></select></div><div class=tabs><button class=on>Recent additions</button><button>Almost funded</button></div><div id=board></div>
 <div id=programs><h2>MXTM Innovation Portfolio</h2>
@@ -330,6 +488,50 @@ let btn=$('#local'),out=$('#result'),input=$('#brief');
  const updateBrief=()=>{if(!input.isConnected){window.removeEventListener('purveyor-language',updateBrief);return}if(input.value===brief){brief=makeBrief();input.value=brief}};window.addEventListener('purveyor-language',updateBrief);
 if(window.LanguageModel)LanguageModel.availability().then(a=>{if(a==='available')btn.hidden=false}).catch(()=>{})
 btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');out.textContent='Reviewing…';try{let m=await LanguageModel.create();out.setAttribute('data-user-text','');out.textContent=await m.prompt(input.value);m.destroy()}catch{out.removeAttribute('data-user-text');out.textContent='Local model unavailable. Copy the brief into ChatGPT.'}btn.disabled=false}}
+</script>
+<script id="atelier-map-script">
+(()=>{
+  'use strict';
+  const root=document.getElementById('atelier-map');
+  if(!root)return;
+  const stage=root.querySelector('.map-stage');
+  const svg=root.querySelector('.map-lines');
+  const nodes=[...root.querySelectorAll('[data-node]')];
+  const panels=[...root.querySelectorAll('[data-panel]')];
+  const lines=[...root.querySelectorAll('[data-line]')];
+  function select(id){
+    nodes.forEach(n=>{
+      const on=n.dataset.node===id;
+      n.setAttribute('aria-pressed',String(on));
+      n.classList.toggle('is-selected',on);
+    });
+    panels.forEach(p=>{p.hidden=p.dataset.panel!==id});
+    lines.forEach(l=>l.classList.toggle('is-active',id==='hub'||l.dataset.line===id));
+    root.dataset.selected=id;
+  }
+  function draw(){
+    if(!svg||getComputedStyle(svg).display==='none')return;
+    const box=stage.getBoundingClientRect();
+    svg.setAttribute('viewBox','0 0 '+box.width+' '+box.height);
+    const hub=stage.querySelector('[data-node=hub]').getBoundingClientRect();
+    const hx=hub.left+hub.width/2-box.left, hy=hub.top+hub.height/2-box.top;
+    for(const line of lines){
+      const node=stage.querySelector('[data-node="'+line.dataset.line+'"]');
+      if(!node)continue;
+      const rect=node.getBoundingClientRect();
+      line.setAttribute('x1',hx);
+      line.setAttribute('y1',hy);
+      line.setAttribute('x2',rect.left+rect.width/2-box.left);
+      line.setAttribute('y2',rect.top+rect.height/2-box.top);
+    }
+  }
+  nodes.forEach(n=>n.addEventListener('click',()=>select(n.dataset.node)));
+  select(root.dataset.selected||'hub');
+  draw();
+  addEventListener('resize',draw);
+  if(window.ResizeObserver)new ResizeObserver(draw).observe(stage);
+  window.addEventListener('purveyor-language',()=>requestAnimationFrame(draw));
+})();
 </script>
 <script id="mandate001-script">
 /* Public A/B/C choices from evaluation/mediator/mandate-001/inputs.json.
