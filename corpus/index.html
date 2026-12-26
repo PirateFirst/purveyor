@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Corpus · Purveyor.site | Pirate First · MXTM</title>
+<meta name="description" content="Consultable public training corpus for Martin Chartrand (Pirate First | MXTM): 33,538 addressable records across ChatGPT, Claude, xAI/Grok, Google Flow, Substack, X, YouTube, Suno, purveyor.site, and sibling MXTM repositories.">
+<link rel="canonical" href="https://purveyor.site/corpus/">
+<meta property="og:title" content="Open Corpus · Purveyor.site | Pirate First · MXTM">
+<meta property="og:description" content="33,538 addressable records uniting Martin Chartrand's 8 scrubbed Mandate 002 continuity sources, the full purveyor.site repository, and sibling public MXTM repos.">
+<meta property="og:url" content="https://purveyor.site/corpus/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purveyor.site">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for agents">
+<script src="../locale.js"></script><script src="../site-copy.js"></script><script src="../site-language.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#0b1933;font:16px/1.5 Arial,sans-serif}
+header{background:#061329;color:white;overflow:hidden}
+nav,main,section,footer{width:min(1120px,90%);margin:auto}
+nav,footer{display:flex;align-items:center;gap:18px}
+nav{height:78px;position:relative;z-index:1;border-bottom:1px solid #ffffff21;flex-wrap:wrap}
+b.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.5px;font-size:18px;margin-right:auto}
+b.brand a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;font-weight:600;font-size:14px;border-radius:9px;padding:10px 16px;background:#123fc3;color:white}
+button:hover{filter:brightness(1.12)}
+.line{border:1px solid #ccd4e2;background:white;color:#152344;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:600}
+nav .line{background:#ffffff08;border-color:#ffffff51;color:white}
+.navdemo{color:#ddeaff;text-decoration:none;font-weight:bold;font-size:15px;padding:10px 0}
+.navdemo:hover{text-decoration:underline}
+.navdemo[aria-current=page]{color:#ffcd56}
+section{position:relative;padding:50px 0 54px}
+.tag{font:bold 13px monospace;letter-spacing:1.6px;text-transform:uppercase;color:#96baff}
+h1{font-size:clamp(42px,6vw,74px);line-height:1.01;letter-spacing:-.05em;margin:14px 0 18px}
+em{color:#ffcd56;font-style:normal}
+section p{max-width:660px;color:#cad5e8;font-size:18px;margin:0 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.gold{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#ffcd56;color:#111e36;padding:12px 20px;text-decoration:none;font-weight:700;border-radius:9px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#0c2344;border:1px solid #4d6f99;color:#e5effc;padding:12px 18px;text-decoration:none;font-weight:700;border-radius:9px}
+main{padding:34px 0 52px}
+h2,h3{letter-spacing:-.035em;line-height:1.16;margin:0}
+h2{font-size:28px}
+p{color:#495974;margin:10px 0 18px;overflow-wrap:anywhere}
+a{color:#1946bc}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 28px}
+.stat-card{background:#fff;border:1px solid #d9deea;border-radius:14px;padding:18px}
+.stat-card .num{font-size:28px;font-weight:800;color:#061329;letter-spacing:-.03em}
+.stat-card .num.blue{color:#123fc3}
+.stat-card .lbl{font-size:13px;color:#52617b;margin-top:4px}
+.dark-panel{background:linear-gradient(120deg,#07172e,#142d55);border:1px solid #31517b;border-radius:16px;color:#fff;padding:clamp(20px,3.6vw,34px);margin:0 0 28px}
+.dark-panel .tag{color:#ffcd56}
+.dark-panel h2{margin:8px 0 10px;color:#fff}
+.dark-panel p{color:#d5e2f5;max-width:52rem}
+.hint-group{margin:14px 0}
+.hint-label{font:bold 11px monospace;letter-spacing:1.3px;text-transform:uppercase;color:#96baff;margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;background:#0c2344;border:1px solid #4d6f99;color:#e5effc;cursor:pointer}
+.chip:hover{border-color:#ffcd56}
+.chip.active{background:#ffcd56;border-color:#ffcd56;color:#0b1933}
+.chip .cnt{opacity:.75;margin-left:5px;font-weight:500}
+.search-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}
+.search-row input{flex:1 1 260px;padding:11px 14px;border-radius:10px;border:1px solid #4d6f99;background:#061329;color:#fff;font-size:15px}
+.results-meta{font-size:13px;color:#bcd5fc;margin:8px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.rec-card{background:#0c2344;border:1px solid #31517b;border-radius:12px;padding:15px;display:flex;flex-direction:column;gap:8px}
+.rec-top{display:flex;flex-wrap:wrap;gap:6px;font-size:11px}
+.badge{padding:2px 8px;border-radius:999px;font-weight:700;text-transform:uppercase;font-size:10px}
+.b-martin{background:#ffcd56;color:#111e36}
+.b-ai{background:#1e3a8a;color:#dbeafe;border:1px solid #60a5fa}
+.b-src{background:#17325c;color:#cbd5e1}
+.rec-card h3{font-size:16px;color:#fff;word-break:break-word}
+.rec-card p{margin:0;font-size:13px;color:#cad5e8}
+.rec-foot{margin-top:auto;padding-top:8px;border-top:1px solid #ffffff1a;display:flex;justify-content:space-between;font-size:12px;color:#96baff}
+.rec-foot a{color:#ffcd56;font-weight:700;text-decoration:none}
+.pager{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:16px}
+.light-panel{background:#fff;border:1px solid #d9deea;border-radius:16px;padding:clamp(20px,3.2vw,30px);margin:0 0 28px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#52617b}
+td code{font-size:12px;color:#0b1933;word-break:break-all}
+.table-wrap{overflow-x:auto}
+footer{border-top:1px solid #d1d9e8;padding:18px 0 32px;color:#52617b;justify-content:space-between;flex-wrap:wrap}
+.lang-pills{display:inline-flex;gap:6px;margin-left:auto}
+.lang-pills button{padding:6px 10px;font-size:12px;background:#0c2344;border:1px solid #4d6f99;color:#e5effc}
+.lang-pills button.active{background:#ffcd56;color:#0b1933;border-color:#ffcd56}
+@media(max-width:760px){
+  nav{height:auto;padding:12px 0 10px;gap:6px 14px}
+  h1{font-size:clamp(36px,11vw,54px)}
+}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="fce0390a-85f7-4a67-b317-9c439044757c"></script>
+</head>
+<body>
+<header>
+<nav aria-label="Primary">
+<b class="brand"><a href="https://purveyor.site/"><svg width="36" height="38" viewBox="0 0 36 38" aria-hidden="true" style="flex:none"><path fill="#ffcd56" d="M1 10 18 1 35 10 18 19Z M1 15 18 24 35 15V21L18 30 1 21Z M1 25 18 34 35 25V29L18 38 1 29Z"/></svg>Purveyor.site</a></b>
+<a class="navdemo" href="../open-wound-project/#shop">Shop demo</a>
+<a class="navdemo" href="../open-wound-project/#discover">Recovery demo</a>
+<a class="navdemo" href="../#atelier-map">Atelier Map</a>
+<a class="navdemo" href="./" aria-current="page">Open Corpus</a>
+<a class="navdemo" href="../contact/">Contact</a>
+<a class="line" href="https://purveyor.site/">Back to home</a>
+</nav>
+<section>
+<span class="tag" data-i18n="eyebrow">Pirate First | MXTM · Mandate 002 Public Training Repository</span>
+<h1><span data-i18n="h1a">MXTM</span> <em><span data-i18n="h1b">Open Corpus</span></em></h1>
+<p data-i18n="heroSub">One unified, machine-addressable public repository uniting Martin Chartrand's 8 scrubbed Mandate 002 continuity archives, the complete purveyor.site repository, and sibling public MXTM repositories. Martin's voice and AI interpretations are strictly separated.</p>
+<div class="hero-actions">
+<a class="gold" href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener" data-i18n="cta3d">Explore in 3D (164 Nodes)</a>
+<a class="ghost" href="https://github.com/PirateFirst/mxtm-open-corpus" target="_blank" rel="noopener" data-i18n="ctaRepo">PirateFirst/mxtm-open-corpus</a>
+<a class="ghost" href="https://piratefirst.github.io/mxtm-open-corpus/" target="_blank" rel="noopener" data-i18n="ctaViewer">Standalone Corpus Viewer</a>
+<a class="ghost" href="https://raw.githubusercontent.com/PirateFirst/mxtm-open-corpus/main/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+<div class="lang-pills" role="group" aria-label="Language">
+  <button type="button" data-setlang="en" class="active">EN</button>
+  <button type="button" data-setlang="es-MX">ES-MX</button>
+  <button type="button" data-setlang="fr-CA">FR-CA</button>
+</div>
+</div>
+</section>
+</header>
+
+<main>
+<div class="stats-grid">
+  <div class="stat-card"><div class="num">33,538</div><div class="lbl" data-i18n="stTotal">Total Addressable Records</div></div>
+  <div class="stat-card"><div class="num blue">18,828</div><div class="lbl" data-i18n="stMartin">Martin Voice &amp; Published Repo Files</div></div>
+  <div class="stat-card"><div class="num">14,710</div><div class="lbl" data-i18n="stAi">AI Interpretations (Strictly Separated)</div></div>
+  <div class="stat-card"><div class="num">10</div><div class="lbl" data-i18n="stSources">Sources (8 Mandate 002 + purveyor.site + Sibling Repos)</div></div>
+  <div class="stat-card"><div class="num">18</div><div class="lbl" data-i18n="stSplits">Addressable Raw JSONL Splits &amp; Manifests</div></div>
+</div>
+
+<div class="dark-panel">
+  <span class="tag" data-i18n="browseTag">Consultable Discovery Explorer</span>
+  <h2 data-i18n="browseTitle">Browse What Is In Stock</h2>
+  <p data-i18n="browseDesc">Filter immediately by voice, platform source, MXTM canon subject, or document type before searching. Every record links back to its source or raw JSONL training split.</p>
+
+  <div class="hint-group">
+    <div class="hint-label" data-i18n="lblVoice">Voice Separation</div>
+    <div class="chips" id="voice-chips">
+      <button type="button" class="chip active" data-voice="all">All Voices</button>
+      <button type="button" class="chip" data-voice="martin">Martin Only (Authoritative)</button>
+      <button type="button" class="chip" data-voice="ai">AI Interpretations Only</button>
+    </div>
+  </div>
+  <div class="hint-group">
+    <div class="hint-label" data-i18n="lblSources">Sources (Full Corpus Counts)</div>
+    <div class="chips" id="source-chips"></div>
+  </div>
+  <div class="hint-group">
+    <div class="hint-label" data-i18n="lblSubjects">Subjects &amp; Canon Themes</div>
+    <div class="chips" id="subject-chips"></div>
+  </div>
+  <div class="hint-group">
+    <div class="hint-label" data-i18n="lblTypes">Document Types</div>
+    <div class="chips" id="doctype-chips"></div>
+  </div>
+
+  <div class="search-row">
+    <input type="search" id="q" placeholder="Search treatises, protocols, prompts, tracks, Substack canon, or purveyor.site files..." aria-label="Search Open Corpus">
+    <button type="button" id="reset-btn">Reset</button>
+  </div>
+  <div class="results-meta" id="status-line">Loading live index from PirateFirst/mxtm-open-corpus...</div>
+  <div class="cards" id="results-grid"></div>
+  <div class="pager">
+    <button type="button" id="prev-btn">Previous</button>
+    <span id="page-info" style="color:#d5e2f5;font-size:13px"></span>
+    <button type="button" id="next-btn">Next</button>
+  </div>
+</div>
+
+<div class="light-panel">
+  <span class="tag" style="color:#123fc3" data-i18n="splitsTag">Machine-Addressable Training Splits</span>
+  <h2 style="margin-top:6px" data-i18n="splitsTitle">Direct Raw JSONL &amp; Manifests (GitHub)</h2>
+  <p data-i18n="splitsDesc">Every file is under 38 MiB, SHA-256 verified, and ready for direct streaming or HuggingFace datasets ingestion. Zero secrets, zero private credentials, zero raw export archives.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>File Path</th><th>Records</th><th>Size</th><th>Direct Raw URL</th></tr></thead>
+      <tbody id="splits-tbody">
+        <tr><td><code>manifest.json</code></td><td>Index</td><td>SHA-256</td><td><a href="https://raw.githubusercontent.com/PirateFirst/mxtm-open-corpus/main/manifest.json" target="_blank" rel="noopener">Raw JSON</a></td></tr>
+        <tr><td><code>dataset_info.json</code></td><td>HF Config</td><td>Schema</td><td><a href="https://raw.githubusercontent.com/PirateFirst/mxtm-open-corpus/main/dataset_info.json" target="_blank" rel="noopener">Raw JSON</a></td></tr>
+        <tr><td><code>llms.txt</code></td><td>Agent Guide</td><td>Text</td><td><a href="https://raw.githubusercontent.com/PirateFirst/mxtm-open-corpus/main/llms.txt" target="_blank" rel="noopener">Raw Text</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</main>
+
+<footer>
+<span>Martin Chartrand · Pirate First | MXTM · #TheEndOfTheWorldIsCancelled</span>
+<span><a href="https://purveyor.site/">Purveyor.site</a> · <a href="https://piratefirst.github.io/mxtm-open-corpus/" target="_blank" rel="noopener">Open Corpus Viewer</a> · <a href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener">3D Knowledge Graph</a> · <a href="https://purveyor.site/llms.txt">llms.txt</a></span>
+</footer>
+
+<script>
+const I18N = {
+  "en": {
+    eyebrow: "Pirate First | MXTM · Mandate 002 Public Training Repository",
+    h1a: "MXTM", h1b: "Open Corpus",
+    heroSub: "One unified, machine-addressable public repository uniting Martin Chartrand's 8 scrubbed Mandate 002 continuity archives, the complete purveyor.site repository, and sibling public MXTM repositories. Martin's voice and AI interpretations are strictly separated.",
+    cta3d: "Explore in 3D (164 Nodes)",
+    ctaRepo: "PirateFirst/mxtm-open-corpus",
+    ctaViewer: "Standalone Corpus Viewer",
+    stTotal: "Total Addressable Records",
+    stMartin: "Martin Voice & Published Repo Files",
+    stAi: "AI Interpretations (Strictly Separated)",
+    stSources: "Sources (8 Mandate 002 + purveyor.site + Sibling Repos)",
+    stSplits: "Addressable Raw JSONL Splits & Manifests",
+    browseTag: "Consultable Discovery Explorer",
+    browseTitle: "Browse What Is In Stock",
+    browseDesc: "Filter immediately by voice, platform source, MXTM canon subject, or document type before searching. Every record links back to its source or raw JSONL training split.",
+    lblVoice: "Voice Separation",
+    lblSources: "Sources (Full Corpus Counts)",
+    lblSubjects: "Subjects & Canon Themes",
+    lblTypes: "Document Types",
+    splitsTag: "Machine-Addressable Training Splits",
+    splitsTitle: "Direct Raw JSONL & Manifests (GitHub)",
+    splitsDesc: "Every file is under 38 MiB, SHA-256 verified, and ready for direct streaming or HuggingFace datasets ingestion. Zero secrets, zero private credentials, zero raw export archives."
+  },
+  "es-MX": {
+    eyebrow: "Pirate First | MXTM · Repositorio Público de Entrenamiento Mandato 002",
+    h1a: "Corpus Abierto", h1b: "MXTM",
+    heroSub: "Un repositorio público unificado y direccionable por máquina que reúne los 8 archivos depurados de continuidad del Mandato 002 de Martin Chartrand, el repositorio completo de purveyor.site y los repositorios públicos hermanos de MXTM. La voz de Martin y las interpretaciones de IA están estrictamente separadas.",
+    cta3d: "Explorar en 3D (164 Nodos)",
+    ctaRepo: "PirateFirst/mxtm-open-corpus",
+    ctaViewer: "Visor Independiente del Corpus",
+    stTotal: "Registros Direccionables Totales",
+    stMartin: "Voz de Martin y Archivos Publicados",
+    stAi: "Interpretaciones de IA (Separadas)",
+    stSources: "Fuentes (8 Mandato 002 + purveyor.site + Repositorios)",
+    stSplits: "Divisiones JSONL y Manifiestos Directos",
+    browseTag: "Explorador Consultable de Descubrimiento",
+    browseTitle: "Explora lo que hay disponible",
+    browseDesc: "Filtra al instante por voz, plataforma fuente, tema del canon MXTM o tipo de documento antes de buscar. Cada registro enlaza a su fuente o archivo JSONL de entrenamiento.",
+    lblVoice: "Separación de Voz",
+    lblSources: "Fuentes (Conteo Completo del Corpus)",
+    lblSubjects: "Temas y Canon MXTM",
+    lblTypes: "Tipos de Documento",
+    splitsTag: "Divisiones de Entrenamiento Direccionables",
+    splitsTitle: "JSONL y Manifiestos Directos (GitHub)",
+    splitsDesc: "Cada archivo pesa menos de 38 MiB, cuenta con verificación SHA-256 y está listo para entrenamiento o ingesta directa con HuggingFace datasets. Cero secretos ni credenciales privadas."
+  },
+  "fr-CA": {
+    eyebrow: "Pirate First | MXTM · Dépôt Public d'Entraînement Mandat 002",
+    h1a: "Corpus Ouvert", h1b: "MXTM",
+    heroSub: "Un dépôt public unifié et adressable par machine qui rassemble les 8 archives nettoyées de continuité du Mandat 002 de Martin Chartrand, le dépôt complet de purveyor.site et les dépôts publics frères de MXTM. La voix de Martin et les interprétations d'IA sont strictement séparées.",
+    cta3d: "Explorer en 3D (164 Nœuds)",
+    ctaRepo: "PirateFirst/mxtm-open-corpus",
+    ctaViewer: "Visionneuse Autonome du Corpus",
+    stTotal: "Enregistrements Adressables Totaux",
+    stMartin: "Voix de Martin et Fichiers Publiés",
+    stAi: "Interprétations d'IA (Séparées)",
+    stSources: "Sources (8 Mandat 002 + purveyor.site + Dépôts)",
+    stSplits: "Fichiers JSONL et Manifestes Directs",
+    browseTag: "Explorateur Consultable de Découverte",
+    browseTitle: "Parcourir ce qui est en stock",
+    browseDesc: "Filtrez immédiatement par voix, source, thème du canon MXTM ou type de document avant de chercher. Chaque fiche renvoie à sa source ou à son fichier JSONL d'entraînement.",
+    lblVoice: "Séparation des Voix",
+    lblSources: "Sources (Décompte Complet du Corpus)",
+    lblSubjects: "Sujets et Thèmes du Canon",
+    lblTypes: "Types de Documents",
+    splitsTag: "Fichiers d'Entraînement Adressables",
+    splitsTitle: "JSONL et Manifestes Directs (GitHub)",
+    splitsDesc: "Chaque fichier fait moins de 38 Mio, vérifié par SHA-256 et prêt pour le chargement direct ou HuggingFace datasets. Zéro secret, zéro identifiant privé."
+  }
+};
+
+function applyLang(lang) {
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-setlang]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-setlang") === lang);
+  });
+}
+
+document.querySelectorAll("[data-setlang]").forEach(btn => {
+  btn.onclick = () => applyLang(btn.getAttribute("data-setlang"));
+});
+
+const SOURCE_LABELS = {
+  chatgpt: "ChatGPT",
+  x: "X / Social Media of One",
+  claude: "Claude",
+  youtube: "YouTube",
+  xai_grok: "xAI / Grok",
+  substack: "Substack Canon",
+  google_flow: "Google Flow",
+  suno: "Suno #VjTsuZik",
+  purveyor_site: "purveyor.site Repo",
+  sibling_repo: "Sibling MXTM Repos"
+};
+
+let DATA = null;
+let state = { voice: "all", source: "all", subject: "all", doctype: "all", q: "", page: 1 };
+const PAGE_SIZE = 18;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function buildChips(el, entries, activeVal, onClick) {
+  el.innerHTML = "";
+  for (const [val, label, count] of entries) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (activeVal === val ? " active" : "");
+    b.innerHTML = esc(label) + (count !== undefined ? '<span class="cnt">' + count.toLocaleString() + "</span>" : "");
+    b.onclick = () => onClick(val);
+    el.appendChild(b);
+  }
+}
+
+function renderFilters() {
+  const sc = DATA.source_counts;
+  const srcEntries = [["all", "All Sources", DATA.totals.grand_total_records]];
+  for (const [k, v] of Object.entries(sc)) srcEntries.push([k, SOURCE_LABELS[k] || k, v]);
+  buildChips(document.getElementById("source-chips"), srcEntries, state.source, v => {
+    state.source = v; state.page = 1; renderFilters(); renderResults();
+  });
+
+  const subCounts = {}, dtCounts = {};
+  for (const it of DATA.items) {
+    for (const s of (it.sub || [])) subCounts[s] = (subCounts[s] || 0) + 1;
+    dtCounts[it.dt] = (dtCounts[it.dt] || 0) + 1;
+  }
+  buildChips(document.getElementById("subject-chips"),
+    [["all", "All Subjects"]].concat(Object.entries(subCounts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,k,v])),
+    state.subject, v => { state.subject = v; state.page = 1; renderFilters(); renderResults(); }
+  );
+  buildChips(document.getElementById("doctype-chips"),
+    [["all", "All Types"]].concat(Object.entries(dtCounts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,k,v])),
+    state.doctype, v => { state.doctype = v; state.page = 1; renderFilters(); renderResults(); }
+  );
+  document.querySelectorAll("#voice-chips .chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.voice === state.voice);
+  });
+}
+
+function renderResults() {
+  const q = state.q.trim().toLowerCase();
+  const filtered = DATA.items.filter(it => {
+    if (state.voice !== "all" && it.v !== state.voice) return false;
+    if (state.source !== "all" && it.s !== state.source) return false;
+    if (state.subject !== "all" && !(it.sub || []).includes(state.subject)) return false;
+    if (state.doctype !== "all" && it.dt !== state.doctype) return false;
+    if (q) {
+      const hay = (it.t + " " + it.x + " " + it.dt + " " + (it.sub || []).join(" ") + " " + it.s).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (state.page > totalPages) state.page = totalPages;
+  const start = (state.page - 1) * PAGE_SIZE;
+  const slice = filtered.slice(start, start + PAGE_SIZE);
+  document.getElementById("status-line").textContent =
+    "Showing " + slice.length + " of " + filtered.length.toLocaleString() + " indexed records.";
+  document.getElementById("page-info").textContent = "Page " + state.page + " / " + totalPages;
+  document.getElementById("prev-btn").disabled = state.page <= 1;
+  document.getElementById("next-btn").disabled = state.page >= totalPages;
+
+  document.getElementById("results-grid").innerHTML = slice.map(it => {
+    const vb = it.v === "ai" ? '<span class="badge b-ai">AI Voice</span>' : '<span class="badge b-martin">Martin</span>';
+    const link = it.u ? '<a href="' + esc(it.u) + '" target="_blank" rel="noopener">Open</a>' : '<span>JSONL split</span>';
+    return '<article class="rec-card"><div class="rec-top">' + vb +
+      '<span class="badge b-src">' + esc(SOURCE_LABELS[it.s] || it.s) + '</span>' +
+      '<span class="badge b-src">' + esc(it.dt) + '</span></div>' +
+      '<h3>' + esc(it.t) + '</h3><p>' + esc(it.x) + (it.x && it.x.length >= 255 ? "..." : "") + '</p>' +
+      '<div class="rec-foot"><span>' + esc(it.d || "Live repo") + '</span>' + link + '</div></article>';
+  }).join("");
+}
+
+function renderSplits() {
+  const tb = document.getElementById("splits-tbody");
+  tb.innerHTML = DATA.files.map(f => {
+    const mb = (f.bytes / (1024 * 1024)).toFixed(2) + " MiB";
+    const recs = f.records !== null ? f.records.toLocaleString() : "manifest";
+    return '<tr><td><code>' + esc(f.path) + '</code></td><td>' + recs + '</td><td>' + mb + '</td><td><a href="' + esc(f.raw_url) + '" target="_blank" rel="noopener">Raw JSONL / JSON</a></td></tr>';
+  }).join("");
+}
+
+const INDEX_URLS = [
+  "https://piratefirst.github.io/mxtm-open-corpus/browse_index.json",
+  "https://raw.githubusercontent.com/PirateFirst/mxtm-open-corpus/main/browse_index.json"
+];
+
+async function loadIndex() {
+  for (const url of INDEX_URLS) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        DATA = await res.json();
+        renderFilters();
+        renderResults();
+        renderSplits();
+        return;
+      }
+    } catch (e) {}
+  }
+  document.getElementById("status-line").innerHTML = 'Live index unavailable offline. Open the <a style="color:#ffcd56" href="https://piratefirst.github.io/mxtm-open-corpus/">standalone Open Corpus viewer</a>.';
+}
+loadIndex();
+
+document.querySelectorAll("#voice-chips .chip").forEach(btn => {
+  btn.onclick = () => { state.voice = btn.dataset.voice; state.page = 1; renderFilters(); renderResults(); };
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; state.page = 1; renderResults(); });
+document.getElementById("reset-btn").onclick = () => {
+  state = { voice: "all", source: "all", subject: "all", doctype: "all", q: "", page: 1 };
+  document.getElementById("q").value = "";
+  renderFilters(); renderResults();
+};
+document.getElementById("prev-btn").onclick = () => { if (state.page > 1) { state.page--; renderResults(); } };
+document.getElementById("next-btn").onclick = () => { state.page++; renderResults(); };
+</script>
+</body>
+</html>
