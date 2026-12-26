@@ -55,6 +55,9 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 #atelier-map .tag{color:#ffcd56}
 #atelier-map h2{margin:10px 0 0;font-size:clamp(29px,4vw,42px)}
 #atelier-map>p{color:#d5e2f5;max-width:48rem}
+#atelier-map .map-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:18px 0 0}
+#atelier-map .map-actions .gold{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;text-decoration:none;font-weight:700;border-radius:9px;background:#ffcd56;color:#111e36;padding:12px 20px;overflow-wrap:anywhere}
+#atelier-map .map-3d-note{color:#d5e2f5;font-size:14px;line-height:1.4;overflow-wrap:anywhere;max-width:36rem}
 #atelier-map .map-stage{position:relative;display:grid;gap:12px;margin:22px 0 18px}
 #atelier-map .map-lines{display:none}
 #atelier-map .map-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:44px;padding:14px 16px;border:1px solid #4d6f99;border-radius:12px;background:#0c2344;color:#fff;text-align:left;font-weight:600;box-shadow:none}
@@ -121,6 +124,10 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 <h2 id=atelier-map-title>Atelier Map</h2>
 <p>How the human, canon, mirror and agent layers interlock.</p>
 <p>Select a node to inspect its role, verified metrics and public links.</p>
+<div class=map-actions>
+<a class=gold href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener noreferrer" aria-label="Open the live 150-node interactive 3D Knowledge Graph">Explore in 3D</a>
+<span class=map-3d-note>Live 150-node interactive 3D Knowledge Graph</span>
+</div>
 <div class=map-stage>
 <svg class=map-lines aria-hidden=true>
 <line data-line=canon></line>
@@ -147,6 +154,7 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 </ul>
 <span class=map-label>Direct links</span>
 <ul class=map-links>
+<li><a href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener noreferrer">Explore in 3D</a></li>
 <li><a href="./contact/">Open the contact page</a></li>
 <li><a href="/llms.txt">Read llms.txt</a></li>
 </ul>
