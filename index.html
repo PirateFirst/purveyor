@@ -96,9 +96,44 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 #atelier-map .map-stage{grid-template-columns:1fr}
 #atelier-map .map-inspector h3{font-size:20px}
 }
+#kgraph-embed{width:100%;max-width:none;margin:0;padding:0;background:#061329;color:#fff;overflow:hidden}
+#kgraph-embed>div{pointer-events:auto}
+#kgraph-embed .kgraph-chrome{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;width:min(1120px,90%);margin:auto;padding:14px 0 10px;background:transparent}
+#kgraph-embed .tag{color:#ffcd56}
+#kgraph-embed h2{margin:4px 0 0;font-size:clamp(18px,3.4vw,26px);letter-spacing:-.03em;color:#fff;overflow-wrap:anywhere}
+#kgraph-embed .kgraph-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#kgraph-embed .kgraph-pill,#kgraph-embed .kgraph-full{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+#kgraph-embed .kgraph-pill{background:#ffcd56;color:#111e36;border:0}
+#kgraph-embed .kgraph-full{color:#d5e2f5;border:1px solid #4d6f99;background:#0c2344}
+#kgraph-embed .kgraph-stage{position:relative;width:100%;height:clamp(360px,56vh,560px);background:#0b0f17}
+#kgraph-embed iframe{display:block;width:100%;height:100%;border:0;background:#0b0f17}
+#kgraph-embed.is-locked iframe{pointer-events:none}
+#kgraph-embed .kgraph-guard{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:18px 16px 20px;background:linear-gradient(180deg,transparent 58%,#061329b3);pointer-events:auto}
+#kgraph-embed:not(.is-locked) .kgraph-guard{display:none}
+#kgraph-embed .kgraph-pill:focus-visible,#kgraph-embed .kgraph-full:focus-visible{outline:3px solid #ffcd56;outline-offset:3px}
+#kgraph-embed [hidden]{display:none!important}
+@media(max-width:760px){#kgraph-embed{padding:0}#kgraph-embed .kgraph-chrome{padding:12px 0 8px}#kgraph-embed h2{font-size:18px}}
 </style>
 <header><nav><b class="brand"><svg width="36" height="38" viewBox="0 0 36 38" style="flex:none"><path fill="#ffcd56" d="M1 10 18 1 35 10 18 19Z M1 15 18 24 35 15V21L18 30 1 21Z M1 25 18 34 35 25V29L18 38 1 29Z"/></svg>Purveyor.site</b><a class=navdemo href="./open-wound-project/#shop">Shop demo</a><a class=navdemo href="./open-wound-project/#discover">Recovery demo</a><a class=navdemo href="#atelier">Digital Haute Couture</a><a class=navdemo href="#atelier-map">Atelier Map</a><a class=navdemo href="#media">Media</a><a class=navdemo href="./contact/">Contact</a><button class="how" onclick="how()">How it works</button><button class="line" onclick="submitProject()">＋ Draft project</button></nav>
 <section><canvas width=1500 height=900 aria-hidden=true></canvas><div><span class=tag>MXTM Technologies · v0.1</span><h1>Buy Me<br>Some <em>Compute</em></h1><p>Help build v0.2 with GPU hours, model credits or equipment. The first project is the platform itself.</p><button id=support class=gold onclick="pay()">PayPal or Bitcoin</button> <button class=link onclick="document.querySelector('main').scrollIntoView({behavior:'smooth'})">Explore projects</button></div></section></header>
+<section id=kgraph-embed class=is-locked aria-labelledby=kgraph-title data-kgraph-locked=true>
+<div class=kgraph-chrome>
+<div>
+<span class=tag>MXTM Knowledge Graph</span>
+<h2 id=kgraph-title>Live 150-node interactive 3D Knowledge Graph</h2>
+</div>
+<div class=kgraph-actions>
+<button type=button class=kgraph-pill id=kgraph-lock hidden>Lock scroll</button>
+<a class=kgraph-full href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener noreferrer" aria-label="Open the live 3D Knowledge Graph in full screen">Full screen</a>
+</div>
+</div>
+<div class=kgraph-stage>
+<iframe id=kgraph-frame title="Live 150-node interactive 3D Knowledge Graph" src="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" loading="eager" fetchpriority="low" referrerpolicy="no-referrer"></iframe>
+<div class=kgraph-guard id=kgraph-guard>
+<button type=button class=kgraph-pill id=kgraph-unlock>Tap to orbit 3D</button>
+</div>
+</div>
+</section>
 <main><aside id=access class=row></aside>
 <div id=atelier aria-labelledby=atelier-title><span class=tag>MXTM Technologies · Executive atelier</span><h2 id=atelier-title>Digital Haute Couture</h2><p><strong>From imagination to implementation.</strong> Bespoke intelligence for people whose time cannot be manufactured.</p><p>Purveyor.site is a publicly accessible demonstration of MXTM's capacity to conceive, prototype and integrate tailored digital ecosystems. Executives and institutions can commission solutions for their own ambitions and operational challenges, beginning with a concrete problem and a demonstrable result.</p><div class=atelier-actions><a class=gold href="https://x.com/veejaytsunamix" rel=noopener>Discuss a mandate with MXTM</a><a class=atelier-link href="./contact/">Contact</a><a class=atelier-link href="#programs">Explore the technology portfolio</a><a class=atelier-link href="#media">Watch the work</a><a class=atelier-link href="#atelier-map">Open the Atelier Map</a></div><details id="mandate001">
   <summary><span class="m001-eyebrow">MANDATE 001</span><strong id="m001-title">Our First Client Is Ourselves</strong><span id="m001-invite">Discover how your contribution could help build the platform you're visiting.</span></summary>
@@ -539,6 +574,23 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
   addEventListener('resize',draw);
   if(window.ResizeObserver)new ResizeObserver(draw).observe(stage);
   window.addEventListener('purveyor-language',()=>requestAnimationFrame(draw));
+})();
+</script>
+<script id="kgraph-embed-script">
+(()=>{
+  'use strict';
+  const root=document.getElementById('kgraph-embed');
+  if(!root)return;
+  const unlock=document.getElementById('kgraph-unlock');
+  const lock=document.getElementById('kgraph-lock');
+  function setLocked(on){
+    root.classList.toggle('is-locked',on);
+    root.dataset.kgraphLocked=on?'true':'false';
+    if(lock)lock.hidden=on;
+  }
+  unlock?.addEventListener('click',()=>setLocked(false));
+  lock?.addEventListener('click',()=>setLocked(true));
+  setLocked(true);
 })();
 </script>
 <script id="mandate001-script">
