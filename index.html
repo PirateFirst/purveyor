@@ -677,7 +677,7 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
  const AudioEngine=window.AudioContext||window.webkitAudioContext;
  if(!AudioEngine){btn.hidden=true;return}
  let ctx,out,visible=false,muted=false,last,beat=0,played,started=false;
- const active=()=>visible&&!document.hidden&&!muted&&voice.paused;
+ const active=()=>(visible||!voice.paused)&&!document.hidden&&!muted;
  function label(){
   const live=ctx?.state==='running'&&!muted;
   btn.textContent=live?'♫ Mute':'♫ Listen';
