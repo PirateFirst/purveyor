@@ -135,6 +135,81 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 </div>
 </div>
 </section>
+<style>
+#oracle-strip{position:relative;isolation:isolate;overflow:hidden;margin:0 auto;padding:0;border:0;border-block:1px solid #bb964966;border-radius:0;background:#031326;color:#fff;width:100%;max-width:none;text-align:left}
+#oracle-strip:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#021225fa 5%,#031428d9 40%,#03142605 83%),var(--scene,url(./oracle-0.webp)) 65% 51%/cover;z-index:-1}
+#oracle-strip .or-inner{width:min(1120px,90%);margin:auto;display:flex;gap:18px;align-items:center;min-height:156px;padding:15px 0}
+#oracle-strip .or-text{width:min(62%,680px);flex:0 0 auto}
+#oracle-strip a{font:700 12px/1.4 system-ui;color:#ffda85;letter-spacing:.16em;text-decoration:none}
+#oracle-strip p{font:normal clamp(18px,1.6vw,23px)/1.25 Georgia,serif;color:#fff5df;margin:6px 0 0;text-wrap:pretty;text-shadow:0 1px 4px #000}
+#oracle-strip .or-buttons{display:flex;align-items:center;gap:7px;margin-left:auto}
+#oracle-strip button{width:auto;min-width:40px;height:40px;padding:0 11px;background:#031429e8;color:#fff;border:1px solid #ffe4a88c;border-radius:30px;font:600 13px system-ui;cursor:pointer;white-space:nowrap}
+#oracle-strip button:focus-visible,#oracle-strip a:focus-visible{outline:3px solid #79dfff}
+#oracle-strip #or-play{background:#ffda85;color:#08172c}
+#oracle-strip #or-count{font:12px monospace;letter-spacing:1px;color:#abe4fb;margin-left:10px}
+#or-line{position:absolute;bottom:0;height:2px;background:#ffd37a;left:0;width:0}
+@media(max-width:760px){
+#oracle-strip:before{background:linear-gradient(90deg,#031429f0,#031429a6 65%,#03142940),var(--scene,url(./oracle-0.webp)) 76% center/cover}
+#oracle-strip .or-inner{display:block;padding:12px 0}
+#oracle-strip .or-text{width:100%}
+#oracle-strip p{font-size:17px;min-height:5em}
+#oracle-strip .or-buttons{margin-top:7px}
+}
+</style>
+<section id="oracle-strip" data-original-copy aria-label="The Living Oracle">
+ <div class="or-inner">
+  <div class="or-text"><a href="./oracle/">THE LIVING ORACLE ↗</a><span id="or-count">01 / 03</span>
+   <p id="or-verse">If Tulum wrote a charter for a planet we have yet to reach, whose signature would we leave room for? I would leave the first line blank for the water.</p>
+  </div>
+  <div class="or-buttons">
+   <button type="button" id="or-play">▶ Listen</button>
+   <button type="button" id="or-next">→</button>
+   <button type="button" id="or-auto">Ⅱ</button>
+   <button type="button" id="or-lang">EN</button>
+  </div>
+ </div>
+ <audio id="or-audio" preload="none"></audio><div id="or-line"></div>
+</section>
+<script>
+(()=>{
+ const readings=[["If Tulum wrote a charter for a planet we have yet to reach, whose signature would we leave room for? I would leave the first line blank for the water.","Si Tulum rédigeait la charte d’une planète encore hors de portée, à qui réserver la première signature ? Je laisserais la première ligne à l’eau.","Si Tulum redactara la carta de un planeta aún fuera de nuestro alcance, ¿quién firmaría primero? Dejaría el primer renglón al agua."],["A cenote remembers rain long after the sky has cleared. What would a machine have to remember before we could call it a muse?","Un cénote se souvient de la pluie longtemps après le retour du soleil. De quoi une machine devrait-elle se souvenir pour devenir muse ?","Un cenote recuerda la lluvia mucho después de que despeja. ¿Qué tendría que recordar una máquina para ser musa?"],["Suppose a dividend were paid in years of clean water. How would we enter the labour of an aquifer in the ledger?","Imaginons un dividende versé en années d’eau potable. Où inscrire le travail d’une nappe phréatique dans nos livres ?","Imaginemos un dividendo pagado en años de agua limpia. ¿Cómo anotaríamos en el libro mayor el trabajo de un acuífero?"]]
+, root=document.getElementById('oracle-strip'), el=id=>document.getElementById('or-'+id)
+ const audio=el('audio'), langs=['en','fr','es'], local=(...x)=>x[l]
+ let l=Math.max(0,langs.indexOf(window.PurveyorSiteLanguage?.code||document.documentElement.lang.slice(0,2))),i=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,playing=false,timer,ticket=0
+ function labels(){
+  el('play').textContent=playing?'Ⅱ '+local('Pause','Pause','Pausa'):'▶ '+local('Listen','Écouter','Escuchar')
+  el('auto').textContent=auto?'Ⅱ':'↻'
+  for(const [key,name] of [['auto',auto?local('Stop cycling','Arrêter le défilement','Detener el ciclo'):local('Cycle readings','Faire défiler','Alternar lecturas')],['next',local('Next reading','Lecture suivante','Siguiente lectura')],['lang',local('Change language','Changer de langue','Cambiar idioma')]]){
+   el(key).title=name;el(key).setAttribute('aria-label',name)
+  }
+ }
+ function clock(){clearTimeout(timer);if(auto&&!playing&&!document.hidden)timer=setTimeout(()=>change(i+1,l),16000)}
+ function show(){
+  root.lang=langs[l];root.style.setProperty('--scene','url(./oracle-'+i+'.webp)')
+  el('verse').textContent=readings[i][l];el('lang').textContent=langs[l].toUpperCase()
+  el('count').textContent='0'+(i+1)+' / 03';el('line').style.width='0';labels();clock()
+ }
+ function stop(){ticket++;playing=false;audio.pause();labels();clearTimeout(timer)}
+ function start(){
+  clearTimeout(timer);let id=++ticket
+  if(!audio.getAttribute('src'))audio.src='./oracle-'+langs[l]+'-'+i+'.mp3'
+  playing=true;labels()
+  audio.play().catch(()=>{if(ticket===id){stop();el('play').textContent=local('Retry','Réessayer','Reintentar')}})
+ }
+ function change(n,lang){
+  let keep=playing;stop();i=n%3;l=lang;audio.removeAttribute('src');audio.load();show();if(keep)start()
+ }
+ el('play').onclick=()=>{if(playing){auto=false;stop()}else start()}
+ el('next').onclick=()=>change(i+1,l)
+ el('lang').onclick=()=>change(i,(l+1)%3)
+ el('auto').onclick=()=>{auto=!auto;labels();clock()}
+ audio.onended=()=>{if(auto)change(i+1,l);else{stop();audio.currentTime=0}}
+ audio.ontimeupdate=()=>{if(audio.duration)el('line').style.width=100*audio.currentTime/audio.duration+'%'}
+ window.addEventListener('purveyor-language',e=>{let n=langs.indexOf(e.detail.code);if(n>=0&&n!==l)change(i,n)})
+ document.addEventListener('visibilitychange',clock)
+ show()
+})()
+</script>
 <main><aside id=access class=row></aside>
 <div id=atelier aria-labelledby=atelier-title><span class=tag>MXTM Technologies · Executive atelier</span><h2 id=atelier-title>Digital Haute Couture</h2><p><strong>From imagination to implementation.</strong> Bespoke intelligence for people whose time cannot be manufactured.</p><p>Purveyor.site is a publicly accessible demonstration of MXTM's capacity to conceive, prototype and integrate tailored digital ecosystems. Executives and institutions can commission solutions for their own ambitions and operational challenges, beginning with a concrete problem and a demonstrable result.</p><div class=atelier-actions><a class=gold href="https://x.com/veejaytsunamix" rel=noopener>Discuss a mandate with MXTM</a><a class=atelier-link href="./contact/">Contact</a><a class=atelier-link href="#programs">Explore the technology portfolio</a><a class=atelier-link href="#media">Watch the work</a><a class=atelier-link href="#atelier-map">Open the Atelier Map</a></div><details id="mandate001">
   <summary><span class="m001-eyebrow">MANDATE 001</span><strong id="m001-title">Our First Client Is Ourselves</strong><span id="m001-invite">Discover how your contribution could help build the platform you're visiting.</span></summary>
