@@ -119,19 +119,20 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 <section id=kgraph-embed class=is-locked aria-labelledby=kgraph-title data-kgraph-locked=true>
 <div class=kgraph-chrome>
 <div>
-<span class=tag>MXTM Knowledge Graph</span>
-<h2 id=kgraph-title>Live 164-node interactive 3D Knowledge Graph · Book of Books + Open Corpus</h2>
+<span class=tag>MXTM · The Music of Thought</span>
+<h2 id=kgraph-title>Live interactive 3D Knowledge Graph · Book of Books + Open Corpus</h2>
 </div>
 <div class=kgraph-actions>
 <button type=button class=kgraph-pill id=kgraph-lock hidden>Lock scroll</button>
 <a class=kgraph-full href="./corpus/">Open Corpus</a>
-<a class=kgraph-full href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener noreferrer" aria-label="Open the live 3D Knowledge Graph in full screen">Full screen</a>
+<a class=kgraph-full href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=thought1" target="_blank" rel="noopener noreferrer" aria-label="Open the live 3D Knowledge Graph in full screen">Full screen</a>
 </div>
 </div>
 <div class=kgraph-stage>
-<iframe id=kgraph-frame title="Live 150-node interactive 3D Knowledge Graph" src="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" loading="eager" fetchpriority="low" referrerpolicy="no-referrer"></iframe>
-<div class=kgraph-guard id=kgraph-guard>
-<button type=button class=kgraph-pill id=kgraph-unlock>Tap to orbit 3D</button>
+<iframe id=kgraph-frame title="Live interactive 3D Knowledge Graph" src="https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=thought1" loading="eager" fetchpriority="low" referrerpolicy="no-referrer"></iframe>
+<button id="thought" type="button" class="kgraph-full" aria-label="The Music of Thought" style="position:absolute;right:10px;bottom:19px;z-index:2;color:#ffdf8b;background:#07192eef;border:1px solid #bea061;cursor:pointer;padding:8px 12px">♫ Listen</button>
+<div class=kgraph-guard id=kgraph-guard style="justify-content:flex-start">
+<button type=button class=kgraph-pill id=kgraph-unlock>Orbit 3D</button>
 </div>
 </div>
 </section>
@@ -236,9 +237,9 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 <p>How the human, canon, mirror and agent layers interlock.</p>
 <p>Select a node to inspect its role, verified metrics and public links.</p>
 <div class=map-actions>
-<a class=gold href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener noreferrer" aria-label="Open the live 164-node interactive 3D Knowledge Graph">Explore in 3D</a>
+<a class=gold href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=thought1" target="_blank" rel="noopener noreferrer" aria-label="Open the live 164-node interactive 3D Knowledge Graph">Explore in 3D</a>
 <a class=gold href="./corpus/">Open Corpus &amp; Training Repository</a>
-<span class=map-3d-note>Live 164-node interactive 3D Knowledge Graph + 33,538-record <a href="https://github.com/PirateFirst/mxtm-open-corpus" target="_blank" rel="noopener noreferrer" style="color:#ffcd56">MXTM Open Corpus</a></span>
+<span class=map-3d-note>Live interactive 3D Knowledge Graph + 33,538-record <a href="https://github.com/PirateFirst/mxtm-open-corpus" target="_blank" rel="noopener noreferrer" style="color:#ffcd56">MXTM Open Corpus</a></span>
 </div>
 <div class=map-stage>
 <svg class=map-lines aria-hidden=true>
@@ -266,7 +267,7 @@ legacyRoute();addEventListener('hashchange',legacyRoute)
 </ul>
 <span class=map-label>Direct links</span>
 <ul class=map-links>
-<li><a href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html" target="_blank" rel="noopener noreferrer">Explore in 3D</a></li>
+<li><a href="https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=thought1" target="_blank" rel="noopener noreferrer">Explore in 3D</a></li>
 <li><a href="./contact/">Open the contact page</a></li>
 <li><a href="/llms.txt">Read llms.txt</a></li>
 </ul>
@@ -668,6 +669,68 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
   unlock?.addEventListener('click',()=>setLocked(false));
   lock?.addEventListener('click',()=>setLocked(true));
   setLocked(true);
+})();
+</script>
+<script>
+(()=>{
+ const frame=document.querySelector('#kgraph-frame'),btn=document.querySelector('#thought'),voice=document.querySelector('#or-audio');
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!AudioEngine){btn.hidden=true;return}
+ let ctx,out,visible=false,muted=false,last,beat=0,played,started=false;
+ const active=()=>visible&&!document.hidden&&!muted&&voice.paused;
+ function label(){
+  const live=ctx?.state==='running'&&!muted;
+  btn.textContent=live?'♫ Mute':'♫ Listen';
+  btn.setAttribute('aria-pressed',String(live));
+  btn.title='The Music of Thought · '+(live?'Mute graph':'Listen to the graph');
+ }
+ function play(){
+  if(!last||last===played||!active()||ctx?.state!=='running')return;
+  played=last;
+  const {title,id,pan}=last,t=ctx.currentTime;
+  const scale=/tulum|cenote|water|agua/i.test(title)?[14,19,21,26]:/sovereign|aic|protocol/i.test(title)?[0,7,12,16]:/quintalog|ape|continuant|pipe dream|longevity/i.test(title)?[7,12,16,21,24]:[7,9,12,14,16,19,21];
+  const key=scale[(id+Math.floor(beat/4))%scale.length];
+  function tone(note,delay,duration,gain,pos,attack=.025){
+    const o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner(),at=t+delay;
+    o.frequency.value=146.8324*2**(note/12);p.pan.value=pos;
+    g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(gain,at+attack);
+    g.gain.exponentialRampToValueAtTime(.00001,at+duration);
+    o.connect(g).connect(p).connect(out);o.start(at);o.stop(at+duration+.02);
+  }
+  tone(key,0,4,.14,pan);tone(key+12,.009,2,.044,pan);
+  tone(key+19,.045,1.5,.019,pan);tone(key,.46,3,.036,-pan);
+  tone(key+12,.86,2.7,.025,-pan);
+  if(beat++%2===0){
+    const bass=[0,-3,-5,-3][Math.floor(beat/4)%4];
+    tone(bass,0,9,.078,-.25,1.35);tone(bass+7,.12,8,.055,.25,1.2);
+  }
+ }
+ function sync(){
+  label();
+  if(!ctx)return;
+  out.gain.setTargetAtTime(active() ? .78 : 0,ctx.currentTime,.045);play();
+ }
+ function awaken(){
+  if(muted||document.hidden)return;
+  try{
+   if(!ctx){ctx=new AudioEngine();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);ctx.onstatechange=sync}
+   if(ctx.state!=='running')ctx.resume().then(sync).catch(label);
+   sync();
+  }catch{label()}
+ }
+ new IntersectionObserver(([e])=>{
+  visible=e.isIntersecting;
+  if(visible&&!started){started=true;awaken()}
+  sync();
+ }).observe(frame);
+ window.addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow||e.origin!=='https://piratefirst.github.io'||e.data?.kind!=='mxtm-chime')return;
+  last=e.data;play();
+ });
+ document.addEventListener('click',e=>{if(e.target!==btn&&ctx?.state!=='running')awaken()},true);
+ btn.onclick=()=>{muted=!muted&&ctx?.state==='running';if(!muted)awaken();sync()};
+ for(const event of ['play','pause','ended','error'])voice.addEventListener(event,sync);
+ document.addEventListener('visibilitychange',sync);label();
 })();
 </script>
 <script id="mandate001-script">
