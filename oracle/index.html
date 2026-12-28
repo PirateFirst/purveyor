@@ -19,8 +19,8 @@ header,nav,form,.row{display:flex;align-items:center;gap:10px}header{justify-con
 <footer>Pirate First · MXTM Technologies · Tulum</footer>
 <script type="module">
 import {
-  createDefaultRetriever, loadPassagePack, retrieve, reveal, buildGroundedPrompt,
-  verifyGroundedAnswer, isPublicUrl, TIER2_ENABLED
+  createDefaultRetriever, loadPassagePackTimed, retrieve, reveal, buildGroundedPrompt,
+  createEvidenceGate, isPublicUrl, TIER2_ENABLED
 } from './oracle-retrieval.js';
 
 const $ = id => document.getElementById(id);
@@ -92,27 +92,28 @@ function draw(reading){
     if (isPublicUrl(c.url)) { a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent += ' ↗'; }
     const info = document.createElement('details');
     const sm = document.createElement('summary');
-    sm.textContent = t('Excerpt','Extrait','Extracto');
+    sm.textContent = t('Display excerpt','Extrait affiché','Extracto mostrado');
     info.append(sm, document.createTextNode((c.excerpt || '') + ' · ' + (c.id || '')));
     d.append(b, a, info);
     $('refs').append(d);
   }
   $('mode').textContent = kind === 'retrieval'
     ? t('Retrieval','Recherche','Búsqueda')
-    : t('Revelation','Révélation','Revelación');
+    : t('Revelation · unverified interpretation','Révélation · interprétation non vérifiée','Revelación · interpretación no verificada');
   $('kind').textContent = (reading.engine || 'tier0') + ' · ' + t('Tier 0 default','Palier 0 par défaut','Nivel 0 por defecto');
-  if (reading.engine && /smol|qwen|wasm|webgpu/i.test(reading.engine)) {
-    $('kind').textContent = reading.engine + ' · ' + t('Tier 1 grounded','Palier 1 ancré','Nivel 1 anclado');
+  if (reading.interpretive) {
+    $('kind').textContent = t('Unverified interpretation. Display excerpts are not verbatim quotations.','Interprétation non vérifiée. Les extraits affichés ne sont pas des citations verbatim.','Interpretación no verificada. Los extractos mostrados no son citas textuales.');
+  } else if (reading.engine && /smol|qwen|wasm|webgpu/i.test(reading.engine)) {
+    $('kind').textContent = reading.engine + ' · ' + t('Tier 1 candidate checked by the evidence gate','Candidat du palier 1 contrôlé par la porte de preuve','Candidato del nivel 1 revisado por la puerta de evidencia');
   }
   $('verse').textContent = reading.text || '';
   ready = !!reading.text;
   $('save').disabled = !ready;
 }
 
-async function maybeTier1(reading, q){
-  if (reading.abstained || !reading.citations.length) return reading;
+async function generateCandidate(reading, q){
   const engine = tier1Gpu && gpuEngine ? gpuEngine : (tier1Wasm && wasmEngine ? wasmEngine : null);
-  if (!engine) return reading;
+  if (!engine || reading.abstained || !reading.citations.length) return null;
   const prompt = buildGroundedPrompt(q || reading.citations.map(c => c.title).join(' / '), reading.citations, langCode());
   try {
     let text = '';
@@ -126,16 +127,10 @@ async function maybeTier1(reading, q){
       const out = await wasmEngine(prompt.system + '\n' + prompt.user, { max_new_tokens: 160, return_full_text: false });
       text = Array.isArray(out) ? (out[0]?.generated_text || '') : String(out || '');
     }
-    text = text.trim();
-    const verified = verifyGroundedAnswer(text, reading.citations);
-    if (!text || !verified.ok) {
-      $('note').textContent = t('Unverified citation. Tier 0 reading restored.','Citation non vérifiée. Lecture du palier 0 rétablie.','Cita no verificada. Lectura del nivel 0 restaurada.');
-      return reading;
-    }
-    return { ...reading, text, engine: engine === gpuEngine ? 'qwen-webgpu-grounded' : 'smollm2-wasm-grounded' };
+    return text.trim() || null;
   } catch {
     $('note').textContent = t('Local model unavailable. Tier 0 reading active.','Modèle local indisponible. Lecture du palier 0 active.','Modelo local no disponible. Lectura del nivel 0 activa.');
-    return reading;
+    return null;
   }
 }
 
@@ -143,14 +138,29 @@ async function showRevelation(){
   stop(); query = ''; controls();
   const reading = reveal(retriever, { lang: langCode(), visit: visit++, recent });
   if (reading.pairKey) { recent.push(reading.pairKey); recent = recent.slice(-24); }
-  draw(await maybeTier1(reading, ''));
+  draw(reading);
 }
 
 async function ask(q, lang = langCode()){
   const s0 = performance.now();
   stop(); query = q; paused = true; controls();
-  let reading = retrieve(retriever, q, lang);
-  reading = await maybeTier1(reading, q);
+  const hits = retriever.search(q, { topK: 3, minScore: 3.5, requirePublicUrl: true });
+  const gate = createEvidenceGate(q, hits, lang);
+  const trusted = retrieve(retriever, q, lang);
+  const candidate = await generateCandidate(trusted, q);
+  const gated = gate(candidate == null ? trusted.text : candidate);
+  if (candidate && gated.mode !== 'exact') {
+    $('note').textContent = t('Unverified candidate. Trusted extractive reading restored.','Candidat non vérifié. Lecture extractive de confiance rétablie.','Candidato no verificado. Lectura extractiva de confianza restaurada.');
+  }
+  const reading = {
+    ...trusted,
+    text: gated.text,
+    citations: gated.citations,
+    abstained: gated.abstained,
+    fidelity: gated.fidelity,
+    evidenceGate: gated.mode,
+    interpretive: false,
+  };
   draw(reading);
   return { ...reading, latencyMs: Number((performance.now() - s0).toFixed(3)) };
 }
@@ -214,8 +224,11 @@ $('download').onclick = () => {
 
 labels();
 const t0 = performance.now();
+let packTimings = { fetchMs: 0, gunzipMs: 0, parseMs: 0, fetchParseMs: 0 };
 try {
-  docs = await loadPassagePack('./data/oracle-passages.json.gz');
+  const loaded = await loadPassagePackTimed('./data/oracle-passages.json.gz');
+  docs = loaded.docs;
+  packTimings = loaded;
 } catch {
   docs = seed;
   $('note').textContent = t('Local passage pack unavailable. Seed readings active.','Recueil local indisponible. Lectures de départ actives.','Paquete local no disponible. Lecturas iniciales activas.');
@@ -231,7 +244,10 @@ window.__LIVING_ORACLE__ = {
   semanticLoaded: false,
   vectorDatabaseBundled: false,
   get tier1Enabled(){ return tier1Wasm || tier1Gpu; },
-  fetchParseMs: Number((tFetch - t0).toFixed(2)),
+  fetchMs: packTimings.fetchMs,
+  gunzipMs: packTimings.gunzipMs,
+  parseMs: packTimings.parseMs,
+  fetchParseMs: packTimings.fetchParseMs || Number((tFetch - t0).toFixed(2)),
   indexBuildMs: Number((tIndex - tFetch).toFixed(2)),
   coldReadyMs: Number((tIndex - t0).toFixed(2)),
   ask,

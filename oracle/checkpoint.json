@@ -1,11 +1,10 @@
 {
   "schema": "mxtm-deliberation-ledger-checkpoint/v1",
   "directive": "MXTM Nightwatch Directive 003",
-  "addendum": "003-A",
+  "addendum": "003-C",
   "checkpoint": "07",
   "supersedes": "Checkpoint 06 offline semantic memory notes",
   "workstream": "living-oracle-draft-integration",
-  "generatedAt": "2026-12-28T18:30:00.000Z",
   "status": "DRAFT_PR_ONLY",
   "base": {
     "repo": "PirateFirst/purveyor",
@@ -24,58 +23,42 @@
     "noMergeOrDeploy": true
   },
   "architecture": {
-    "tier0": "BM25+ retrieval, grounded extractive synthesis, cross-document revelation",
-    "tier1": "Opt-in Transformers.js SmolLM2-135M-Instruct WASM and existing WebGPU Qwen2.5-0.5B-Instruct, with citation verification and Tier 0 fallback",
+    "tier0": "BM25+ retrieval, evidence-gated extractive synthesis, cross-document revelation",
+    "tier1": "Opt-in Transformers.js SmolLM2 and WebGPU Qwen, candidate text passed through createEvidenceGate",
     "tier2": "Disabled",
-    "hybridAdapter": "HybridRetriever accepts an optional semantic scorer. Default semantic adapter is null. Checkpoint 07 does not load or download a vector database.",
-    "corpus": "Currently available public passage pack, 9506 chunks. Remaining 685 documents are not required for this draft."
+    "hybridAdapter": "HybridRetriever semantic adapter remains null. No vector database is bundled.",
+    "evidenceGate": "createEvidenceGate binds each claim to trusted retrieval citations and exact display excerpts."
   },
-  "coordination": {
-    "pr16": "Homepage and oracle SEO metadata left unchanged so the SEO draft can still apply.",
-    "pr17": "Atelier and kgraph browser tests left unchanged.",
-    "pr18": "Music of Thought clock and engine in index.html left unchanged."
-  },
-  "artifacts": [
-    "oracle/index.html",
-    "oracle/oracle-retrieval.js",
-    "oracle/data/oracle-passages.json.gz",
-    "oracle/tools/build-passage-pack.mjs",
-    "oracle/benchmark.mjs",
-    "oracle/browser-bench.cjs",
-    "oracle/README.md",
-    "oracle/results/node-benchmark.json",
-    "oracle/results/browser-benchmark.json"
-  ],
   "benchmarks": {
     "node": {
       "inCorpusHitRate": "12/12",
       "abstentionAccuracy": "1/1",
-      "avgCitationAccuracy": 1,
+      "avgFidelityAnswered": 1,
+      "avgExactExcerptMatchAnswered": 1,
+      "avgPassageTermRecallAnswered": 0.806,
+      "avgDisplayTermRecallAnswered": 0.611,
       "fabricatedCitations": 0,
-      "p50LatencyMs": 8.725,
-      "p95LatencyMs": 86.6,
-      "byLang": {
-        "en": {
-          "queries": 5,
-          "hits": 5,
-          "citationAccuracy": 1
-        },
-        "fr": {
-          "queries": 4,
-          "hits": 4,
-          "citationAccuracy": 1
-        },
-        "es": {
-          "queries": 3,
-          "hits": 3,
-          "citationAccuracy": 1
-        }
-      },
       "frenchGroupthink": {
-        "query": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "id": "q13",
+        "lang": "fr",
+        "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "latencyMs": 1.321,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
         "topTitle": "GROUPTHINK",
         "topUrl": "https://mxtm.substack.com/p/groupthink",
-        "citationAccuracy": 1,
+        "topRole": "martin_primary",
         "citations": [
           {
             "index": 1,
@@ -99,22 +82,45 @@
             "excerpt": "e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
           }
         ],
-        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury",
+        "gatedMode": "exact"
       },
-      "revelationUniquePairs": 8,
-      "heapDeltaMB": 66.86
+      "directive003b": {
+        "answered": 11,
+        "abstain": 1,
+        "rejected": 66,
+        "mutations": 66,
+        "forgedUrlRejected": "11/11",
+        "allExpectedTermsInDisplay": "7/11"
+      }
     },
     "browser": {
-      "desktopHeapMB": 61.55,
-      "mobileHeapMB": 62.48,
-      "desktopReadyMs": 1478.6,
-      "mobileReadyMs": 4866.9,
-      "zeroUnexpectedNetwork": true,
-      "desktopRequests": [
-        "http://127.0.0.1:45005/oracle/",
-        "http://127.0.0.1:45005/oracle/oracle-retrieval.js",
-        "http://127.0.0.1:45005/oracle/data/oracle-passages.json.gz"
-      ],
+      "before": {
+        "mobileColdReadyMs": 4866.9,
+        "mobileHeapMB": 62.48,
+        "desktopColdReadyMs": 1478.6,
+        "desktopHeapMB": 61.55
+      },
+      "after": {
+        "desktop": {
+          "coldReadyMs": 1926.6,
+          "fetchMs": 448.2,
+          "gunzipMs": 240.5,
+          "parseMs": 43.1,
+          "indexBuildMs": 1192.4,
+          "heapMB": 60.21,
+          "zeroUnexpectedNetwork": true
+        },
+        "mobile": {
+          "coldReadyMs": 4012.9,
+          "fetchMs": 100.5,
+          "gunzipMs": 298,
+          "parseMs": 83.7,
+          "indexBuildMs": 3509.7,
+          "heapMB": 58.92,
+          "zeroUnexpectedNetwork": true
+        }
+      },
       "degradation": {
         "webgpuAvailable": false,
         "wasmTried": false,

@@ -1,6 +1,6 @@
 # Living Oracle v0.3 draft integration
 
-MXTM Nightwatch Directive 003 and addendum 003-A.
+MXTM Nightwatch Directive 003, addendum 003-A, and pre-merge correction 003-C.
 Draft branch only. No merge and no production deployment.
 
 This package extends `/oracle/index.html` in place. The homepage `#oracle-strip`, 3D Knowledge Graph, Orbit 3D control, Music of Thought Web Audio, Pirate First narration, autoplay, and original Substack source links stay on the current `gh-pages` implementation.
@@ -37,6 +37,8 @@ Citation URLs must match:
 From the repository root:
 
 ```
+node oracle/PR19-evidence-test.mjs
+node oracle/directive-003b-test.mjs
 node oracle/benchmark.mjs
 PLAYWRIGHT_MODULE=/tmp/pw/node_modules/playwright node oracle/browser-bench.cjs
 ```
@@ -61,9 +63,11 @@ Generated artifacts:
 2. `oracle/oracle-retrieval.js` BM25+ engine, revelation, citation verifier, hybrid adapter hook
 3. `oracle/data/oracle-passages.json.gz` public passage pack
 4. `oracle/tools/build-passage-pack.mjs` passage-pack builder
-5. `oracle/benchmark.mjs` Node EN/FR/ES, GROUPTHINK, novelty, and citation suite
-6. `oracle/browser-bench.cjs` desktop, mobile throttle, memory, degradation, and network monitor
-7. `oracle/checkpoint.json` Deliberation Ledger checkpoint
+5. `oracle/PR19-evidence-test.mjs` eight evidence-gate regression tests
+6. `oracle/directive-003b-test.mjs` 66 mutation rejection suite
+7. `oracle/benchmark.mjs` Node EN/FR/ES, GROUPTHINK, novelty, relevance, and citation suite
+8. `oracle/browser-bench.cjs` desktop, mobile throttle, memory, degradation, and network monitor
+9. `oracle/checkpoint.json` Deliberation Ledger checkpoint
 
 ## Rollback
 

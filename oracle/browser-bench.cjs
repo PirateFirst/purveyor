@@ -94,6 +94,9 @@ async function runProfile(browser, url, name, viewport, cpuThrottle) {
       semanticLoaded: api.semanticLoaded,
       vectorDatabaseBundled: api.vectorDatabaseBundled,
       tier1Enabled: api.tier1Enabled,
+      fetchMs: api.fetchMs,
+      gunzipMs: api.gunzipMs,
+      parseMs: api.parseMs,
       fetchParseMs: api.fetchParseMs,
       indexBuildMs: api.indexBuildMs,
       coldReadyMs: api.coldReadyMs,
@@ -102,7 +105,8 @@ async function runProfile(browser, url, name, viewport, cpuThrottle) {
       runs: runs.map(r => ({
         q: r.q, lang: r.lang, latencyMs: r.latencyMs, abstained: r.abstained,
         citations: r.citations.length, citationAccuracy: r.citationAccuracy,
-        fabricatedCitations: r.fabricatedCitations, topTitle: r.citations[0]?.title || null,
+        fabricatedCitations: r.fabricatedCitations, evidenceGate: r.evidenceGate,
+        exactExcerptMatch: r.exactExcerptMatch, topTitle: r.citations[0]?.title || null,
         topUrl: r.citations[0]?.url || null, text: r.text,
       })),
       revelations: revelations.map(r => ({ pairKey: r.pairKey, titles: (r.citations || []).map(c => c.title), citationAccuracy: r.citationAccuracy })),
@@ -178,7 +182,7 @@ async function runDegradation(browser, url) {
       console.error('Unexpected network requests before Tier 1 opt-in');
       process.exitCode = 1;
     }
-    if (!groupthink || groupthink.topUrl !== 'https://mxtm.substack.com/p/groupthink' || groupthink.citationAccuracy !== 1) {
+    if (!groupthink || groupthink.topUrl !== 'https://mxtm.substack.com/p/groupthink' || groupthink.exactExcerptMatch !== true) {
       console.error('Browser French GROUPTHINK regression failed');
       process.exitCode = 1;
     }

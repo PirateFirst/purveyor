@@ -13,13 +13,21 @@ const STOPWORDS = new Set((
   'une des les aux du au ces cet cette mon ma mes tes ses nos vos leurs'
 ).split(' '));
 
-export function tokenize(text) {
-  if (!text) return [];
-  return text
+export function foldText(text) {
+  return String(text || '')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .match(/[\p{L}\d]{2,}/gu) || [];
+    .toLowerCase();
+}
+
+export function tokenize(text) {
+  if (!text) return [];
+  return foldText(text).match(/[\p{L}\d]{2,}/gu) || [];
+}
+
+function tokenizeFolded(folded) {
+  if (!folded) return [];
+  return folded.match(/[\p{L}\d]{2,}/gu) || [];
 }
 
 export function queryTerms(text) {
@@ -87,24 +95,33 @@ export class BM25PlusIndex {
 
   addDocuments(docs) {
     let totalLen = 0;
-    for (let i = 0; i < docs.length; i++) {
+    const n = docs.length;
+    this.docLens = new Array(n);
+    for (let i = 0; i < n; i++) {
       const d = docs[i];
+      if (!d.parentId) d.parentId = d.id;
       this.docs.push(d);
-      const titleToks = tokenize(d.t || '');
-      const subToks = tokenize(Array.isArray(d.sub) ? d.sub.join(' ') : '');
-      const bodyToks = tokenize(d.x || '');
+      const titleFold = foldText(d.t || '');
+      const subFold = Array.isArray(d.sub) ? foldText(d.sub.join(' ')) : '';
+      const bodyFold = foldText(d.x || '');
+      const titleToks = tokenizeFolded(titleFold);
+      const subToks = tokenizeFolded(subFold);
+      const bodyToks = tokenizeFolded(bodyFold);
       const len = bodyToks.length + titleToks.length * 2 + subToks.length;
-      this.docLens.push(Math.max(1, len));
+      this.docLens[i] = Math.max(1, len);
       totalLen += Math.max(1, len);
 
       const tf = new Map();
-      for (const tok of titleToks) {
+      for (let k = 0; k < titleToks.length; k++) {
+        const tok = titleToks[k];
         if (!STOPWORDS.has(tok)) tf.set(tok, (tf.get(tok) || 0) + 3.0);
       }
-      for (const tok of subToks) {
+      for (let k = 0; k < subToks.length; k++) {
+        const tok = subToks[k];
         if (!STOPWORDS.has(tok)) tf.set(tok, (tf.get(tok) || 0) + 2.0);
       }
-      for (const tok of bodyToks) {
+      for (let k = 0; k < bodyToks.length; k++) {
+        const tok = bodyToks[k];
         if (!STOPWORDS.has(tok)) tf.set(tok, (tf.get(tok) || 0) + 1.0);
       }
 
@@ -115,10 +132,10 @@ export class BM25PlusIndex {
           list = [];
           this.postings.set(tok, list);
         }
-        list.push([i, freq]);
+        list.push(i, freq);
       }
     }
-    this.avgDocLen = this.docs.length ? totalLen / this.docs.length : 1;
+    this.avgDocLen = n ? totalLen / n : 1;
   }
 
   search(q, opts = {}) {
@@ -130,7 +147,7 @@ export class BM25PlusIndex {
     if (!terms.length) return [];
 
     const N = this.docs.length;
-    const qNorm = q.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+    const qNorm = foldText(q).trim();
     const scores = new Map();
     const matchedTerms = new Map();
 
@@ -139,8 +156,9 @@ export class BM25PlusIndex {
       if (!plist) continue;
       const df = this.df.get(term) || 1;
       const idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
-      for (let j = 0; j < plist.length; j++) {
-        const [docIdx, tf] = plist[j];
+      for (let j = 0; j < plist.length; j += 2) {
+        const docIdx = plist[j];
+        const tf = plist[j + 1];
         const dl = this.docLens[docIdx];
         const denom = tf + this.k1 * (1 - this.b + this.b * (dl / this.avgDocLen));
         const bm25 = idf * (((tf * (this.k1 + 1)) / denom) + this.delta);
@@ -158,7 +176,7 @@ export class BM25PlusIndex {
       if (doc.dt === 'Code / Script') continue;
       let score = rawScore;
       if (terms.length >= 2) {
-        const hay = ((doc.t || '') + ' ' + (doc.x || '')).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        const hay = foldText((doc.t || '') + ' ' + (doc.x || ''));
         if (hay.includes(qNorm)) score *= 1.35;
       }
       const cov = (matchedTerms.get(docIdx) || 0) / terms.length;
@@ -229,7 +247,7 @@ export class HybridRetriever {
 
 export function createDefaultRetriever(docs) {
   const index = new BM25PlusIndex();
-  index.addDocuments(docs.map(d => ({ ...d, parentId: parentId(d) })));
+  index.addDocuments(docs);
   const lexical = new LexicalRetriever(index);
   const retriever = new HybridRetriever({ lexical, semantic: null });
   retriever.index = index;
@@ -293,85 +311,111 @@ export function makeCitations(hits, q, salt = 0) {
     .map((c, idx) => ({ ...c, index: idx + 1 }));
 }
 
+function sourceContainsExcerpt(excerpt, sourceText) {
+  if (!excerpt || !sourceText || !String(sourceText).trim()) return false;
+  const src = String(sourceText);
+  if (src.includes(excerpt)) return true;
+  return normalizeText(src).includes(normalizeText(excerpt));
+}
+
+function citationTrusted(c, expectedIndex) {
+  return Boolean(
+    c &&
+    c.index === expectedIndex &&
+    c.id &&
+    typeof c.excerpt === 'string' &&
+    c.excerpt.trim() &&
+    c.sourceText &&
+    String(c.sourceText).trim() &&
+    c.urlValid === true &&
+    ALLOWED_URL_RE.test(c.url || '') &&
+    sourceContainsExcerpt(c.excerpt, c.sourceText)
+  );
+}
+
+function quotationsBoundToCitedSource(answerText, citations) {
+  const text = String(answerText || '');
+  const quotes = [...text.matchAll(/[«"“]([^»"”]{1,})[»"”]/g)];
+  const fabricated = [];
+  for (const match of quotes) {
+    const quote = match[1];
+    const before = text.slice(0, match.index);
+    const cited = [...before.matchAll(/\[(\d+)\]/g)];
+    const idx = cited.length ? Number(cited[cited.length - 1][1]) : null;
+    const ref = citations.find(c => c.index === idx);
+    if (!ref || !sourceContainsExcerpt(quote, ref.sourceText || '')) fabricated.push(quote);
+  }
+  return { quotes: quotes.length, fabricated, ok: fabricated.length === 0 };
+}
+
+// Exact display-excerpt check only. Pass trusted retrieval citations, never model metadata.
 export function verifyCitations(answerText, citations) {
-  const validIndices = new Set(citations.map(c => c.index));
+  const list = Array.isArray(citations) ? citations : [];
+  const validIndices = new Set(list.map(c => c.index));
   const cited = [...String(answerText || '').matchAll(/\[(\d+)\]/g)].map(m => Number(m[1]));
   const invalidRefs = cited.filter(n => !validIndices.has(n));
-  const urlValidCount = citations.filter(c => c.urlValid && isPublicUrl(c.url)).length;
-  const groundedCount = citations.filter(c => c.grounded !== false && excerptIsGrounded(c.excerpt, c.sourceText || c.excerpt)).length;
-  const fabricatedCitations = invalidRefs.length + citations.filter(c => !c.urlValid || !isPublicUrl(c.url)).length;
-  const citationAccuracy = citations.length === 0
-    ? (cited.length === 0 ? 1 : 0)
-    : (invalidRefs.length === 0 && urlValidCount === citations.length && groundedCount === citations.length ? 1 : 0);
+  const urlValidCount = list.filter(c => c.urlValid === true && ALLOWED_URL_RE.test(c.url || '')).length;
+  const sents = String(answerText || '').split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 0);
+  const sentsWithCitation = sents.filter(s => /\[\d+\]/.test(s)).length;
+  const citationRate = sents.length ? sentsWithCitation / sents.length : 0;
+  const exact = list.length > 0
+    && list.every((c, i) => citationTrusted(c, i + 1))
+    && answerText === list.map(c => '[' + c.index + '] ' + c.excerpt).join(' ');
+  const fidelity = exact ? 1 : 0;
   return {
-    cited,
+    exactExcerptMatch: exact,
+    semanticSupport: 'unassessed',
+    citationRate,
+    totalSentences: sents.length,
+    citedSentences: sentsWithCitation,
     invalidRefs,
     urlValidCount,
-    groundedCount,
-    totalCitations: citations.length,
-    fabricatedCitations,
-    citationAccuracy,
-    fidelity: citationAccuracy,
+    totalCitations: list.length,
+    fabricatedCitations: exact ? 0 : Math.max(1, invalidRefs.length),
+    citationAccuracy: fidelity,
+    fidelity,
   };
 }
 
 export function verifyQuotations(answerText, citations) {
-  const hay = citations.map(c => normalizeText((c.sourceText || '') + ' ' + (c.excerpt || ''))).join(' \n ');
-  const quotes = [...String(answerText || '').matchAll(/[«"“]([^»"”]{12,})[»"”]/g)].map(m => m[1]);
-  const fabricated = quotes.filter(q => !hay.includes(normalizeText(q)));
-  return { quotes: quotes.length, fabricated, ok: fabricated.length === 0 };
+  return quotationsBoundToCitedSource(answerText, Array.isArray(citations) ? citations : []);
 }
 
 export function verifyGroundedAnswer(answerText, citations) {
-  const cites = verifyCitations(answerText, citations);
-  const quotes = verifyQuotations(answerText, citations);
-  const ok = cites.citationAccuracy === 1 && quotes.ok && citations.every(c => c.urlValid && isPublicUrl(c.url));
-  return { ok, citations: cites, quotations: quotes };
+  const refs = Array.isArray(citations) ? citations : [];
+  const cites = verifyCitations(answerText, refs);
+  const quotes = quotationsBoundToCitedSource(answerText, refs);
+  const missingSource = refs.some(r => !r || !r.sourceText || !String(r.sourceText).trim());
+  const forgedUrl = refs.some(r => !r || r.urlValid !== true || !ALLOWED_URL_RE.test(r.url || ''));
+  const ok = refs.length > 0 && !missingSource && !forgedUrl && cites.exactExcerptMatch === true && quotes.ok && cites.invalidRefs.length === 0;
+  return { ok, citations: cites, quotations: quotes, exactExcerptMatch: cites.exactExcerptMatch, semanticSupport: 'unassessed' };
+}
+
+function abstainReading(lang, extra = {}) {
+  return {
+    mode: 'retrieval',
+    abstained: true,
+    engine: 'bm25plus-extractive-v0.3',
+    text: ABSTAIN[lang] || ABSTAIN.en,
+    citations: [],
+    fidelity: null,
+    citationAccuracy: null,
+    fabricatedCitations: 0,
+    exactExcerptMatch: false,
+    semanticSupport: 'unassessed',
+    ...extra,
+  };
 }
 
 export function synthesizeGrounded(q, hits, lang = 'en', salt = 0) {
-  if (!hits.length) {
-    return {
-      mode: 'retrieval',
-      abstained: true,
-      engine: 'bm25plus-extractive-v0.3',
-      text: ABSTAIN[lang] || ABSTAIN.en,
-      citations: [],
-      fidelity: 1,
-      citationAccuracy: 1,
-      fabricatedCitations: 0,
-    };
-  }
+  if (!hits.length) return abstainReading(lang);
 
   const citations = makeCitations(hits, q, salt);
-  if (!citations.length) {
-    return {
-      mode: 'retrieval',
-      abstained: true,
-      engine: 'bm25plus-extractive-v0.3',
-      text: ABSTAIN[lang] || ABSTAIN.en,
-      citations: [],
-      fidelity: 1,
-      citationAccuracy: 1,
-      fabricatedCitations: 0,
-    };
-  }
+  if (!citations.length) return abstainReading(lang);
 
   const text = citations.map(c => `[${c.index}] ${c.excerpt}`).join(' ');
   const verified = verifyGroundedAnswer(text, citations);
-  if (!verified.ok) {
-    return {
-      mode: 'retrieval',
-      abstained: true,
-      engine: 'bm25plus-extractive-v0.3',
-      text: ABSTAIN[lang] || ABSTAIN.en,
-      citations: [],
-      fidelity: 1,
-      citationAccuracy: 1,
-      fabricatedCitations: 0,
-      rejected: verified,
-    };
-  }
+  if (!verified.ok) return abstainReading(lang, { rejected: verified });
 
   return {
     mode: 'retrieval',
@@ -382,7 +426,28 @@ export function synthesizeGrounded(q, hits, lang = 'en', salt = 0) {
     fidelity: 1,
     citationAccuracy: 1,
     fabricatedCitations: 0,
+    exactExcerptMatch: true,
+    semanticSupport: 'unassessed',
     verification: verified,
+    interpretive: false,
+  };
+}
+
+// Call immediately after retrieval. Keep this closure local to the question.
+export function createEvidenceGate(q, hits, lang = 'en', salt = 0) {
+  const base = synthesizeGrounded(q, hits, lang, salt);
+  const safe = base.verification?.exactExcerptMatch || base.exactExcerptMatch ? base : abstainReading(lang);
+  return candidate => {
+    const exact = typeof candidate === 'string' && !safe.abstained && candidate === safe.text;
+    return {
+      mode: safe.abstained ? 'abstain' : exact ? 'exact' : 'extractive-fallback',
+      text: safe.text,
+      citations: safe.citations.map(c => ({ ...c })),
+      semanticSupport: 'unassessed',
+      abstained: safe.abstained,
+      fidelity: safe.abstained ? null : 1,
+      exactExcerptMatch: !safe.abstained,
+    };
   };
 }
 
@@ -392,7 +457,20 @@ export function retrieve(retriever, q, lang = 'en', opts = {}) {
     minScore: opts.minScore ?? 3.5,
     requirePublicUrl: true,
   });
-  return synthesizeGrounded(q, hits, lang, opts.salt ?? 0);
+  const gate = createEvidenceGate(q, hits, lang, opts.salt ?? 0);
+  const base = synthesizeGrounded(q, hits, lang, opts.salt ?? 0);
+  const gated = gate(opts.candidate ?? (base.abstained ? undefined : base.text));
+  return {
+    ...base,
+    text: gated.text,
+    citations: gated.citations,
+    abstained: gated.abstained,
+    fidelity: gated.fidelity,
+    citationAccuracy: gated.abstained ? null : 1,
+    evidenceGate: gated.mode,
+    semanticSupport: 'unassessed',
+    hits,
+  };
 }
 
 const GENERIC_TERMS = new Set(['also', 'youtube', 'text', 'audio', 'backup', 'duration', 'substack', 'http', 'https', 'www', 'free', 'podcast', 'part']);
@@ -431,9 +509,11 @@ export function reveal(retriever, opts = {}) {
       text: ABSTAIN[lang] || ABSTAIN.en,
       citations: [],
       pairKey: null,
-      fidelity: 1,
-      citationAccuracy: 1,
+      fidelity: null,
+      citationAccuracy: null,
       fabricatedCitations: 0,
+      interpretive: true,
+      evidenceStatus: 'unverified-interpretation',
     };
   }
 
@@ -478,16 +558,18 @@ export function reveal(retriever, opts = {}) {
       text: ABSTAIN[lang] || ABSTAIN.en,
       citations: [],
       pairKey: chosen.key,
-      fidelity: 1,
-      citationAccuracy: 1,
+      fidelity: null,
+      citationAccuracy: null,
       fabricatedCitations: 0,
+      interpretive: true,
+      evidenceStatus: 'unverified-interpretation',
     };
   }
 
   const bridge = (REVEAL_BRIDGE[lang] || REVEAL_BRIDGE.en)(shared.join(', '));
   const text = `${bridge} [1] ${citations[0].excerpt} [2] ${citations[1].excerpt}`;
-  const verified = verifyGroundedAnswer(text, citations);
-  if (!verified.ok) {
+  const trusted = citations.every((c, i) => citationTrusted(c, i + 1));
+  if (!trusted) {
     return {
       mode: 'revelation',
       abstained: true,
@@ -495,9 +577,11 @@ export function reveal(retriever, opts = {}) {
       text: ABSTAIN[lang] || ABSTAIN.en,
       citations: [],
       pairKey: chosen.key,
-      fidelity: 1,
-      citationAccuracy: 1,
+      fidelity: null,
+      citationAccuracy: null,
       fabricatedCitations: 0,
+      interpretive: true,
+      evidenceStatus: 'unverified-interpretation',
     };
   }
 
@@ -509,10 +593,13 @@ export function reveal(retriever, opts = {}) {
     citations,
     pairKey: chosen.key,
     sharedTerms: shared,
-    fidelity: 1,
-    citationAccuracy: 1,
+    fidelity: null,
+    citationAccuracy: null,
     fabricatedCitations: 0,
-    verification: verified,
+    interpretive: true,
+    evidenceStatus: 'unverified-interpretation',
+    semanticSupport: 'unassessed',
+    exactExcerptMatch: false,
   };
 }
 
@@ -528,9 +615,16 @@ export function buildGroundedPrompt(q, citations, lang = 'en') {
 }
 
 export async function loadPassagePack(url) {
+  const timed = await loadPassagePackTimed(url);
+  return timed.docs;
+}
+
+export async function loadPassagePackTimed(url) {
+  const t0 = performance.now();
   const res = await fetch(url);
   if (!res.ok) throw new Error('passage pack unavailable');
   const buf = await res.arrayBuffer();
+  const tFetch = performance.now();
   const bytes = new Uint8Array(buf);
   let text;
   if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
@@ -540,7 +634,18 @@ export async function loadPassagePack(url) {
   } else {
     text = new TextDecoder().decode(buf);
   }
+  const tGunzip = performance.now();
   const docs = JSON.parse(text);
+  const tParse = performance.now();
   if (!Array.isArray(docs) || !docs.length) throw new Error('passage pack empty');
-  return docs.map(d => ({ ...d, parentId: parentId(d) }));
+  for (let i = 0; i < docs.length; i++) {
+    if (!docs[i].parentId) docs[i].parentId = docs[i].id;
+  }
+  return {
+    docs,
+    fetchMs: Number((tFetch - t0).toFixed(2)),
+    gunzipMs: Number((tGunzip - tFetch).toFixed(2)),
+    parseMs: Number((tParse - tGunzip).toFixed(2)),
+    fetchParseMs: Number((tParse - t0).toFixed(2)),
+  };
 }
