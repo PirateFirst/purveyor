@@ -98,10 +98,13 @@ export class BM25PlusIndex {
     const n = docs.length;
     this.docLens = new Array(n);
     for (let i = 0; i < n; i++) {
-      const d = docs[i];
+      // Editorial title override. Preserve the source URL, ID and archived prose.
+      const original = docs[i];
+      const renamed = original.u === 'https://mxtm.substack.com/p/groupthink';
+      const d = renamed ? { ...original, t: 'GROUPTHINKTANK' } : original;
       if (!d.parentId) d.parentId = d.id;
       this.docs.push(d);
-      const titleFold = foldText(d.t || '');
+      const titleFold = renamed ? 'groupthinktank groupthink' : foldText(d.t || '');
       const subFold = Array.isArray(d.sub) ? foldText(d.sub.join(' ')) : '';
       const bodyFold = foldText(d.x || '');
       const titleToks = tokenizeFolded(titleFold);
