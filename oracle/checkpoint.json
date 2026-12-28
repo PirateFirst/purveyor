@@ -1,0 +1,128 @@
+{
+  "schema": "mxtm-deliberation-ledger-checkpoint/v1",
+  "directive": "MXTM Nightwatch Directive 003",
+  "addendum": "003-A",
+  "checkpoint": "07",
+  "supersedes": "Checkpoint 06 offline semantic memory notes",
+  "workstream": "living-oracle-draft-integration",
+  "generatedAt": "2026-12-28T18:30:00.000Z",
+  "status": "DRAFT_PR_ONLY",
+  "base": {
+    "repo": "PirateFirst/purveyor",
+    "branch": "gh-pages",
+    "commit": "fbfe8969fafe57c37950aeed93e9d5e1039cbb8e"
+  },
+  "constraintsVerified": {
+    "zeroExpenditure": true,
+    "noCreditCard": true,
+    "noKYC": true,
+    "noPrivateCorpusAccess": true,
+    "tier2Disabled": true,
+    "noAutomaticModelDownload": true,
+    "vectorDatabaseBundled": false,
+    "homepageUxPreserved": true,
+    "noMergeOrDeploy": true
+  },
+  "architecture": {
+    "tier0": "BM25+ retrieval, grounded extractive synthesis, cross-document revelation",
+    "tier1": "Opt-in Transformers.js SmolLM2-135M-Instruct WASM and existing WebGPU Qwen2.5-0.5B-Instruct, with citation verification and Tier 0 fallback",
+    "tier2": "Disabled",
+    "hybridAdapter": "HybridRetriever accepts an optional semantic scorer. Default semantic adapter is null. Checkpoint 07 does not load or download a vector database.",
+    "corpus": "Currently available public passage pack, 9506 chunks. Remaining 685 documents are not required for this draft."
+  },
+  "coordination": {
+    "pr16": "Homepage and oracle SEO metadata left unchanged so the SEO draft can still apply.",
+    "pr17": "Atelier and kgraph browser tests left unchanged.",
+    "pr18": "Music of Thought clock and engine in index.html left unchanged."
+  },
+  "artifacts": [
+    "oracle/index.html",
+    "oracle/oracle-retrieval.js",
+    "oracle/data/oracle-passages.json.gz",
+    "oracle/tools/build-passage-pack.mjs",
+    "oracle/benchmark.mjs",
+    "oracle/browser-bench.cjs",
+    "oracle/README.md",
+    "oracle/results/node-benchmark.json",
+    "oracle/results/browser-benchmark.json"
+  ],
+  "benchmarks": {
+    "node": {
+      "inCorpusHitRate": "12/12",
+      "abstentionAccuracy": "1/1",
+      "avgCitationAccuracy": 1,
+      "fabricatedCitations": 0,
+      "p50LatencyMs": 8.725,
+      "p95LatencyMs": 86.6,
+      "byLang": {
+        "en": {
+          "queries": 5,
+          "hits": 5,
+          "citationAccuracy": 1
+        },
+        "fr": {
+          "queries": 4,
+          "hits": 4,
+          "citationAccuracy": 1
+        },
+        "es": {
+          "queries": 3,
+          "hits": 3,
+          "citationAccuracy": 1
+        }
+      },
+      "frenchGroupthink": {
+        "query": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "topTitle": "GROUPTHINK",
+        "topUrl": "https://mxtm.substack.com/p/groupthink",
+        "citationAccuracy": 1,
+        "citations": [
+          {
+            "index": 1,
+            "title": "GROUPTHINK",
+            "url": "https://mxtm.substack.com/p/groupthink",
+            "role": "martin_primary",
+            "excerpt": "GROUPTHINK Collective intelligence without compulsory consensus."
+          },
+          {
+            "index": 2,
+            "title": "We Are Not Consumers of AI — We Are Its Midwives",
+            "url": "https://mxtm.substack.com/p/we-are-not-consumers-of-ai-we-are",
+            "role": "martin_primary",
+            "excerpt": "You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you."
+          },
+          {
+            "index": 3,
+            "title": "THE ONE PERCENT PART 1",
+            "url": "https://mxtm.substack.com/p/the-one-percent-part-1",
+            "role": "martin_primary",
+            "excerpt": "e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+          }
+        ],
+        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+      },
+      "revelationUniquePairs": 8,
+      "heapDeltaMB": 66.86
+    },
+    "browser": {
+      "desktopHeapMB": 61.55,
+      "mobileHeapMB": 62.48,
+      "desktopReadyMs": 1478.6,
+      "mobileReadyMs": 4866.9,
+      "zeroUnexpectedNetwork": true,
+      "desktopRequests": [
+        "http://127.0.0.1:45005/oracle/",
+        "http://127.0.0.1:45005/oracle/oracle-retrieval.js",
+        "http://127.0.0.1:45005/oracle/data/oracle-passages.json.gz"
+      ],
+      "degradation": {
+        "webgpuAvailable": false,
+        "wasmTried": false,
+        "hitTitle": "GROUPTHINK",
+        "hitUrl": "https://mxtm.substack.com/p/groupthink",
+        "hitAccuracy": 1,
+        "abstained": true
+      }
+    }
+  }
+}

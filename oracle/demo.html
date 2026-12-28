@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Oracle v0.3 local prototype</title>
+<style>
+body{margin:auto;max-width:860px;padding:18px;background:#040e1b;color:#f5f3e9;font:16px/1.5 system-ui}
+h1{font:normal 28px Georgia;color:#f4cf88;margin:0 0 8px}
+form{display:flex;gap:8px;margin:12px 0}
+input{flex:1;padding:10px;border-radius:8px;border:1px solid #476278;background:#091827;color:#fff}
+button{padding:10px 14px;border-radius:8px;border:1px solid #f6cc80;background:#f6cc80;color:#101723;font-weight:700}
+#answer{font:19px/1.4 Georgia;margin:14px 0}
+.cite{background:#0c2032;border:1px solid #25435a;border-radius:8px;padding:10px;margin:8px 0;font-size:14px}
+a{color:#9ae6f8}
+</style>
+</head>
+<body>
+<h1>THE LIVING ORACLE · v0.3</h1>
+<p id="status">Loading public passage pack...</p>
+<form id="f"><input id="q" placeholder="Ask the public MXTM corpus"><button type="submit">Ask</button></form>
+<article id="answer"></article>
+<section id="cites"></section>
+<script type="module">
+import { createDefaultRetriever, loadPassagePack, retrieve } from './oracle-retrieval.js';
+const t0 = performance.now();
+const docs = await loadPassagePack('./data/oracle-passages.json.gz');
+const tFetch = performance.now();
+const retriever = createDefaultRetriever(docs);
+const tIndex = performance.now();
+window.__ORACLE_POC__ = {
+  ready: true,
+  recordCount: docs.length,
+  fetchParseMs: Number((tFetch - t0).toFixed(2)),
+  indexBuildMs: Number((tIndex - tFetch).toFixed(2)),
+  ask(q, lang = 'en') {
+    const s0 = performance.now();
+    const out = retrieve(retriever, q, lang);
+    document.getElementById('answer').textContent = out.text;
+    const c = document.getElementById('cites');
+    c.replaceChildren();
+    for (const ci of out.citations) {
+      const div = document.createElement('div');
+      div.className = 'cite';
+      const a = document.createElement('a');
+      a.href = ci.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = ci.title;
+      div.append(`[${ci.index}] `, a, document.createElement('br'), document.createTextNode(ci.excerpt));
+      c.appendChild(div);
+    }
+    return { ...out, latencyMs: Number((performance.now() - s0).toFixed(3)) };
+  }
+};
+document.getElementById('status').textContent = `Ready: ${docs.length} public passages`;
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  window.__ORACLE_POC__.ask(document.getElementById('q').value);
+});
+</script>
+</body>
+</html>
