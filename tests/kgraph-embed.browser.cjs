@@ -5,12 +5,13 @@ const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff':'font/woff','.txt':'text/plain; charset=utf-8'};
 const preview=process.env.PREVIEW_DIR;
-const graph='https://piratefirst.github.io/mxtm-substack-mirror/graph.html';
+const graph='https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=orbit3';
 const graphOrigin='https://piratefirst.github.io';
+// Graph heading/orbit labels currently fall back to English; trilingual full-screen and funding labels still have assertions.
 const labels={
- en:{kicker:'MXTM Knowledge Graph',title:'Live 150-node interactive 3D Knowledge Graph',unlock:'Tap to orbit 3D',lock:'Lock scroll',full:'Full screen',aria:'Open the live 3D Knowledge Graph in full screen',round:'First round open · No prior report due'},
- es:{kicker:'Grafo de conocimiento MXTM',title:'Grafo de conocimiento 3D interactivo de 150 nodos en vivo',unlock:'Toca para orbitar en 3D',lock:'Bloquear el desplazamiento',full:'Pantalla completa',aria:'Abrir el grafo de conocimiento 3D en vivo en pantalla completa',round:'Primera ronda abierta · Sin informe previo pendiente'},
- fr:{kicker:'Graphe de connaissances MXTM',title:'Graphe de connaissances 3D interactif de 150 nœuds en direct',unlock:'Touchez pour orbiter en 3D',lock:'Verrouiller le défilement',full:'Plein écran',aria:'Ouvrir le graphe de connaissances 3D en direct en plein écran',round:'Premier cycle ouvert · Aucun rapport antérieur exigible'}
+ en:{kicker:'MXTM · The Music of Thought',title:'Live interactive 3D Knowledge Graph · Book of Books + Open Corpus',unlock:'Orbit 3D',lock:'✓ Done',full:'Full screen',aria:'Open the live 3D Knowledge Graph in full screen',round:'First round open · No prior report due'},
+ es:{kicker:'MXTM · The Music of Thought',title:'Live interactive 3D Knowledge Graph · Book of Books + Open Corpus',unlock:'Orbit 3D',lock:'✓ Done',full:'Pantalla completa',aria:'Abrir el grafo de conocimiento 3D en vivo en pantalla completa',round:'Primera ronda abierta · Sin informe previo pendiente'},
+ fr:{kicker:'MXTM · The Music of Thought',title:'Live interactive 3D Knowledge Graph · Book of Books + Open Corpus',unlock:'Orbit 3D',lock:'✓ Done',full:'Plein écran',aria:'Ouvrir le graphe de connaissances 3D en direct en plein écran',round:'Premier cycle ouvert · Aucun rapport antérieur exigible'}
 };
 const server=http.createServer((req,res)=>{
  const pathname=new URL(req.url,'http://localhost').pathname;
@@ -46,30 +47,38 @@ async function main(){
     const want=labels[lang];
     assert.equal(await page.locator('#kgraph-embed').count(),1);
     assert.equal(await page.locator('header + #kgraph-embed').count(),1);
-    assert.equal(await page.locator('#kgraph-embed + main #access').count(),1);
+    // The Oracle strip is now intentionally between the graph and the funding card.
+    assert.equal(await page.locator('#oracle-strip').count(),1);
+    assert.equal(await page.locator('main #access').count(),1);
     const place=await page.evaluate(()=>{
      const header=document.querySelector('header');
      const band=document.getElementById('kgraph-embed');
+     const oracle=document.getElementById('oracle-strip');
      const access=document.getElementById('access');
      const round=[...document.querySelectorAll('#access strong')].map(e=>e.textContent).join(' ');
      return {
       headerBottom:header.getBoundingClientRect().bottom,
       bandTop:band.getBoundingClientRect().top,
       bandBottom:band.getBoundingClientRect().bottom,
+      oracleTop:oracle.getBoundingClientRect().top,
+      oracleBottom:oracle.getBoundingClientRect().bottom,
       accessTop:access.getBoundingClientRect().top,
       round
      };
     });
     assert(Math.abs(place.bandTop-place.headerBottom)<=2,'graph band sits on hero '+width+' '+lang+' '+JSON.stringify(place));
-    assert(place.accessTop>=place.bandBottom-1,'funding card follows graph '+width+' '+lang);
+    assert(place.oracleTop>=place.bandBottom-1,'Oracle follows graph '+width+' '+lang);
+    assert(place.accessTop>=place.oracleBottom-1,'funding card follows Oracle '+width+' '+lang);
     assert.equal(place.round,want.round);
     assert.equal(await page.locator('#kgraph-embed .tag').textContent(),want.kicker);
     assert.equal(await page.locator('#kgraph-title').innerText(),want.title);
     const frame=page.locator('#kgraph-frame');
     assert.equal(await frame.getAttribute('src'),graph);
-    assert.equal(await frame.getAttribute('title'),want.title);
+    assert.equal(await frame.getAttribute('title'),'Live interactive 3D Knowledge Graph');
+    assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
     assert.equal(await frame.getAttribute('loading'),'eager');
-    const full=page.locator('#kgraph-embed a.kgraph-full');
+    const full=page.locator('#kgraph-embed a.kgraph-full[href="'+graph+'"]');
+    assert.equal(await page.locator('#kgraph-embed .kgraph-actions a[href="./corpus/"]').count(),1);
     assert.equal(await full.getAttribute('href'),graph);
     assert.equal(await full.getAttribute('target'),'_blank');
     assert.equal(await full.getAttribute('rel'),'noopener noreferrer');
@@ -78,7 +87,9 @@ async function main(){
     assert.equal(await page.locator('#kgraph-embed').getAttribute('data-kgraph-locked'),'true');
     assert.equal(await page.locator('#kgraph-unlock').innerText(),want.unlock);
     assert.equal(await page.locator('#kgraph-unlock').isVisible(),true);
-    assert.equal(await page.locator('#kgraph-lock').isVisible(),false);
+    assert.equal(await page.locator('#kgraph-unlock').getAttribute('aria-pressed'),'false');
+    assert.equal(await page.locator('#kgraph-lock').count(),0);
+    assert.equal(await page.locator('#kgraph-guard').evaluate(e=>getComputedStyle(e).pointerEvents),'auto');
     assert.equal(await frame.evaluate(e=>getComputedStyle(e).pointerEvents),'none');
     const unlockTap=await page.locator('#kgraph-unlock').evaluate(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)});
     assert(unlockTap>=44,'unlock tap target '+unlockTap);
@@ -87,17 +98,20 @@ async function main(){
     await page.locator('#kgraph-unlock').scrollIntoViewIfNeeded();
     if(width<500)await page.locator('#kgraph-unlock').tap();else await page.locator('#kgraph-unlock').click();
     assert.equal(await page.locator('#kgraph-embed').getAttribute('data-kgraph-locked'),'false');
-    assert.equal(await page.locator('#kgraph-guard').isVisible(),false);
-    assert.equal(await page.locator('#kgraph-lock').isVisible(),true);
-    assert.equal(await page.locator('#kgraph-lock').innerText(),want.lock);
+    assert.equal(await page.locator('#kgraph-guard').evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+    assert.equal(await page.locator('#kgraph-unlock').isVisible(),true);
+    assert.equal(await page.locator('#kgraph-unlock').innerText(),want.lock);
+    assert.equal(await page.locator('#kgraph-unlock').getAttribute('aria-pressed'),'true');
     assert.equal(await frame.evaluate(e=>getComputedStyle(e).pointerEvents),'auto');
-    const lockTap=await page.locator('#kgraph-lock').evaluate(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)});
-    assert(lockTap>=44,'lock tap target '+lockTap);
-    await page.locator('#kgraph-lock').scrollIntoViewIfNeeded();
-    if(width<500)await page.locator('#kgraph-lock').tap();else await page.locator('#kgraph-lock').click();
+    const lockTap=await page.locator('#kgraph-unlock').evaluate(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)});
+    assert(lockTap>=44,'toggle tap target '+lockTap);
+    if(width<500)await page.locator('#kgraph-unlock').tap();else await page.locator('#kgraph-unlock').click();
     assert.equal(await page.locator('#kgraph-embed').getAttribute('data-kgraph-locked'),'true');
     assert.equal(await page.locator('#kgraph-unlock').isVisible(),true);
+    assert.equal(await page.locator('#kgraph-unlock').getAttribute('aria-pressed'),'false');
+    assert.equal(await page.locator('#kgraph-unlock').innerText(),want.unlock);
     assert.equal(await frame.evaluate(e=>getComputedStyle(e).pointerEvents),'none');
+    assert.equal(await page.locator('#kgraph-guard').evaluate(e=>getComputedStyle(e).pointerEvents),'auto');
     assert.equal(await page.locator('#atelier-map').count(),1);
     assert.equal(await page.locator('#atelier-map .map-actions a[href="'+graph+'"]').count(),1);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+width+' '+lang);
@@ -126,7 +140,7 @@ async function main(){
      });
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS',width,'px',lang+': band between hero and first round, guard toggle, locale labels, no overflow');
+    console.log('PASS',width,'px',lang+': band and Oracle before first round, guard toggle, translated full-screen/funding labels, no overflow');
     await context.close();
    }
   }

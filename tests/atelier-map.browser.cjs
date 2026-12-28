@@ -41,17 +41,19 @@ async function main(){
    assert.equal(await page.locator('#atelier-map [data-node=hub]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.locator('#map-panel-hub').isVisible(),true);
    assert.match(await page.locator('#map-panel-hub').innerText(),/Martin Chartrand/);
-   const graph='https://piratefirst.github.io/mxtm-substack-mirror/graph.html';
+   // The new graph/corpus note is currently untranslated (known coverage gap, not a locale pass claim).
+   const graph='https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=orbit3';
    const header3d=page.locator('#atelier-map .map-actions a[href="'+graph+'"]');
    assert.equal(await header3d.count(),1);
    assert.equal(await header3d.innerText(),'Explore in 3D');
    assert.equal(await header3d.getAttribute('target'),'_blank');
    assert.equal(await header3d.getAttribute('rel'),'noopener noreferrer');
-   assert.equal(await header3d.getAttribute('aria-label'),'Open the live 150-node interactive 3D Knowledge Graph');
-   assert.equal(await page.locator('#atelier-map .map-3d-note').innerText(),'Live 150-node interactive 3D Knowledge Graph');
+   assert.equal(await header3d.getAttribute('aria-label'),'Open the live 164-node interactive 3D Knowledge Graph');
+   assert.equal(await page.locator('#atelier-map .map-3d-note').innerText(),'Live interactive 3D Knowledge Graph + 33,538-record MXTM Open Corpus');
    assert.equal(await page.locator('#map-panel-hub a[href="'+graph+'"]').count(),1);
    assert.equal(await page.locator('#map-panel-hub a[href="'+graph+'"]').getAttribute('target'),'_blank');
    assert.equal(await page.locator('#map-panel-hub a[href="'+graph+'"]').getAttribute('rel'),'noopener noreferrer');
+   assert.equal(await page.locator('#atelier-map .map-3d-note a').getAttribute('href'),'https://github.com/PirateFirst/mxtm-open-corpus');
    const actionTap=await header3d.evaluate(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)});
    assert(actionTap>=44,'3D action tap target '+actionTap);
    if(width>=981){
@@ -84,7 +86,7 @@ async function main(){
    assert.equal(await page.locator('#atelier-map-title').innerText(),'Mapa del atelier');
    assert.equal(await page.locator('#map-panel-hub h3').innerText(),'Jefe / núcleo soberano');
    assert.equal(await page.locator('#atelier-map .map-actions a[href="'+graph+'"]').innerText(),'Explorar en 3D');
-   assert.equal(await page.locator('#atelier-map .map-3d-note').innerText(),'Grafo de conocimiento 3D interactivo de 150 nodos en vivo');
+   assert.equal(await page.locator('#atelier-map .map-3d-note').innerText(),'Live interactive 3D Knowledge Graph + 33,538-record MXTM Open Corpus');
    await page.locator('#atelier-map [data-node=canon]').click();
    assert.equal(await page.locator('#map-panel-canon h3').innerText(),'Corpus canónico y Book of Books');
    await page.locator('header [data-locale=fr]').click();
@@ -92,7 +94,7 @@ async function main(){
    assert.equal(await page.locator('#atelier-map-title').innerText(),'Carte de l’atelier');
    assert.equal(await page.locator('#map-panel-canon h3').innerText(),'Corpus canonique et Book of Books');
    assert.equal(await page.locator('#atelier-map .map-actions a[href="'+graph+'"]').innerText(),'Explorer en 3D');
-   assert.equal(await page.locator('#atelier-map .map-3d-note').innerText(),'Graphe de connaissances 3D interactif de 150 nœuds en direct');
+   assert.equal(await page.locator('#atelier-map .map-3d-note').innerText(),'Live interactive 3D Knowledge Graph + 33,538-record MXTM Open Corpus');
    await page.locator('header [data-locale=en]').click();
    await page.waitForFunction(()=>window.PurveyorSiteLanguage?.code==='en');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page overflow '+width);

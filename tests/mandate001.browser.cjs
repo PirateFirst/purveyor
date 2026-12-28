@@ -9,7 +9,18 @@ const initial={projects:[],offers:[{i:0,what:'Previously saved fictional offer',
 const preview=process.env.PREVIEW_DIR;
 const localeAssets=['/locale.js','/site-copy.js','/site-language.js'];
 const analyticsAssets=['https://cloud.umami.is/script.js'];
-const graphAssets=['https://piratefirst.github.io/mxtm-substack-mirror/graph.html'];
+// Only the exact approved versioned graph URI; no arbitrary query or origin/path suffix.
+const graphAssets=['https://piratefirst.github.io/mxtm-substack-mirror/graph.html?v=orbit3'];
+// The Oracle uses three local images and nine optional local studio narration files.
+const oracleAssets=[...Array.from({length:3},(_,i)=>'/oracle-'+i+'.webp'),...['en','es','fr'].flatMap(lang=>Array.from({length:3},(_,i)=>'/oracle-'+lang+'-'+i+'.mp3'))];
+const requestKey=(u,base)=>u.origin===base?u.pathname+u.search:u.origin+u.pathname+u.search;
+const approved=(r,baseline,src,base)=>baseline.includes(r)||localeAssets.includes(r)||analyticsAssets.includes(r)||graphAssets.includes(r)||oracleAssets.includes(r)||src.some(s=>r===requestKey(new URL(s,base+'/'),base));
+assert(!approved(graphAssets[0]+'&other=1',[],[],'http://localhost'));
+assert(!approved('https://evil.example/locale.js',[],['./locale.js'],'http://localhost'));
+assert(!approved('/oracle-en-9.mp3',[],[],'http://localhost'));
+assert(!approved('/oracle-0.webp?unexpected=1',[],[],'http://localhost'));
+assert(approved(graphAssets[0],[],[],'http://localhost'));
+assert(approved('/oracle-fr-2.mp3',[],[],'http://localhost'));
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.woff':'font/woff'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
@@ -30,13 +41,13 @@ async function main(){
   for(const width of [360,390,430,1280]){
    const context=await b.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
    // Never contact third parties in local QA; capture and compare request sets.
-   const requests=new Set();await context.route('**/*',r=>{let u=new URL(r.request().url());requests.add(u.origin===base?u.pathname:u.origin+u.pathname);return u.origin===base?r.continue():r.abort()});
+   const requests=new Set();await context.route('**/*',r=>{let u=new URL(r.request().url());requests.add(requestKey(u,base));return u.origin===base?r.continue():r.abort()});
    await context.addInitScript(seed=>{if(window!==window.top)return;if(!localStorage.bmscRelease)localStorage.bmscRelease=JSON.stringify(seed);Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('denied')}}});},initial);
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'/before'); await page.waitForLoadState('load');const baselineRequests=[...requests].filter(x=>x!='/before').sort();const baselineSrc=await page.locator('[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).sort());requests.clear();
    await page.goto(base+'/');await page.waitForLoadState('load');const newRequests=[...requests].filter(x=>x!='/').sort();
-   assert.deepEqual((await page.locator('[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).sort())).filter(s=>!localeAssets.includes(s.replace(/^\./,''))&&!analyticsAssets.includes(s)&&!graphAssets.includes(s)),baselineSrc,'Only approved localization asset sources');
-   assert(newRequests.every(r=>baselineRequests.includes(r)||localeAssets.includes(r)||analyticsAssets.includes(r)||graphAssets.includes(r)||baselineSrc.some(s=>r.endsWith(s.replace(/^\./,''))||r===s)),'No added request destinations');
+   assert.deepEqual((await page.locator('[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).sort())).filter(s=>!localeAssets.includes(s.replace(/^\./,''))&&!analyticsAssets.includes(s)&&!graphAssets.includes(s)&&!oracleAssets.includes(s.replace(/^\./,''))),baselineSrc,'Only approved localization asset sources');
+   assert(newRequests.every(r=>approved(r,baselineRequests,baselineSrc,base)),'No added request destinations');
    const storage=await page.evaluate(()=>localStorage.bmscRelease);
    assert.equal(await page.locator('#mandate001').evaluate(e=>e.open),false);
    await page.locator('#mandate001 summary').focus();await page.keyboard.press('Enter');
@@ -85,7 +96,7 @@ async function main(){
    await page.getByRole('button',{name:'Offer in kind',exact:true}).first().click();assert.equal(await page.locator('dialog').isVisible(),true);await page.locator('#close').click();
    await page.locator('#support').click();assert(await page.locator('dialog a[href^="https://paypal.me/"]').isVisible());assert(await page.locator('dialog a[href^="bitcoin:"]').isVisible());await page.locator('#close').click();
    assert.equal(await page.evaluate(()=>localStorage.bmscRelease),storage);
-   assert([...requests].filter(r=>r!=='/').every(r=>baselineRequests.includes(r)||localeAssets.includes(r)||analyticsAssets.includes(r)||graphAssets.includes(r)||baselineSrc.some(s=>r.endsWith(s.replace(/^\./,''))||r===s)),'No new request destinations during specimen interactions');
+   assert([...requests].filter(r=>r!=='/').every(r=>approved(r,baselineRequests,baselineSrc,base)),'No new request destinations during specimen interactions');
    await page.goto(base+'/failed-card');assert.equal(await page.locator('#m001-controls').isVisible(),false);await page.getByRole('button',{name:'Offer in kind',exact:true}).first().click();assert.equal(await page.locator('dialog').isVisible(),true);
    assert.deepEqual(errors,[]);
    await page.goto(base+'/');await page.locator('#mandate001 summary').click();await page.locator('#m001-real').click();
