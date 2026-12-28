@@ -60,14 +60,6 @@ function cleanPassage(text) {
     .trim();
 }
 
-function normalizeText(text) {
-  return cleanPassage(text)
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
-}
 
 export function rankV01(q, pool) {
   const keys = [...new Set(tokenize(q).filter(x => !STOPWORDS.has(x)))].slice(0, 10);
@@ -261,11 +253,8 @@ export function createDefaultRetriever(docs) {
 export function bestSentence(text, qTerms, salt = 0) {
   if (!text) return '';
   const cleaned = cleanPassage(text);
-  const sents = cleaned.split(/(?<=[.!?])\s+/).filter(s => s.length >= 28 && s.length <= 320);
-  if (!sents.length) {
-    const start = cleaned.search(/[\p{L}\d]/u);
-    return cleaned.slice(Math.max(0, start), Math.max(0, start) + 220);
-  }
+  const sents = displayUnits(cleaned).filter(s => s.length >= 12 && s.length <= 600);
+  if (!sents.length) return '';
   const ranked = sents.map(s => {
     const toks = new Set(tokenize(s));
     let hit = 0;
@@ -273,15 +262,30 @@ export function bestSentence(text, qTerms, salt = 0) {
     const score = hit * 3 + (s.length > 60 && s.length < 220 ? 0.5 : 0);
     return { s, score };
   }).sort((a, b) => b.score - a.score);
-  const pick = ranked[Math.abs(salt) % Math.min(3, ranked.length)];
+  const ties = ranked.filter(row => row.score === ranked[0].score);
+  const pick = ties[Math.abs(salt) % ties.length];
   return pick.s;
 }
 
+// Compare complete display units after the same presentation cleanup.
+// Never use search folding or a prefix for a source check.
+function displayUnits(cleaned) {
+  return cleaned.split(/(?<=[.!?])\s+/u).filter(Boolean);
+}
+
 export function excerptIsGrounded(excerpt, source) {
-  const needle = normalizeText(excerpt);
-  if (needle.length < 12) return false;
-  const hay = normalizeText(source);
-  return hay.includes(needle) || hay.includes(needle.slice(0, Math.min(48, needle.length)));
+  return typeof excerpt === 'string' && excerpt.length >= 12 &&
+    displayUnits(cleanPassage(source)).includes(excerpt);
+}
+
+// Carry a private, per-citation identity across object spreads. The snapshot
+// stays out of JSON. Serialized citations must be rebuilt from trusted hits.
+const binding = Symbol('retrieved citation');
+const records = new WeakMap();
+function bindCitation(c) {
+  const key = Object.freeze({});
+  records.set(key, Object.freeze({...c}));
+  return {...c, [binding]: key};
 }
 
 const ABSTAIN = {
@@ -311,17 +315,18 @@ export function makeCitations(hits, q, salt = 0) {
       grounded: excerptIsGrounded(sent, d.x || ''),
     };
   }).filter(c => c.urlValid && c.grounded)
-    .map((c, idx) => ({ ...c, index: idx + 1 }));
+    .map((c, idx) => bindCitation({ ...c, index: idx + 1 }));
 }
 
 function sourceContainsExcerpt(excerpt, sourceText) {
   if (!excerpt || !sourceText || !String(sourceText).trim()) return false;
-  const src = String(sourceText);
-  if (src.includes(excerpt)) return true;
-  return normalizeText(src).includes(normalizeText(excerpt));
+  return excerptIsGrounded(excerpt, sourceText);
 }
 
 function citationTrusted(c, expectedIndex) {
+  const record = records.get(c?.[binding]);
+  if (!record || !['id','index','title','role','source','url','sourceText','excerpt']
+      .every(field => record[field] === c[field])) return false;
   return Boolean(
     c &&
     c.index === expectedIndex &&
@@ -346,7 +351,7 @@ function quotationsBoundToCitedSource(answerText, citations) {
     const cited = [...before.matchAll(/\[(\d+)\]/g)];
     const idx = cited.length ? Number(cited[cited.length - 1][1]) : null;
     const ref = citations.find(c => c.index === idx);
-    if (!ref || !sourceContainsExcerpt(quote, ref.sourceText || '')) fabricated.push(quote);
+    if (!ref || !ref.excerpt.includes(quote)) fabricated.push(quote);
   }
   return { quotes: quotes.length, fabricated, ok: fabricated.length === 0 };
 }
@@ -354,7 +359,7 @@ function quotationsBoundToCitedSource(answerText, citations) {
 // Exact display-excerpt check only. Pass trusted retrieval citations, never model metadata.
 export function verifyCitations(answerText, citations) {
   const list = Array.isArray(citations) ? citations : [];
-  const validIndices = new Set(list.map(c => c.index));
+  const validIndices = new Set(list.map(c => c?.index));
   const cited = [...String(answerText || '').matchAll(/\[(\d+)\]/g)].map(m => Number(m[1]));
   const invalidRefs = cited.filter(n => !validIndices.has(n));
   const urlValidCount = list.filter(c => c.urlValid === true && ALLOWED_URL_RE.test(c.url || '')).length;
