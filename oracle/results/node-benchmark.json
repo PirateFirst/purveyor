@@ -1,0 +1,913 @@
+{
+  "checkpoint": "07",
+  "directive": "003-C",
+  "corpus": {
+    "passageChunks": 9506,
+    "uniqueWorks": 2947,
+    "packBytes": 1660769,
+    "remainingDocumentsWaitedFor": 0,
+    "privateCorpusAccessed": false
+  },
+  "adapter": {
+    "defaultRetriever": "bm25plus",
+    "semanticAdapterLoaded": false,
+    "vectorDatabaseBundled": false,
+    "hybridHookPresent": true
+  },
+  "indexFootprint": {
+    "buildMs": 1261.9,
+    "heapDeltaMB": 52.65,
+    "processRssMB": 170.3
+  },
+  "retrieval": {
+    "p50LatencyMs": 7.741,
+    "p95LatencyMs": 74.875,
+    "inCorpusHitRate": "12/12",
+    "abstentionAccuracy": "1/1",
+    "resultAvailability": "12/12",
+    "averagesExcludeAbstentions": true,
+    "avgFidelityAnswered": 1,
+    "avgExactExcerptMatchAnswered": 1,
+    "avgCitationRateAnswered": 1,
+    "avgPassageTermRecallAnswered": 0.806,
+    "avgDisplayTermRecallAnswered": 0.611,
+    "fabricatedCitations": 0,
+    "byLang": {
+      "en": {
+        "queries": 5,
+        "hits": 5,
+        "resultAvailability": "5/5",
+        "avgPassageTermRecall": 0.8,
+        "avgDisplayTermRecall": 0.6,
+        "exactExcerptMatch": true
+      },
+      "fr": {
+        "queries": 4,
+        "hits": 4,
+        "resultAvailability": "4/4",
+        "avgPassageTermRecall": 0.833,
+        "avgDisplayTermRecall": 0.75,
+        "exactExcerptMatch": true
+      },
+      "es": {
+        "queries": 3,
+        "hits": 3,
+        "resultAvailability": "3/3",
+        "avgPassageTermRecall": 0.778,
+        "avgDisplayTermRecall": 0.444,
+        "exactExcerptMatch": true
+      }
+    },
+    "samples": [
+      {
+        "id": "q01",
+        "lang": "en",
+        "q": "Chartering Tulum innovation hub civic technology",
+        "latencyMs": 10.191,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
+        "topTitle": "Chartering Tulum: A Community’s Bid for a Tech-Driven Future",
+        "topUrl": "https://mxtm.substack.com/p/chartering-tulum-a-communitys-bid",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Chartering Tulum: A Community’s Bid for a Tech-Driven Future",
+            "url": "https://mxtm.substack.com/p/chartering-tulum-a-communitys-bid",
+            "role": "martin_primary",
+            "excerpt": "Chartering Tulum: A Community’s Bid for a Tech-Driven Future Inside Tulum’s playful yet serious campaign to become a global innovation hub Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a T"
+          },
+          {
+            "index": 2,
+            "title": "x:1921978584958218615",
+            "url": "https://x.com/veejaytsunamix/status/1921978584958218615",
+            "role": "martin_primary",
+            "excerpt": "Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a Tech Utopia"
+          },
+          {
+            "index": 3,
+            "title": "x:1921982974767075456",
+            "url": "https://x.com/veejaytsunamix/status/1921982974767075456",
+            "role": "martin_primary",
+            "excerpt": "Inside Tulum’s playful yet serious campaign to become a global innovation hub."
+          }
+        ],
+        "text": "[1] Chartering Tulum: A Community’s Bid for a Tech-Driven Future Inside Tulum’s playful yet serious campaign to become a global innovation hub Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a T [2] Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a Tech Utopia [3] Inside Tulum’s playful yet serious campaign to become a global innovation hub."
+      },
+      {
+        "id": "q02",
+        "lang": "en",
+        "q": "Purveyor compute sovereignty zero KYC",
+        "latencyMs": 12.888,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 0.5,
+        "displayTermRecall": 0,
+        "allExpectedTermsInPassages": false,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "The Metaphysical Ledger Flips: Lloyd, Moltbook 📢Free Podcast 13min",
+        "topUrl": "https://mxtm.substack.com/p/the-metaphysical-ledger-flips-lloyd",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "The Metaphysical Ledger Flips: Lloyd, Moltbook 📢Free Podcast 13min",
+            "url": "https://mxtm.substack.com/p/the-metaphysical-ledger-flips-lloyd",
+            "role": "martin_primary",
+            "excerpt": "For the uninitiated: Mirthtime deployed Lloyd (a Moltbot/Clawdbot instance) with a simple enough directive."
+          },
+          {
+            "index": 2,
+            "title": "ARCHITECTURE OF ENCLOSURE",
+            "url": "https://mxtm.substack.com/p/architecture-of-enclosure",
+            "role": "martin_primary",
+            "excerpt": "THE FUEL: Predatory Finance (Ch3) The enc"
+          },
+          {
+            "index": 3,
+            "title": "🔎 REDEEMR™ v.13.0 Update: Introducing the SkipTrace Module",
+            "url": "https://mxtm.substack.com/p/redeemr-v130-update-introducing-the",
+            "role": "martin_primary",
+            "excerpt": "mirrors - Skip logic engine (internally dubbed “WrathScript”) built using deterministic heuristics layered on top of AI-enhanced NLP—flagging known bad actors even when pseudonymized - Zero-knowledge brief output allows "
+          }
+        ],
+        "text": "[1] For the uninitiated: Mirthtime deployed Lloyd (a Moltbot/Clawdbot instance) with a simple enough directive. [2] THE FUEL: Predatory Finance (Ch3) The enc [3] mirrors - Skip logic engine (internally dubbed “WrathScript”) built using deterministic heuristics layered on top of AI-enhanced NLP—flagging known bad actors even when pseudonymized - Zero-knowledge brief output allows "
+      },
+      {
+        "id": "q03",
+        "lang": "en",
+        "q": "Social Media of One independent creator architecture",
+        "latencyMs": 74.875,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 0.5,
+        "displayTermRecall": 0,
+        "allExpectedTermsInPassages": false,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "THE MOB STILL RUNS THE SHOW",
+        "topUrl": "https://mxtm.substack.com/p/the-mob-still-runs-the-show",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "THE MOB STILL RUNS THE SHOW",
+            "url": "https://mxtm.substack.com/p/the-mob-still-runs-the-show",
+            "role": "martin_primary",
+            "excerpt": "For the first time in history, an individual creator can access technologies that"
+          },
+          {
+            "index": 2,
+            "title": "When Grok Eats Your Lunch Without Paying the Bill...",
+            "url": "https://mxtm.substack.com/p/when-grok-eats-your-lunch-without",
+            "role": "martin_primary",
+            "excerpt": "- Research suggests that platforms like Substack protect creator ownership, but AI modifications can complicate attribution."
+          },
+          {
+            "index": 3,
+            "title": "THE CRIMINALIZATION OF CURIOSITY",
+            "url": "https://mxtm.substack.com/p/the-criminalization-of-curiosity",
+            "role": "martin_primary",
+            "excerpt": "Soon enough, asking certain questions became indistinguishable from attacking the State."
+          }
+        ],
+        "text": "[1] For the first time in history, an individual creator can access technologies that [2] - Research suggests that platforms like Substack protect creator ownership, but AI modifications can complicate attribution. [3] Soon enough, asking certain questions became indistinguishable from attacking the State."
+      },
+      {
+        "id": "q04",
+        "lang": "en",
+        "q": "cenote qubits quantum dreaming Tulum",
+        "latencyMs": 9.26,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
+        "topTitle": "When the Cenote Dreamed in Qubits",
+        "topUrl": "https://mxtm.substack.com/p/when-the-cenote-dreamed-in-qubits",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "When the Cenote Dreamed in Qubits",
+            "url": "https://mxtm.substack.com/p/when-the-cenote-dreamed-in-qubits",
+            "role": "martin_primary",
+            "excerpt": "The result: The world’s first naturally pressurized, hydrogen-cooled quantum-AI hybrid."
+          },
+          {
+            "index": 2,
+            "title": "Résumé exécutif : Le Projet Quantum Cenote",
+            "url": "https://mxtm.substack.com/p/resume-executif-le-projet-quantum",
+            "role": "martin_primary",
+            "excerpt": "Des réseaux de qubits cryogéniques ont été intégrés, utilisant l’hydrogène liquide produit sur place comme liquide de refroidissement."
+          },
+          {
+            "index": 3,
+            "title": "El cenote se transforma en catedral",
+            "url": "https://mxtm.substack.com/p/el-cenote-se-transforma-en-catedral",
+            "role": "martin_primary",
+            "excerpt": "Hidrógeno líquido a −253 °C enfría la estructura masiva, mientras etapas de dilución empujan los arrays cuánticos hacia milikelvin."
+          }
+        ],
+        "text": "[1] The result: The world’s first naturally pressurized, hydrogen-cooled quantum-AI hybrid. [2] Des réseaux de qubits cryogéniques ont été intégrés, utilisant l’hydrogène liquide produit sur place comme liquide de refroidissement. [3] Hidrógeno líquido a −253 °C enfría la estructura masiva, mientras etapas de dilución empujan los arrays cuánticos hacia milikelvin."
+      },
+      {
+        "id": "q05",
+        "lang": "en",
+        "q": "Open Wound Project documentary Mexico",
+        "latencyMs": 7.741,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
+        "topTitle": "THE OPEN WOUND PROJECT",
+        "topUrl": "https://www.youtube.com/watch?v=3a1KPn5IbDA",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "THE OPEN WOUND PROJECT",
+            "url": "https://www.youtube.com/watch?v=3a1KPn5IbDA",
+            "role": "martin_primary",
+            "excerpt": "THE OPEN WOUND PROJECT"
+          },
+          {
+            "index": 2,
+            "title": "open-wound-project / README.md",
+            "url": "https://github.com/PirateFirst/open-wound-project/blob/main/README.md",
+            "role": "martin_primary",
+            "excerpt": "Fictional data and simulated pledges only."
+          },
+          {
+            "index": 3,
+            "title": "THE OPEN WOUND PROJECT #LitCore",
+            "url": "https://www.youtube.com/watch?v=OlnF8qKgY7I",
+            "role": "martin_primary",
+            "excerpt": "THE OPEN WOUND PROJECT LitCore The overdose crisis doesn’t end when the ambulance leaves."
+          }
+        ],
+        "text": "[1] THE OPEN WOUND PROJECT [2] Fictional data and simulated pledges only. [3] THE OPEN WOUND PROJECT LitCore The overdose crisis doesn’t end when the ambulance leaves."
+      },
+      {
+        "id": "q06",
+        "lang": "en",
+        "q": "Antarctic penguin migration biochemistry 1974",
+        "latencyMs": 0.083,
+        "abstained": true,
+        "resultAvailability": false,
+        "citationCount": 0,
+        "citationAccuracy": null,
+        "fidelity": null,
+        "exactExcerptMatch": false,
+        "citationRate": null,
+        "fabricatedCitations": 0,
+        "evidenceGate": "abstain",
+        "passageTermRecall": null,
+        "displayTermRecall": null,
+        "allExpectedTermsInPassages": null,
+        "allExpectedTermsInDisplay": null,
+        "topTitle": null,
+        "topUrl": null,
+        "topRole": null,
+        "citations": [],
+        "text": "No verified passage in the public MXTM corpus directly answers this query."
+      },
+      {
+        "id": "q07",
+        "lang": "fr",
+        "q": "souveraineté cognitive Pirate First MXTM",
+        "latencyMs": 18.691,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
+        "topTitle": "Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique",
+        "topUrl": "https://mxtm.substack.com/p/le-fame-washing-le-registre-invisible",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique",
+            "url": "https://mxtm.substack.com/p/le-fame-washing-le-registre-invisible",
+            "role": "martin_primary",
+            "excerpt": "Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique L’Émergence de la Souveraineté Numérique: Les sources présentent une double critique du paysage contemporain des médias sociaux et proposent une alternative radicale, unifiées par l’identité de l’auteur, MXTM (alias : vjtsu, Pirate Premier)."
+          },
+          {
+            "index": 2,
+            "title": "When cognitive dissonance obliges...",
+            "url": "https://mxtm.substack.com/p/when-cognitive-dissonance-obliges",
+            "role": "martin_primary",
+            "excerpt": "Embassy reading, Pirate First🏴‍☠️ Here is a small entry into the matter — a wink from Pirate First, dry like a gust, dark like his flag, but with this ember that always refuses to die: Pirate First— Forewor"
+          },
+          {
+            "index": 3,
+            "title": "🤯The Cognitive Commons📢Free Podcast 3h",
+            "url": "https://mxtm.substack.com/p/the-cognitive-commonsfree-podcast",
+            "role": "martin_primary",
+            "excerpt": "They called them foundations ."
+          }
+        ],
+        "text": "[1] Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique L’Émergence de la Souveraineté Numérique: Les sources présentent une double critique du paysage contemporain des médias sociaux et proposent une alternative radicale, unifiées par l’identité de l’auteur, MXTM (alias : vjtsu, Pirate Premier). [2] Embassy reading, Pirate First🏴‍☠️ Here is a small entry into the matter — a wink from Pirate First, dry like a gust, dark like his flag, but with this ember that always refuses to die: Pirate First— Forewor [3] They called them foundations ."
+      },
+      {
+        "id": "q08",
+        "lang": "fr",
+        "q": "Tulum eau aquifère charte municipale",
+        "latencyMs": 1.018,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 2,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 0.667,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "Moteur De L'Ombre",
+        "topUrl": "https://mxtm.substack.com/p/moteur-de-lombre",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "Moteur De L'Ombre",
+            "url": "https://mxtm.substack.com/p/moteur-de-lombre",
+            "role": "martin_primary",
+            "excerpt": "t écrit tout seul (Tout seul) [Verse 1] Des boucaniers qui brûlent la brousse au Panama Aux rôdeurs des mers là où l’Empire n’est pas On passe par les brèches, l’eau basse et les bancs On bouge le butin quand les frégate"
+          },
+          {
+            "index": 2,
+            "title": "Tulum Techno 2.0 (baladodiffusion)",
+            "url": "https://mxtm.substack.com/p/tulum-techno-20",
+            "role": "martin_primary",
+            "excerpt": "Tulum Techno 2.0 (baladodiffusion) La Grande Seduction de et par IA (podcast Fr) Sound files and songs - embedded audio, duration 5:52 Cet entretien dévoile des projets ambitieux et axés sur la technologie, proposés pour des sites mexicains, semblant s'inspirer du succès de la newsletter MXTM."
+          }
+        ],
+        "text": "[1] t écrit tout seul (Tout seul) [Verse 1] Des boucaniers qui brûlent la brousse au Panama Aux rôdeurs des mers là où l’Empire n’est pas On passe par les brèches, l’eau basse et les bancs On bouge le butin quand les frégate [2] Tulum Techno 2.0 (baladodiffusion) La Grande Seduction de et par IA (podcast Fr) Sound files and songs - embedded audio, duration 5:52 Cet entretien dévoile des projets ambitieux et axés sur la technologie, proposés pour des sites mexicains, semblant s'inspirer du succès de la newsletter MXTM."
+      },
+      {
+        "id": "q09",
+        "lang": "fr",
+        "q": "intelligence artificielle créateur indépendant musique",
+        "latencyMs": 1.275,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 0.333,
+        "displayTermRecall": 0.333,
+        "allExpectedTermsInPassages": false,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "🤔Le Mirage des Chiffres Chocs et l’Urgence Artificielle 👁️(Vlogcast gratuit: 5:55min.)👂",
+        "topUrl": "https://mxtm.substack.com/p/le-mirage-des-chiffres-chocs-et-lurgence",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "🤔Le Mirage des Chiffres Chocs et l’Urgence Artificielle 👁️(Vlogcast gratuit: 5:55min.)👂",
+            "url": "https://mxtm.substack.com/p/le-mirage-des-chiffres-chocs-et-lurgence",
+            "role": "martin_primary",
+            "excerpt": "Introduction : Le Mirage des Chiffres Chocs et l’Urgence Artificielle Le paysage des affaires actuel est marqué par une pression intense pour adopter l’intelligence artificielle, une urgence souvent alimentée par des rapports de consultation aux chiffres impressionnants qui suggèrent que les retardataires ris"
+          },
+          {
+            "index": 2,
+            "title": "🤯Le revenu de base universel (RBU) et l'IA universelle",
+            "url": "https://mxtm.substack.com/p/le-revenu-de-base-universel-rbu-et",
+            "role": "martin_primary",
+            "excerpt": "Historiquement, le progrès consistait pour le capital à optimiser et à augmenter la productivité du travail humain."
+          },
+          {
+            "index": 3,
+            "title": "J’ACCUSE… LES INQUISITEURS DE LA PLUME",
+            "url": "https://mxtm.substack.com/p/jaccuse-les-inquisiteurs-de-la-plume",
+            "role": "martin_primary",
+            "excerpt": "Assez de cette suspicion automatique qui voudrait faire de l’utilisation d’un nouvel outil la preuve d’une déficience intellectuelle, d’une absenc"
+          }
+        ],
+        "text": "[1] Introduction : Le Mirage des Chiffres Chocs et l’Urgence Artificielle Le paysage des affaires actuel est marqué par une pression intense pour adopter l’intelligence artificielle, une urgence souvent alimentée par des rapports de consultation aux chiffres impressionnants qui suggèrent que les retardataires ris [2] Historiquement, le progrès consistait pour le capital à optimiser et à augmenter la productivité du travail humain. [3] Assez de cette suspicion automatique qui voudrait faire de l’utilisation d’un nouvel outil la preuve d’une déficience intellectuelle, d’une absenc"
+      },
+      {
+        "id": "q10",
+        "lang": "es",
+        "q": "Tulum comunidad tecnología futuro",
+        "latencyMs": 2.276,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 0.667,
+        "displayTermRecall": 0.333,
+        "allExpectedTermsInPassages": false,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "📢 SkyMayab: Red Comunitaria de Drones y Taxis de Entrega de Yucatán 🚁",
+        "topUrl": "https://mxtm.substack.com/p/skymayab-red-comunitaria-de-drones",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "📢 SkyMayab: Red Comunitaria de Drones y Taxis de Entrega de Yucatán 🚁",
+            "url": "https://mxtm.substack.com/p/skymayab-red-comunitaria-de-drones",
+            "role": "martin_primary",
+            "excerpt": "Impacto Económico - Nuevos flujos de ingresos para conductores locales"
+          },
+          {
+            "index": 2,
+            "title": "La Caduta dell'Utopia della Tecnologia 🔊(Audiolibro gratuito) Manifesto del Primo Pirata sul Collasso Post-Scarsità 💣",
+            "url": "https://mxtm.substack.com/p/la-caduta-dellutopia-della-tecnologia",
+            "role": "martin_primary",
+            "excerpt": "Questo testo provocatorio diagnostica i fallimenti di un futuro tecno-utopico, un mondo apparentemente definito dall’abbondanza tecnologica."
+          },
+          {
+            "index": 3,
+            "title": "💩\"Pooponomics 2031\": Cómo los Desechos de Cruceros se Convirtieron en el Combustible del Futuro",
+            "url": "https://mxtm.substack.com/p/pooponomics-2031-como-los-desechos",
+            "role": "martin_primary",
+            "excerpt": "📉 Fase 1: El Gravamen de Emergencia de Sargazo (2025–2028) Mientras las floraciones ahogaban las costas de Playa y las ciudades flotantes de Cozumel descargaban diariamente al mar, impusim"
+          }
+        ],
+        "text": "[1] Impacto Económico - Nuevos flujos de ingresos para conductores locales [2] Questo testo provocatorio diagnostica i fallimenti di un futuro tecno-utopico, un mondo apparentemente definito dall’abbondanza tecnologica. [3] 📉 Fase 1: El Gravamen de Emergencia de Sargazo (2025–2028) Mientras las floraciones ahogaban las costas de Playa y las ciudades flotantes de Cozumel descargaban diariamente al mar, impusim"
+      },
+      {
+        "id": "q11",
+        "lang": "es",
+        "q": "Pirate First soberanía digital narrativa",
+        "latencyMs": 16.62,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 0.667,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "⚖️ SPECIAL COMMISSION ON DIGITAL LIBERTIES",
+        "topUrl": "https://mxtm.substack.com/p/special-commission-on-digital-liberties",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "⚖️ SPECIAL COMMISSION ON DIGITAL LIBERTIES",
+            "url": "https://mxtm.substack.com/p/special-commission-on-digital-liberties",
+            "role": "martin_primary",
+            "excerpt": "⚖️ SPECIAL COMMISSION ON DIGITAL LIBERTIES Proclamation of the Global Digital Habeas Corpus Summon"
+          },
+          {
+            "index": 2,
+            "title": "👁️Ver Sin Perdonar 🔊(podcast gratis 30 min)",
+            "url": "https://mxtm.substack.com/p/ver-sin-perdonar",
+            "role": "martin_primary",
+            "excerpt": "Contra la necesidad de una narrativa que calma."
+          },
+          {
+            "index": 3,
+            "title": "Techno-Utopianism Gone Bad (Free Audiobook)🎧Pirate First’s Manifesto for the Post-Scarcity Collapse 💣",
+            "url": "https://mxtm.substack.com/p/techno-utopianism-gone-bad-free-audiobookpirate",
+            "role": "martin_primary",
+            "excerpt": "The ability to accept blame becomes the rarest and most powerful currency."
+          }
+        ],
+        "text": "[1] ⚖️ SPECIAL COMMISSION ON DIGITAL LIBERTIES Proclamation of the Global Digital Habeas Corpus Summon [2] Contra la necesidad de una narrativa que calma. [3] The ability to accept blame becomes the rarest and most powerful currency."
+      },
+      {
+        "id": "q12",
+        "lang": "es",
+        "q": "Purveyor inteligencia artificial modelo abierto",
+        "latencyMs": 1.826,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 0.667,
+        "displayTermRecall": 0.333,
+        "allExpectedTermsInPassages": false,
+        "allExpectedTermsInDisplay": false,
+        "topTitle": "🚖 Memoria Móvil DAO 💰",
+        "topUrl": "https://mxtm.substack.com/p/memoria-movil-dao",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "🚖 Memoria Móvil DAO 💰",
+            "url": "https://mxtm.substack.com/p/memoria-movil-dao",
+            "role": "martin_primary",
+            "excerpt": "Es un sistema dual de inteligencia artificial, creado desde abajo: 🗣️ 1."
+          },
+          {
+            "index": 2,
+            "title": "La Última Economía: La Era de la Economía Inteligente 🔊Podcast + Briefing Gratis!📣",
+            "url": "https://mxtm.substack.com/p/la-ultima-economia-la-era-de-la-economia",
+            "role": "martin_primary",
+            "excerpt": "La premisa central es que la inteligencia, antes escasa y biológica, se ha convertido en capital abundante y no metabólico, haciendo que el trabajo cognitivo humano tenga un valor económico negativo."
+          },
+          {
+            "index": 3,
+            "title": "🤯Los Comunes Cognitivos 📢Podcast Gratis 3h30",
+            "url": "https://mxtm.substack.com/p/los-comunes-cognitivos-podcast-gratis",
+            "role": "martin_primary",
+            "excerpt": "Pilas de IA soberanas que respetan la autonomía nacional y personal de los datos."
+          }
+        ],
+        "text": "[1] Es un sistema dual de inteligencia artificial, creado desde abajo: 🗣️ 1. [2] La premisa central es que la inteligencia, antes escasa y biológica, se ha convertido en capital abundante y no metabólico, haciendo que el trabajo cognitivo humano tenga un valor económico negativo. [3] Pilas de IA soberanas que respetan la autonomía nacional y personal de los datos."
+      },
+      {
+        "id": "q13",
+        "lang": "fr",
+        "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "latencyMs": 1.321,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
+        "topTitle": "GROUPTHINK",
+        "topUrl": "https://mxtm.substack.com/p/groupthink",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "GROUPTHINK",
+            "url": "https://mxtm.substack.com/p/groupthink",
+            "role": "martin_primary",
+            "excerpt": "GROUPTHINK Collective intelligence without compulsory consensus."
+          },
+          {
+            "index": 2,
+            "title": "We Are Not Consumers of AI — We Are Its Midwives",
+            "url": "https://mxtm.substack.com/p/we-are-not-consumers-of-ai-we-are",
+            "role": "martin_primary",
+            "excerpt": "You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you."
+          },
+          {
+            "index": 3,
+            "title": "THE ONE PERCENT PART 1",
+            "url": "https://mxtm.substack.com/p/the-one-percent-part-1",
+            "role": "martin_primary",
+            "excerpt": "e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+          }
+        ],
+        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+      }
+    ]
+  },
+  "frenchGroupthink": {
+    "id": "q13",
+    "lang": "fr",
+    "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+    "latencyMs": 1.321,
+    "abstained": false,
+    "resultAvailability": true,
+    "citationCount": 3,
+    "citationAccuracy": 1,
+    "fidelity": 1,
+    "exactExcerptMatch": true,
+    "citationRate": 1,
+    "fabricatedCitations": 0,
+    "evidenceGate": "exact",
+    "passageTermRecall": 1,
+    "displayTermRecall": 1,
+    "allExpectedTermsInPassages": true,
+    "allExpectedTermsInDisplay": true,
+    "topTitle": "GROUPTHINK",
+    "topUrl": "https://mxtm.substack.com/p/groupthink",
+    "topRole": "martin_primary",
+    "citations": [
+      {
+        "index": 1,
+        "title": "GROUPTHINK",
+        "url": "https://mxtm.substack.com/p/groupthink",
+        "role": "martin_primary",
+        "excerpt": "GROUPTHINK Collective intelligence without compulsory consensus."
+      },
+      {
+        "index": 2,
+        "title": "We Are Not Consumers of AI — We Are Its Midwives",
+        "url": "https://mxtm.substack.com/p/we-are-not-consumers-of-ai-we-are",
+        "role": "martin_primary",
+        "excerpt": "You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you."
+      },
+      {
+        "index": 3,
+        "title": "THE ONE PERCENT PART 1",
+        "url": "https://mxtm.substack.com/p/the-one-percent-part-1",
+        "role": "martin_primary",
+        "excerpt": "e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+      }
+    ],
+    "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury",
+    "gatedMode": "exact"
+  },
+  "revelationNovelty": {
+    "runs": 8,
+    "uniquePairs": 8,
+    "allDistinctWorks": true,
+    "interpretive": true,
+    "runsDetail": [
+      {
+        "visit": 1,
+        "pairKey": "substack:cancun-has-an-infrastructure-problem||substack:redeemr-v10-system-introduction",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "CANCÚN HAS AN INFRASTRUCTURE PROBLEM BUT INFRASTRUCTURE ISN’T THE PROBLEM",
+          "REDEEMR™ v.1.0 — System Introduction"
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/cancun-has-an-infrastructure-problem",
+          "https://mxtm.substack.com/p/redeemr-v10-system-introduction"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 2,
+        "pairKey": "substack:el-uno-por-ciento-gone-bad-5||substack:introduccion-el-uno-por-ciento-gone",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "El Uno Por Ciento — Gone Bad — 5",
+          "Introducción: El Uno Por Ciento — Gone Bad + El debate"
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/el-uno-por-ciento-gone-bad-5",
+          "https://mxtm.substack.com/p/introduccion-el-uno-por-ciento-gone"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 3,
+        "pairKey": "substack:desole-les-amies-la-spike-est-une||substack:la-breche-du-spike",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "🧠 La Brèche du Spike",
+          "Désolé les ami·e·s : la spike est une MST."
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/la-breche-du-spike",
+          "https://mxtm.substack.com/p/desole-les-amies-la-spike-est-une"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 4,
+        "pairKey": "substack:mirrorback-the-gold-grid-chronicles||substack:they-are-already-there-vol-ii-field",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "MIRRORBACK: The Gold Grid Chronicles",
+          "💀 THEY ARE ALREADY THERE — VOL II Field report from a species-level extinction protocol now unfolding in plain sight."
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/mirrorback-the-gold-grid-chronicles",
+          "https://mxtm.substack.com/p/they-are-already-there-vol-ii-field"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 5,
+        "pairKey": "substack:pipe-dream-part-11||substack:pipe-dream-readers-digest-notebooklm",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "PIPE DREAM Part 11",
+          "PIPE DREAM: Reader's Digest (NoteBookLM Summary)"
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/pipe-dream-part-11",
+          "https://mxtm.substack.com/p/pipe-dream-readers-digest-notebooklm"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 6,
+        "pairKey": "substack:redeemr-planetary-deployment||substack:redeemr-prevention-module",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "REDEEMR™+ Prevention Module",
+          "REDEEMR+™ — Planetary Deployment"
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/redeemr-prevention-module",
+          "https://mxtm.substack.com/p/redeemr-planetary-deployment"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 7,
+        "pairKey": "substack:i-the-omnilogik||substack:the-author-farm",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "THE AUTHOR FARM",
+          "I the Omnilogik"
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/the-author-farm",
+          "https://mxtm.substack.com/p/i-the-omnilogik"
+        ],
+        "distinctWorks": 2
+      },
+      {
+        "visit": 8,
+        "pairKey": "substack:aif-chapter-10-summarizing-the-journey||substack:the-longevity-principality-4th-draft",
+        "abstained": false,
+        "interpretive": true,
+        "evidenceStatus": "unverified-interpretation",
+        "titles": [
+          "THE LONGEVITY PRINCIPALITY 4th draft with revamped ToC (187 chapters) + GPT comments & PF prompts",
+          "#AIF Chapter 10 Summarizing the Journey Through Previous Chapters"
+        ],
+        "urls": [
+          "https://mxtm.substack.com/p/the-longevity-principality-4th-draft",
+          "https://mxtm.substack.com/p/aif-chapter-10-summarizing-the-journey"
+        ],
+        "distinctWorks": 2
+      }
+    ]
+  },
+  "directive003b": {
+    "answered": 11,
+    "abstain": 1,
+    "mutations": 66,
+    "rejected": 66,
+    "failures": [],
+    "forgedUrlRejected": "11/11",
+    "allExpectedTermsInDisplay": "7/11",
+    "allExpectedTermsInPassages": "7/11",
+    "relevanceRows": [
+      {
+        "q": "Chartering Tulum innovation hub civic technology",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "Purveyor compute sovereignty zero KYC",
+        "allExpectedTermsInDisplay": false,
+        "allExpectedTermsInPassages": false,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "Social Media of One independent creator architecture",
+        "allExpectedTermsInDisplay": false,
+        "allExpectedTermsInPassages": false,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "cenote qubits quantum dreaming Tulum",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "Open Wound Project documentary Mexico",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "souveraineté cognitive Pirate First MXTM",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "Tulum eau aquifère charte municipale",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "intelligence artificielle créateur indépendant musique",
+        "allExpectedTermsInDisplay": false,
+        "allExpectedTermsInPassages": false,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "Tulum comunidad tecnología futuro",
+        "allExpectedTermsInDisplay": false,
+        "allExpectedTermsInPassages": false,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "Pirate First soberanía digital narrativa",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      },
+      {
+        "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "allExpectedTermsInDisplay": true,
+        "allExpectedTermsInPassages": true,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true
+      }
+    ],
+    "frenchGroupthink": {
+      "abstained": false,
+      "topTitle": "GROUPTHINK",
+      "topUrl": "https://mxtm.substack.com/p/groupthink",
+      "evidenceGate": "exact",
+      "gatedMode": "exact",
+      "exactExcerptMatch": true
+    }
+  }
+}

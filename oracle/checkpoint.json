@@ -1,0 +1,134 @@
+{
+  "schema": "mxtm-deliberation-ledger-checkpoint/v1",
+  "directive": "MXTM Nightwatch Directive 003",
+  "addendum": "003-C",
+  "checkpoint": "07",
+  "supersedes": "Checkpoint 06 offline semantic memory notes",
+  "workstream": "living-oracle-draft-integration",
+  "status": "DRAFT_PR_ONLY",
+  "base": {
+    "repo": "PirateFirst/purveyor",
+    "branch": "gh-pages",
+    "commit": "fbfe8969fafe57c37950aeed93e9d5e1039cbb8e"
+  },
+  "constraintsVerified": {
+    "zeroExpenditure": true,
+    "noCreditCard": true,
+    "noKYC": true,
+    "noPrivateCorpusAccess": true,
+    "tier2Disabled": true,
+    "noAutomaticModelDownload": true,
+    "vectorDatabaseBundled": false,
+    "homepageUxPreserved": true,
+    "noMergeOrDeploy": true
+  },
+  "architecture": {
+    "tier0": "BM25+ retrieval, evidence-gated extractive synthesis, cross-document revelation",
+    "tier1": "Opt-in Transformers.js SmolLM2 and WebGPU Qwen, candidate text passed through createEvidenceGate",
+    "tier2": "Disabled",
+    "hybridAdapter": "HybridRetriever semantic adapter remains null. No vector database is bundled.",
+    "evidenceGate": "createEvidenceGate binds each claim to trusted retrieval citations and exact display excerpts."
+  },
+  "benchmarks": {
+    "node": {
+      "inCorpusHitRate": "12/12",
+      "abstentionAccuracy": "1/1",
+      "avgFidelityAnswered": 1,
+      "avgExactExcerptMatchAnswered": 1,
+      "avgPassageTermRecallAnswered": 0.806,
+      "avgDisplayTermRecallAnswered": 0.611,
+      "fabricatedCitations": 0,
+      "frenchGroupthink": {
+        "id": "q13",
+        "lang": "fr",
+        "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "latencyMs": 1.321,
+        "abstained": false,
+        "resultAvailability": true,
+        "citationCount": 3,
+        "citationAccuracy": 1,
+        "fidelity": 1,
+        "exactExcerptMatch": true,
+        "citationRate": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "passageTermRecall": 1,
+        "displayTermRecall": 1,
+        "allExpectedTermsInPassages": true,
+        "allExpectedTermsInDisplay": true,
+        "topTitle": "GROUPTHINK",
+        "topUrl": "https://mxtm.substack.com/p/groupthink",
+        "topRole": "martin_primary",
+        "citations": [
+          {
+            "index": 1,
+            "title": "GROUPTHINK",
+            "url": "https://mxtm.substack.com/p/groupthink",
+            "role": "martin_primary",
+            "excerpt": "GROUPTHINK Collective intelligence without compulsory consensus."
+          },
+          {
+            "index": 2,
+            "title": "We Are Not Consumers of AI — We Are Its Midwives",
+            "url": "https://mxtm.substack.com/p/we-are-not-consumers-of-ai-we-are",
+            "role": "martin_primary",
+            "excerpt": "You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you."
+          },
+          {
+            "index": 3,
+            "title": "THE ONE PERCENT PART 1",
+            "url": "https://mxtm.substack.com/p/the-one-percent-part-1",
+            "role": "martin_primary",
+            "excerpt": "e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+          }
+        ],
+        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury",
+        "gatedMode": "exact"
+      },
+      "directive003b": {
+        "answered": 11,
+        "abstain": 1,
+        "rejected": 66,
+        "mutations": 66,
+        "forgedUrlRejected": "11/11",
+        "allExpectedTermsInDisplay": "7/11"
+      }
+    },
+    "browser": {
+      "before": {
+        "mobileColdReadyMs": 4866.9,
+        "mobileHeapMB": 62.48,
+        "desktopColdReadyMs": 1478.6,
+        "desktopHeapMB": 61.55
+      },
+      "after": {
+        "desktop": {
+          "coldReadyMs": 1926.6,
+          "fetchMs": 448.2,
+          "gunzipMs": 240.5,
+          "parseMs": 43.1,
+          "indexBuildMs": 1192.4,
+          "heapMB": 60.21,
+          "zeroUnexpectedNetwork": true
+        },
+        "mobile": {
+          "coldReadyMs": 4012.9,
+          "fetchMs": 100.5,
+          "gunzipMs": 298,
+          "parseMs": 83.7,
+          "indexBuildMs": 3509.7,
+          "heapMB": 58.92,
+          "zeroUnexpectedNetwork": true
+        }
+      },
+      "degradation": {
+        "webgpuAvailable": false,
+        "wasmTried": false,
+        "hitTitle": "GROUPTHINK",
+        "hitUrl": "https://mxtm.substack.com/p/groupthink",
+        "hitAccuracy": 1,
+        "abstained": true
+      }
+    }
+  }
+}

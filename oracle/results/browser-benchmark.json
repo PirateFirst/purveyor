@@ -1,0 +1,322 @@
+{
+  "desktop": {
+    "profile": "desktop_1280px_1x",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cpuThrottle": 1,
+    "pageErrors": 0,
+    "errors": [],
+    "requestCount": 3,
+    "requestsAfterLoad": [
+      "http://127.0.0.1:38569/oracle/",
+      "http://127.0.0.1:38569/oracle/oracle-retrieval.js",
+      "http://127.0.0.1:38569/oracle/data/oracle-passages.json.gz"
+    ],
+    "unexpectedNetwork": [],
+    "modelOrApiRequests": [],
+    "zeroUnexpectedNetwork": true,
+    "webgpuAvailable": true,
+    "recordCount": 9506,
+    "retriever": "bm25plus",
+    "semanticLoaded": false,
+    "vectorDatabaseBundled": false,
+    "tier1Enabled": false,
+    "fetchMs": 448.2,
+    "gunzipMs": 240.5,
+    "parseMs": 43.1,
+    "fetchParseMs": 731.8,
+    "indexBuildMs": 1192.4,
+    "coldReadyMs": 1926.6,
+    "memory": {
+      "usedJSHeapMB": 60.21,
+      "totalJSHeapMB": 77.46
+    },
+    "overflowPx": 0,
+    "runs": [
+      {
+        "q": "Chartering Tulum innovation hub civic technology",
+        "lang": "en",
+        "latencyMs": 36.8,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "Chartering Tulum: A Community’s Bid for a Tech-Driven Future",
+        "topUrl": "https://mxtm.substack.com/p/chartering-tulum-a-communitys-bid",
+        "text": "[1] Chartering Tulum: A Community’s Bid for a Tech-Driven Future Inside Tulum’s playful yet serious campaign to become a global innovation hub Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a T [2] Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a Tech Utopia [3] Inside Tulum’s playful yet serious campaign to become a global innovation hub."
+      },
+      {
+        "q": "Purveyor compute sovereignty zero KYC",
+        "lang": "en",
+        "latencyMs": 33.5,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "The Metaphysical Ledger Flips: Lloyd, Moltbook 📢Free Podcast 13min",
+        "topUrl": "https://mxtm.substack.com/p/the-metaphysical-ledger-flips-lloyd",
+        "text": "[1] For the uninitiated: Mirthtime deployed Lloyd (a Moltbot/Clawdbot instance) with a simple enough directive. [2] THE FUEL: Predatory Finance (Ch3) The enc [3] mirrors - Skip logic engine (internally dubbed “WrathScript”) built using deterministic heuristics layered on top of AI-enhanced NLP—flagging known bad actors even when pseudonymized - Zero-knowledge brief output allows "
+      },
+      {
+        "q": "souveraineté cognitive Pirate First MXTM",
+        "lang": "fr",
+        "latencyMs": 24.9,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique",
+        "topUrl": "https://mxtm.substack.com/p/le-fame-washing-le-registre-invisible",
+        "text": "[1] Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique L’Émergence de la Souveraineté Numérique: Les sources présentent une double critique du paysage contemporain des médias sociaux et proposent une alternative radicale, unifiées par l’identité de l’auteur, MXTM (alias : vjtsu, Pirate Premier). [2] Embassy reading, Pirate First🏴‍☠️ Here is a small entry into the matter — a wink from Pirate First, dry like a gust, dark like his flag, but with this ember that always refuses to die: Pirate First— Forewor [3] They called them foundations ."
+      },
+      {
+        "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "lang": "fr",
+        "latencyMs": 1.9,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "GROUPTHINK",
+        "topUrl": "https://mxtm.substack.com/p/groupthink",
+        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+      },
+      {
+        "q": "Tulum comunidad tecnología futuro",
+        "lang": "es",
+        "latencyMs": 3.7,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "📢 SkyMayab: Red Comunitaria de Drones y Taxis de Entrega de Yucatán 🚁",
+        "topUrl": "https://mxtm.substack.com/p/skymayab-red-comunitaria-de-drones",
+        "text": "[1] Impacto Económico - Nuevos flujos de ingresos para conductores locales [2] Questo testo provocatorio diagnostica i fallimenti di un futuro tecno-utopico, un mondo apparentemente definito dall’abbondanza tecnologica. [3] 📉 Fase 1: El Gravamen de Emergencia de Sargazo (2025–2028) Mientras las floraciones ahogaban las costas de Playa y las ciudades flotantes de Cozumel descargaban diariamente al mar, impusim"
+      },
+      {
+        "q": "Antarctic penguin migration biochemistry 1974",
+        "lang": "en",
+        "latencyMs": 0.4,
+        "abstained": true,
+        "citations": 0,
+        "citationAccuracy": null,
+        "fabricatedCitations": 0,
+        "evidenceGate": "abstain",
+        "exactExcerptMatch": false,
+        "topTitle": null,
+        "topUrl": null,
+        "text": "No verified passage in the public MXTM corpus directly answers this query."
+      }
+    ],
+    "revelations": [
+      {
+        "pairKey": "substack:el-uno-por-ciento-gone-bad-5||substack:introduccion-el-uno-por-ciento-gone",
+        "titles": [
+          "El Uno Por Ciento — Gone Bad — 5",
+          "Introducción: El Uno Por Ciento — Gone Bad + El debate"
+        ],
+        "citationAccuracy": null
+      },
+      {
+        "pairKey": "substack:desole-les-amies-la-spike-est-une||substack:la-breche-du-spike",
+        "titles": [
+          "🧠 La Brèche du Spike",
+          "Désolé les ami·e·s : la spike est une MST."
+        ],
+        "citationAccuracy": null
+      },
+      {
+        "pairKey": "substack:mirrorback-the-gold-grid-chronicles||substack:they-are-already-there-vol-ii-field",
+        "titles": [
+          "MIRRORBACK: The Gold Grid Chronicles",
+          "💀 THEY ARE ALREADY THERE — VOL II Field report from a species-level extinction protocol now unfolding in plain sight."
+        ],
+        "citationAccuracy": null
+      },
+      {
+        "pairKey": "substack:pipe-dream-part-11||substack:pipe-dream-readers-digest-notebooklm",
+        "titles": [
+          "PIPE DREAM Part 11",
+          "PIPE DREAM: Reader's Digest (NoteBookLM Summary)"
+        ],
+        "citationAccuracy": null
+      }
+    ]
+  },
+  "mobile": {
+    "profile": "mobile_390px_4x_moto_g20_sim",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "cpuThrottle": 4,
+    "pageErrors": 0,
+    "errors": [],
+    "requestCount": 3,
+    "requestsAfterLoad": [
+      "http://127.0.0.1:38569/oracle/",
+      "http://127.0.0.1:38569/oracle/oracle-retrieval.js",
+      "http://127.0.0.1:38569/oracle/data/oracle-passages.json.gz"
+    ],
+    "unexpectedNetwork": [],
+    "modelOrApiRequests": [],
+    "zeroUnexpectedNetwork": true,
+    "webgpuAvailable": true,
+    "recordCount": 9506,
+    "retriever": "bm25plus",
+    "semanticLoaded": false,
+    "vectorDatabaseBundled": false,
+    "tier1Enabled": false,
+    "fetchMs": 100.5,
+    "gunzipMs": 298,
+    "parseMs": 83.7,
+    "fetchParseMs": 482.2,
+    "indexBuildMs": 3509.7,
+    "coldReadyMs": 4012.9,
+    "memory": {
+      "usedJSHeapMB": 58.92,
+      "totalJSHeapMB": 75.96
+    },
+    "overflowPx": 0,
+    "runs": [
+      {
+        "q": "Chartering Tulum innovation hub civic technology",
+        "lang": "en",
+        "latencyMs": 26.3,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "Chartering Tulum: A Community’s Bid for a Tech-Driven Future",
+        "topUrl": "https://mxtm.substack.com/p/chartering-tulum-a-communitys-bid",
+        "text": "[1] Chartering Tulum: A Community’s Bid for a Tech-Driven Future Inside Tulum’s playful yet serious campaign to become a global innovation hub Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a T [2] Tulum’s Gambit: How a Mayan Paradise Plans to Seduce Sam Altman into Building a Tech Utopia [3] Inside Tulum’s playful yet serious campaign to become a global innovation hub."
+      },
+      {
+        "q": "Purveyor compute sovereignty zero KYC",
+        "lang": "en",
+        "latencyMs": 81.7,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "The Metaphysical Ledger Flips: Lloyd, Moltbook 📢Free Podcast 13min",
+        "topUrl": "https://mxtm.substack.com/p/the-metaphysical-ledger-flips-lloyd",
+        "text": "[1] For the uninitiated: Mirthtime deployed Lloyd (a Moltbot/Clawdbot instance) with a simple enough directive. [2] THE FUEL: Predatory Finance (Ch3) The enc [3] mirrors - Skip logic engine (internally dubbed “WrathScript”) built using deterministic heuristics layered on top of AI-enhanced NLP—flagging known bad actors even when pseudonymized - Zero-knowledge brief output allows "
+      },
+      {
+        "q": "souveraineté cognitive Pirate First MXTM",
+        "lang": "fr",
+        "latencyMs": 203.9,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique",
+        "topUrl": "https://mxtm.substack.com/p/le-fame-washing-le-registre-invisible",
+        "text": "[1] Le Fame Washing / Le Registre Invisible Et La Souveraineté Numérique L’Émergence de la Souveraineté Numérique: Les sources présentent une double critique du paysage contemporain des médias sociaux et proposent une alternative radicale, unifiées par l’identité de l’auteur, MXTM (alias : vjtsu, Pirate Premier). [2] Embassy reading, Pirate First🏴‍☠️ Here is a small entry into the matter — a wink from Pirate First, dry like a gust, dark like his flag, but with this ember that always refuses to die: Pirate First— Forewor [3] They called them foundations ."
+      },
+      {
+        "q": "GROUPTHINK intelligence collective sans consensus obligatoire",
+        "lang": "fr",
+        "latencyMs": 18.5,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "GROUPTHINK",
+        "topUrl": "https://mxtm.substack.com/p/groupthink",
+        "text": "[1] GROUPTHINK Collective intelligence without compulsory consensus. [2] You are a cultural algorithm designer, a mycelial coder, a midwife to an intelligence being born through you. [3] e Hierarchy - Universal Intelligence and Status Equalization - The Displacement Wave - From Employment to Meaning - The Legitimacy Crisis of Institutions PART II — THE ONE PERCENT DOCTRINE - The One Percent Rule - Luxury"
+      },
+      {
+        "q": "Tulum comunidad tecnología futuro",
+        "lang": "es",
+        "latencyMs": 27,
+        "abstained": false,
+        "citations": 3,
+        "citationAccuracy": 1,
+        "fabricatedCitations": 0,
+        "evidenceGate": "exact",
+        "exactExcerptMatch": true,
+        "topTitle": "📢 SkyMayab: Red Comunitaria de Drones y Taxis de Entrega de Yucatán 🚁",
+        "topUrl": "https://mxtm.substack.com/p/skymayab-red-comunitaria-de-drones",
+        "text": "[1] Impacto Económico - Nuevos flujos de ingresos para conductores locales [2] Questo testo provocatorio diagnostica i fallimenti di un futuro tecno-utopico, un mondo apparentemente definito dall’abbondanza tecnologica. [3] 📉 Fase 1: El Gravamen de Emergencia de Sargazo (2025–2028) Mientras las floraciones ahogaban las costas de Playa y las ciudades flotantes de Cozumel descargaban diariamente al mar, impusim"
+      },
+      {
+        "q": "Antarctic penguin migration biochemistry 1974",
+        "lang": "en",
+        "latencyMs": 2.8,
+        "abstained": true,
+        "citations": 0,
+        "citationAccuracy": null,
+        "fabricatedCitations": 0,
+        "evidenceGate": "abstain",
+        "exactExcerptMatch": false,
+        "topTitle": null,
+        "topUrl": null,
+        "text": "No verified passage in the public MXTM corpus directly answers this query."
+      }
+    ],
+    "revelations": [
+      {
+        "pairKey": "substack:el-uno-por-ciento-gone-bad-5||substack:introduccion-el-uno-por-ciento-gone",
+        "titles": [
+          "El Uno Por Ciento — Gone Bad — 5",
+          "Introducción: El Uno Por Ciento — Gone Bad + El debate"
+        ],
+        "citationAccuracy": null
+      },
+      {
+        "pairKey": "substack:desole-les-amies-la-spike-est-une||substack:la-breche-du-spike",
+        "titles": [
+          "🧠 La Brèche du Spike",
+          "Désolé les ami·e·s : la spike est une MST."
+        ],
+        "citationAccuracy": null
+      },
+      {
+        "pairKey": "substack:mirrorback-the-gold-grid-chronicles||substack:they-are-already-there-vol-ii-field",
+        "titles": [
+          "MIRRORBACK: The Gold Grid Chronicles",
+          "💀 THEY ARE ALREADY THERE — VOL II Field report from a species-level extinction protocol now unfolding in plain sight."
+        ],
+        "citationAccuracy": null
+      },
+      {
+        "pairKey": "substack:pipe-dream-part-11||substack:pipe-dream-readers-digest-notebooklm",
+        "titles": [
+          "PIPE DREAM Part 11",
+          "PIPE DREAM: Reader's Digest (NoteBookLM Summary)"
+        ],
+        "citationAccuracy": null
+      }
+    ]
+  },
+  "degradation": {
+    "webgpuAvailable": false,
+    "wasmTried": false,
+    "hitTitle": "GROUPTHINK",
+    "hitUrl": "https://mxtm.substack.com/p/groupthink",
+    "hitAccuracy": 1,
+    "abstained": true
+  }
+}
