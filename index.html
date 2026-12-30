@@ -807,7 +807,24 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
  const AudioEngine=window.AudioContext||window.webkitAudioContext;
  if(!AudioEngine){btn.hidden=true;return}
  let ctx,out,visible=false,muted=false,last,beat=0,played,started=false;
- const active=()=>(visible||!voice.paused||voice.parentElement.dataset.speaking==='true')&&!document.hidden&&!muted;
+ let graphBlocked=null,pulseTimer=null,clockEnabled=false,lastPlayedAt=0;
+ const active=()=>started&&!document.hidden&&!muted;
+ const canClock=()=>active()&&!visible&&graphBlocked===false&&ctx?.state==='running';
+ // Ask the graph to keep its existing cue generator alive, without rendering frames.
+ function message(kind,extra={}){frame.contentWindow?.postMessage({kind,...extra},'https://piratefirst.github.io')}
+ function schedule(){
+  if(pulseTimer!==null){clearTimeout(pulseTimer);pulseTimer=null}
+  const enable=canClock();
+  if(enable!==clockEnabled){clockEnabled=enable;message('mxtm-chime-clock',{enabled:enable})}
+  if(!enable)return;
+  // If the cross-origin iframe throttles its timer too, wake only the cue generator.
+  // Shared nextBeat in the graph prevents duplicate notes; never invent/replay a cue.
+  const delay=Math.max(1900,2900-(performance.now()-lastPlayedAt));
+  pulseTimer=setTimeout(()=>{pulseTimer=null;if(canClock()){message('mxtm-chime-pulse');schedule()}},delay);
+ }
+ function requestState(){
+  frame.contentWindow?.postMessage({kind:'mxtm-chime-state-request'},'https://piratefirst.github.io');
+ }
  function label(){
   const live=ctx?.state==='running'&&!muted;
   btn.textContent=live?'♫ Mute':'♫ Listen';
@@ -815,8 +832,8 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
   btn.title='The Music of Thought · '+(live?'Mute graph':'Listen to the graph');
  }
  function play(){
-  if(!last||last===played||!active()||ctx?.state!=='running')return;
-  played=last;
+  if(!last||last===played||!active()||graphBlocked===true||ctx?.state!=='running')return;
+  played=last;lastPlayedAt=performance.now();
   const {title,id,pan}=last,t=ctx.currentTime;
   const scale=/tulum|cenote|water|agua/i.test(title)?[14,19,21,26]:/sovereign|aic|protocol/i.test(title)?[0,7,12,16]:/quintalog|ape|continuant|pipe dream|longevity/i.test(title)?[7,12,16,21,24]:[7,9,12,14,16,19,21];
   const key=scale[(id+Math.floor(beat/4))%scale.length];
@@ -838,10 +855,11 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
  function sync(){
   label();
   if(!ctx)return;
-  out.gain.setTargetAtTime(active() ? .78 : 0,ctx.currentTime,.045);play();
+  out.gain.setTargetAtTime(active() ? .78 : 0,ctx.currentTime,.045);play();schedule();
  }
  function awaken(){
   if(muted||document.hidden)return;
+  started=true;
   try{
    if(!ctx){ctx=new AudioEngine();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);ctx.onstatechange=sync}
    if(ctx.state!=='running')ctx.resume().then(sync).catch(label);
@@ -850,17 +868,23 @@ btn.onclick=async()=>{btn.disabled=true;out.removeAttribute('data-user-text');ou
  }
  new IntersectionObserver(([e])=>{
   visible=e.isIntersecting;
-  if(visible&&!started){started=true;awaken()}
+  if(visible&&!started){awaken()}
   sync();
  }).observe(frame);
+ frame.addEventListener('load',()=>{graphBlocked=null;last=null;played=null;clockEnabled=false;schedule();requestState()});
  window.addEventListener('message',e=>{
-  if(e.source!==frame.contentWindow||e.origin!=='https://piratefirst.github.io'||e.data?.kind!=='mxtm-chime')return;
-  last=e.data;play();
+  if(e.source!==frame.contentWindow||e.origin!=='https://piratefirst.github.io')return;
+  const d=e.data;
+  if(d?.kind==='mxtm-chime-state'&&typeof d.blocked==='boolean'){
+   graphBlocked=d.blocked;schedule();return;
+  }
+  if(d?.kind!=='mxtm-chime'||!Number.isSafeInteger(d.id)||d.id<0||typeof d.title!=='string'||!Number.isFinite(d.pan))return;
+  last={title:d.title,id:d.id,pan:Math.max(-1,Math.min(1,d.pan))};play();schedule();
  });
  document.addEventListener('click',e=>{if(e.target!==btn&&ctx?.state!=='running')awaken()},true);
  btn.onclick=()=>{muted=!muted&&ctx?.state==='running';if(!muted)awaken();sync()};
  for(const event of ['play','pause','ended','error','oraclechange'])voice.addEventListener(event,sync);
- document.addEventListener('visibilitychange',sync);label();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastPlayedAt=performance.now();requestState()}sync()});requestState();label();
 })();
 </script>
 <script id="mandate001-script">
